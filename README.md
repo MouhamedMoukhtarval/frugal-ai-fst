@@ -34,7 +34,8 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App shell cached by the service worker | 64.2 KB |
+| App JavaScript (incl. CSS, 3 languages) | 73 KB (24 KB gzip) |
+| App shell cached by the service worker | 78.4 KB |
 | Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
@@ -48,6 +49,21 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 - AI interaction patterns from [The Shape of AI](https://www.shapeof.ai/) and Vercel AI Elements: example questions (wayfinders), an identified assistant with a match-strength badge, a citation chip and a "quoted, not generated" trust line on every answer.
 - Light and dark mode follow the device setting; Arabic switches the layout to right-to-left.
 
+## Eco-receipt: what each answer costs
+
+Every searched answer carries a receipt: bytes sent over the internet (always 0), measured compute time, estimated energy, and how many times less that is than one cloud AI request. The receipt button in the header (and "Voir le bilan") opens **"Ce que Dalil a économisé"**: running totals kept on the device, energy saved, the equivalent share of a phone charge, and real storage used (`navigator.storage.estimate`).
+
+All figures are estimates, shown with their sources in the app ("Comment c'est calculé"):
+
+| Constant | Value | Source |
+|---|---|---|
+| Cloud AI request | 0.24 Wh | [Google (2025), median Gemini Apps text prompt](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) |
+| Mobile data | 0.15 kWh/GB | [GSMA Intelligence, 2023 global average](https://www.gsma.com/get-involved/gsma-foundry/wp-content/uploads/2024/12/131224-True-North-Green-Network.pdf) |
+| Phone processor while busy | 2 W | Assumption |
+| Phone battery | 15 Wh | Assumption (4,000 mAh at 3.85 V) |
+
+Formulas live in `src/domain/footprint.ts` and are unit-tested.
+
 ## Architecture: hexagonal (ports & adapters)
 
 ```
@@ -59,6 +75,7 @@ src/
     sync-plan.ts      Which documents to fetch / remove; assemble the searchable pack
     knowledge-base.ts Topics and document lookup
     answer-policy.ts  Confidence → answer | partial | unknown
+    footprint.ts      Eco-receipt formulas and cited constants
     ports.ts          Interfaces: KnowledgeRemote, KnowledgeCache, Retriever, ConnectivityMonitor
   application/
     ask-question.ts   Use case: question → Retriever → AnswerPolicy
@@ -69,11 +86,13 @@ src/
     indexeddb-knowledge-cache.ts  Documents kept on the device (IndexedDB "dalil")
     minisearch-retriever.ts   Keyword search, fuzzy + prefix (Strategy)
     browser-connectivity.ts   online/offline events
+    local-storage-stats.ts    Footprint totals kept between visits
   ui/
     dalil-assistant.ts  <dalil-assistant> Web Component (render only)
     tokens.css          Design tokens: palette primitives + semantic roles (light/dark)
     assistant.css       Component styles (tokens only, RTL-safe logical properties)
-    i18n.ts             fr / ar / en strings
+    i18n.ts             fr / ar / en strings and number formatting
+    receipt.ts          Eco-receipt strip and savings ticket
   main.ts           Composition root: wires adapters → store → element
 ```
 

@@ -1,3 +1,4 @@
+import type { FootprintTotals } from './footprint.ts';
 import type {
   DocBundle,
   ExampleQuestion,
@@ -43,6 +44,12 @@ export interface Retriever {
 }
 
 export type RetrieverFactory = (pack: KnowledgePack) => Retriever;
+
+/** Where the running footprint totals are kept between visits. */
+export interface StatsRepository {
+  load(): FootprintTotals | null;
+  save(totals: FootprintTotals): void;
+}
 
 export interface ConnectivityMonitor {
   isOnline(): boolean;

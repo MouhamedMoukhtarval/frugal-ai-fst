@@ -1,9 +1,18 @@
+import {
+  addAnswer,
+  addSync,
+  answerFootprint,
+  emptyTotals,
+  type AnswerFootprint,
+  type FootprintTotals,
+} from '../domain/footprint.ts';
 import { KnowledgeBase, type Topic } from '../domain/knowledge-base.ts';
 import type {
   ConnectivityMonitor,
   KnowledgeCache,
   KnowledgeRemote,
   RetrieverFactory,
+  StatsRepository,
 } from '../domain/ports.ts';
 import type { Answer, ExampleQuestion, KnowledgePack, Lang } from '../domain/types.ts';
 import { AskQuestion } from './ask-question.ts';
@@ -15,6 +24,8 @@ export interface Turn {
   id: number;
   question: string;
   answer: Answer;
+  /** Receipt for searched answers (absent when a topic was opened directly). */
+  footprint: AnswerFootprint | null;
 }
 
 /** Content update status, shown under the question box. */
@@ -40,6 +51,8 @@ export interface AssistantState {
   /** True while a question is being answered. */
   busy: boolean;
   sync: SyncInfo;
+  /** Running totals for the savings panel. */
+  footprint: FootprintTotals;
 }
 
 export interface AssistantDeps {
@@ -47,6 +60,7 @@ export interface AssistantDeps {
   cache: KnowledgeCache;
   createRetriever: RetrieverFactory;
   connectivity: ConnectivityMonitor;
+  stats: StatsRepository;
 }
 
 type Listener = (state: AssistantState) => void;
@@ -77,6 +91,7 @@ export class AssistantStore {
       turns: [],
       busy: false,
       sync: { phase: 'idle', report: null, docCount: 0 },
+      footprint: deps.stats.load() ?? emptyTotals(new Date()),
     };
     deps.connectivity.subscribe((online) => {
       this.#set({ online });
@@ -129,6 +144,7 @@ export class AssistantStore {
       const { pack, report } = await this.#sync.update();
       if (report.changed || !this.#kb) this.#apply(pack);
       this.#setSync({ phase: 'done', report, docCount: pack.docCount });
+      this.#record(addSync(this.#state.footprint, report.bytesDownloaded, report.bytesTotal));
     } catch (error) {
       if (this.#kb) {
         // Keep answering from the stored documents.
@@ -148,7 +164,9 @@ export class AssistantStore {
     this.#set({ busy: true });
     try {
       const answer = await this.#ask.execute(text, this.#state.lang);
-      this.#addTurn(text, answer);
+      const footprint = answerFootprint(text, answer.best?.text ?? '', answer.elapsedMs);
+      this.#addTurn(text, answer, footprint);
+      this.#record(addAnswer(this.#state.footprint, footprint));
     } finally {
       this.#set({ busy: false });
     }
@@ -164,7 +182,7 @@ export class AssistantStore {
       related: [],
       confidence: 1,
       elapsedMs: 0,
-    });
+    }, null);
   }
 
   setLang(lang: Lang): void {
@@ -200,8 +218,13 @@ export class AssistantStore {
     this.#set({ sync: { ...this.#state.sync, ...patch } });
   }
 
-  #addTurn(question: string, answer: Answer): void {
-    const turn: Turn = { id: this.#nextTurnId++, question, answer };
+  #record(footprint: FootprintTotals): void {
+    this.#deps.stats.save(footprint);
+    this.#set({ footprint });
+  }
+
+  #addTurn(question: string, answer: Answer, footprint: AnswerFootprint | null): void {
+    const turn: Turn = { id: this.#nextTurnId++, question, answer, footprint };
     this.#set({ turns: [...this.#state.turns, turn] });
   }
 

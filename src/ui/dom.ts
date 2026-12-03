@@ -46,6 +46,13 @@ const ICONS = {
   doc: ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5', 'M9 13h6', 'M9 17h4'],
   external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
   arrow: ['M5 12h14', 'M13 6l6 6-6 6'],
+  receipt: [
+    'M5 3v18l2-1.2 2 1.2 2-1.2 2 1.2 2-1.2 2 1.2 2-1.2V3l-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2z',
+    'M9 8h6',
+    'M9 12h6',
+    'M9 16h3',
+  ],
+  close: ['M6 6l12 12', 'M18 6L6 18'],
 } as const;
 
 export type IconName = keyof typeof ICONS;

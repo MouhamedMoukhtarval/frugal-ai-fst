@@ -8,6 +8,7 @@ import { AssistantStore } from './application/assistant-store.ts';
 import { BrowserConnectivity } from './infrastructure/browser-connectivity.ts';
 import { HttpKnowledgeRemote } from './infrastructure/http-knowledge-remote.ts';
 import { IndexedDbKnowledgeCache } from './infrastructure/indexeddb-knowledge-cache.ts';
+import { LocalStorageStats } from './infrastructure/local-storage-stats.ts';
 import { createMiniSearchRetriever } from './infrastructure/minisearch-retriever.ts';
 import { DalilAssistant } from './ui/dalil-assistant.ts';
 import { detectLang } from './ui/i18n.ts';
@@ -29,6 +30,7 @@ const store = new AssistantStore(
     cache: new IndexedDbKnowledgeCache(),
     createRetriever: createMiniSearchRetriever,
     connectivity: new BrowserConnectivity(),
+    stats: new LocalStorageStats(),
   },
   detectLang(element.getAttribute('lang')),
 );

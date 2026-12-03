@@ -28,7 +28,6 @@ export interface Strings {
   unknownNoTopics: string;
   sourceLabel: string;
   seeAlso: string;
-  foundIn: (ms: string) => string;
   examplesLabel: string;
   badgeUnknown: string;
   trustQuoted: string;
@@ -40,6 +39,30 @@ export interface Strings {
   syncUpdated: (changed: number, downloaded: string, total: string) => string;
   syncFailed: string;
   syncOffline: (docs: number) => string;
+  receiptNetwork: string;
+  receiptCompute: string;
+  receiptEnergy: string;
+  receiptRatio: (times: string) => string;
+  receiptDetails: string;
+  savingsOpen: string;
+  savingsTitle: string;
+  savingsSince: (date: string) => string;
+  savingsEmpty: string;
+  rowQuestions: string;
+  rowSentForAnswers: string;
+  rowDeviceEnergy: string;
+  rowCloudEnergy: string;
+  rowSyncs: string;
+  rowDownloaded: string;
+  rowAvoided: string;
+  rowStored: string;
+  totalSaved: string;
+  phoneEquivalent: (share: string) => string;
+  motto: string;
+  howTitle: string;
+  howBody: string;
+  refs: Record<'cloudPromptWh' | 'mobileWhPerMB' | 'phoneCpuWatts' | 'phoneBatteryWh', string>;
+  close: string;
 }
 
 const fr: Strings = {
@@ -72,7 +95,6 @@ const fr: Strings = {
   unknownNoTopics: "Essayez avec d'autres mots.",
   sourceLabel: 'Source',
   seeAlso: 'Voir aussi',
-  foundIn: (ms) => `Trouvé en ${ms} ms`,
   examplesLabel: 'Essayez par exemple',
   badgeUnknown: 'Pas de réponse fiable',
   trustQuoted: 'Texte cité du document, non généré.',
@@ -85,6 +107,36 @@ const fr: Strings = {
     `${n} ${n > 1 ? 'documents mis à jour' : 'document mis à jour'} : ${dl} téléchargés sur ${total}.`,
   syncFailed: 'Mise à jour impossible. Les documents enregistrés restent disponibles.',
   syncOffline: (n) => `Hors ligne : ${n} documents enregistrés sur l'appareil.`,
+  receiptNetwork: 'Réseau',
+  receiptCompute: 'Calcul',
+  receiptEnergy: 'Énergie',
+  receiptRatio: (x) => `≈ ${x} fois moins d'énergie qu'une requête à une IA dans le cloud.`,
+  receiptDetails: 'Voir le bilan',
+  savingsOpen: 'Ce que Dalil a économisé',
+  savingsTitle: 'Ce que Dalil a économisé',
+  savingsSince: (d) => `Sur cet appareil, depuis le ${d}`,
+  savingsEmpty: 'Posez une première question pour remplir le ticket.',
+  rowQuestions: 'Questions répondues',
+  rowSentForAnswers: 'Envoyé sur Internet pour répondre',
+  rowDeviceEnergy: 'Énergie utilisée par Dalil',
+  rowCloudEnergy: 'Mêmes questions à une IA cloud',
+  rowSyncs: 'Vérifications de mises à jour',
+  rowDownloaded: 'Documents téléchargés',
+  rowAvoided: 'Téléchargements évités',
+  rowStored: 'Stocké sur cet appareil',
+  totalSaved: 'Énergie économisée',
+  phoneEquivalent: (x) => `soit ≈ ${x} d'une charge de téléphone`,
+  motto: 'Faire mieux avec moins.',
+  howTitle: "Comment c'est calculé",
+  howBody:
+    "Ce sont des estimations. Dalil mesure le temps de calcul et les octets échangés ; l'énergie vient des références ci-dessous.",
+  refs: {
+    cloudPromptWh: 'Requête IA cloud : médiane Gemini, Google (2025)',
+    mobileWhPerMB: 'Données mobiles : moyenne mondiale 2023, GSMA Intelligence',
+    phoneCpuWatts: 'Hypothèse : processeur de téléphone en activité',
+    phoneBatteryWh: 'Hypothèse : batterie de 4 000 mAh à 3,85 V',
+  },
+  close: 'Fermer',
 };
 
 const en: Strings = {
@@ -117,7 +169,6 @@ const en: Strings = {
   unknownNoTopics: 'Try other words.',
   sourceLabel: 'Source',
   seeAlso: 'See also',
-  foundIn: (ms) => `Found in ${ms} ms`,
   examplesLabel: 'Try asking',
   badgeUnknown: 'No reliable answer',
   trustQuoted: 'Quoted from the document, not generated.',
@@ -130,6 +181,36 @@ const en: Strings = {
     `${n} ${n > 1 ? 'documents' : 'document'} updated: ${dl} downloaded out of ${total}.`,
   syncFailed: 'Update failed. Saved documents are still available.',
   syncOffline: (n) => `Offline: ${n} documents saved on this device.`,
+  receiptNetwork: 'Network',
+  receiptCompute: 'Compute',
+  receiptEnergy: 'Energy',
+  receiptRatio: (x) => `≈ ${x} times less energy than a cloud AI request.`,
+  receiptDetails: 'See the totals',
+  savingsOpen: 'What Dalil saved',
+  savingsTitle: 'What Dalil saved',
+  savingsSince: (d) => `On this device, since ${d}`,
+  savingsEmpty: 'Ask a first question to fill the receipt.',
+  rowQuestions: 'Questions answered',
+  rowSentForAnswers: 'Sent over the internet to answer',
+  rowDeviceEnergy: 'Energy used by Dalil',
+  rowCloudEnergy: 'Same questions to a cloud AI',
+  rowSyncs: 'Update checks',
+  rowDownloaded: 'Documents downloaded',
+  rowAvoided: 'Downloads avoided',
+  rowStored: 'Stored on this device',
+  totalSaved: 'Energy saved',
+  phoneEquivalent: (x) => `about ${x} of a phone charge`,
+  motto: 'Doing more with less.',
+  howTitle: 'How it is calculated',
+  howBody:
+    'These are estimates. Dalil measures compute time and bytes exchanged; energy comes from the references below.',
+  refs: {
+    cloudPromptWh: 'Cloud AI request: median Gemini prompt, Google (2025)',
+    mobileWhPerMB: 'Mobile data: 2023 global average, GSMA Intelligence',
+    phoneCpuWatts: 'Assumption: phone processor while busy',
+    phoneBatteryWh: 'Assumption: 4,000 mAh battery at 3.85 V',
+  },
+  close: 'Close',
 };
 
 const ar: Strings = {
@@ -160,7 +241,6 @@ const ar: Strings = {
   unknownNoTopics: 'جرّب كلمات أخرى.',
   sourceLabel: 'المصدر',
   seeAlso: 'انظر أيضاً',
-  foundIn: (ms) => `وُجدت في ${ms} ملي ثانية`,
   examplesLabel: 'جرّب مثلاً',
   badgeUnknown: 'لا توجد إجابة موثوقة',
   trustQuoted: 'نص مقتبس من الوثيقة، وليس مولَّداً.',
@@ -172,6 +252,35 @@ const ar: Strings = {
   syncUpdated: (n, dl, total) => `حُدّثت ${n} وثيقة: نُزّل ${dl} من أصل ${total}.`,
   syncFailed: 'تعذّر التحديث. الوثائق المحفوظة ما زالت متاحة.',
   syncOffline: (n) => `غير متصل: ${n} وثيقة محفوظة على الجهاز.`,
+  receiptNetwork: 'الشبكة',
+  receiptCompute: 'المعالجة',
+  receiptEnergy: 'الطاقة',
+  receiptRatio: (x) => `طاقة أقل بنحو ${x} مرة من طلب إلى ذكاء اصطناعي سحابي.`,
+  receiptDetails: 'عرض الحصيلة',
+  savingsOpen: 'ما وفّره دليل',
+  savingsTitle: 'ما وفّره دليل',
+  savingsSince: (d) => `على هذا الجهاز، منذ ${d}`,
+  savingsEmpty: 'اطرح سؤالك الأول لملء الإيصال.',
+  rowQuestions: 'أسئلة تمت الإجابة عنها',
+  rowSentForAnswers: 'ما أُرسل عبر الإنترنت للإجابة',
+  rowDeviceEnergy: 'الطاقة التي استهلكها دليل',
+  rowCloudEnergy: 'نفس الأسئلة لذكاء اصطناعي سحابي',
+  rowSyncs: 'عمليات التحقق من التحديثات',
+  rowDownloaded: 'الوثائق المنزّلة',
+  rowAvoided: 'تنزيلات تم تجنّبها',
+  rowStored: 'المحفوظ على هذا الجهاز',
+  totalSaved: 'الطاقة الموفَّرة',
+  phoneEquivalent: (x) => `أي نحو ${x} من شحنة هاتف`,
+  motto: 'أفضل بموارد أقل.',
+  howTitle: 'طريقة الحساب',
+  howBody: 'هذه تقديرات. يقيس دليل وقت المعالجة والبايتات المتبادلة، وتأتي أرقام الطاقة من المراجع أدناه.',
+  refs: {
+    cloudPromptWh: 'طلب ذكاء اصطناعي سحابي: الوسيط لـ Gemini، غوغل (2025)',
+    mobileWhPerMB: 'بيانات الهاتف: المتوسط العالمي 2023، GSMA Intelligence',
+    phoneCpuWatts: 'افتراض: معالج الهاتف أثناء العمل',
+    phoneBatteryWh: 'افتراض: بطارية 4000 ملي أمبير ساعة بجهد 3.85 فولت',
+  },
+  close: 'إغلاق',
 };
 
 export const STRINGS: Record<Lang, Strings> = { fr, en, ar };
@@ -188,11 +297,40 @@ export function detectLang(explicit?: string | null): Lang {
   return 'fr';
 }
 
+/** Locale for numbers: Arabic keeps Western digits, as commonly used in Mauritania. */
+export const numberLocale = (lang: Lang): string => (lang === 'ar' ? 'ar-u-nu-latn' : lang);
+
+const num = (lang: Lang, value: number, options: Intl.NumberFormatOptions): string =>
+  new Intl.NumberFormat(numberLocale(lang), options).format(value);
+
 /** Byte count as a localized kilobyte size, e.g. "4,2 ko" / "4.2 kB". */
 export function formatSize(bytes: number, lang: Lang): string {
-  return new Intl.NumberFormat(lang, {
-    style: 'unit',
-    unit: 'kilobyte',
-    maximumFractionDigits: 1,
-  }).format(bytes / 1000);
+  return num(lang, bytes / 1000, { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 });
 }
+
+/** Small counts in bytes, larger ones in kilobytes. */
+export function formatBytes(bytes: number, lang: Lang): string {
+  return bytes < 1000
+    ? num(lang, bytes, { style: 'unit', unit: 'byte', unitDisplay: 'long' })
+    : formatSize(bytes, lang);
+}
+
+export const formatMs = (ms: number, lang: Lang): string =>
+  num(lang, ms, { style: 'unit', unit: 'millisecond', maximumFractionDigits: 1 });
+
+/** Energy with a readable prefix: µWh, mWh or Wh, two significant digits. */
+export function formatEnergy(wh: number, lang: Lang): string {
+  const [value, unit] = wh === 0 ? [0, 'Wh'] : wh < 1e-3 ? [wh * 1e6, 'µWh'] : wh < 1 ? [wh * 1e3, 'mWh'] : [wh, 'Wh'];
+  return `${num(lang, value, { maximumSignificantDigits: 2 })}\u00A0${unit}`;
+}
+
+export const formatTimes = (ratio: number, lang: Lang): string =>
+  num(lang, ratio, { maximumSignificantDigits: 2 });
+
+export const formatShare = (share: number, lang: Lang): string =>
+  num(lang, share, { style: 'percent', maximumSignificantDigits: 2 });
+
+export const formatCount = (n: number, lang: Lang): string => num(lang, n, {});
+
+export const formatDate = (iso: string, lang: Lang): string =>
+  new Intl.DateTimeFormat(numberLocale(lang), { dateStyle: 'long' }).format(new Date(iso));

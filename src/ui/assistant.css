@@ -1,5 +1,14 @@
 /* Component styles: semantic tokens only, logical properties for RTL. */
 :host {
+  /* Shared textile motif (header band, ticket header). */
+  --dl-motif:
+    linear-gradient(135deg, var(--dl-motif-a) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size),
+    linear-gradient(225deg, var(--dl-motif-a) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size),
+    linear-gradient(315deg, var(--dl-motif-b) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size),
+    linear-gradient(45deg, var(--dl-motif-b) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size);
+  /* Torn-paper edges for receipts: zigzag cut with a mask. */
+  --dl-tear-bottom: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dl-tear)) 100% repeat-x;
+  --dl-tear-top: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dl-tear)) 100% repeat-x;
   display: block;
   block-size: 100%;
   font-family: var(--dl-font-body);
@@ -74,15 +83,7 @@ button {
   inset-inline: 0;
   inset-block-end: 0;
   block-size: var(--dl-motif-size);
-  background:
-    linear-gradient(135deg, var(--dl-motif-a) 25%, transparent 25%) 0 0 / var(--dl-motif-size)
-      var(--dl-motif-size),
-    linear-gradient(225deg, var(--dl-motif-a) 25%, transparent 25%) 0 0 / var(--dl-motif-size)
-      var(--dl-motif-size),
-    linear-gradient(315deg, var(--dl-motif-b) 25%, transparent 25%) 0 0 / var(--dl-motif-size)
-      var(--dl-motif-size),
-    linear-gradient(45deg, var(--dl-motif-b) 25%, transparent 25%) 0 0 / var(--dl-motif-size)
-      var(--dl-motif-size);
+  background: var(--dl-motif);
 }
 
 .bar :focus-visible {
@@ -599,6 +600,261 @@ a.cite-chip:hover {
   font-size: var(--dl-text-xs);
   text-align: center;
   color: var(--dl-text-muted);
+}
+
+
+/* ---------- Eco-receipt: strip under each answer ---------- */
+.receipt {
+  margin-inline: var(--dl-space-4);
+  padding: var(--dl-space-3) var(--dl-space-4) calc(var(--dl-space-3) + var(--dl-tear));
+  background: var(--dl-bg-receipt);
+  -webkit-mask: var(--dl-tear-bottom);
+  mask: var(--dl-tear-bottom);
+}
+
+.receipt-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dl-space-2);
+  margin: 0;
+}
+
+.receipt-cell dt {
+  font-size: var(--dl-text-xs);
+  color: var(--dl-text-muted);
+}
+
+.receipt-cell dd {
+  margin: 0;
+  font-size: var(--dl-text-sm);
+  font-weight: var(--dl-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-cell--zero dd {
+  color: var(--dl-ok-text);
+}
+
+.receipt-ratio {
+  margin: var(--dl-space-2) 0 0;
+  font-size: var(--dl-text-xs);
+  color: var(--dl-text-muted);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dl-link);
+  font-size: inherit;
+  font-weight: var(--dl-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Header button that opens the savings ticket */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--dl-send);
+  block-size: var(--dl-send);
+  padding: 0;
+  border: 1px solid var(--dl-border-on-header);
+  border-radius: var(--dl-radius-pill);
+  background: transparent;
+  color: var(--dl-text-on-header);
+}
+
+.icon-button:hover {
+  background: var(--dl-bg-header-hover);
+}
+
+/* ---------- "What Dalil saved": paper ticket in a modal ---------- */
+.savings {
+  inline-size: min(var(--dl-ticket-width), 100% - 2 * var(--dl-space-4));
+  max-block-size: calc(100dvh - 2 * var(--dl-space-4));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dl-text);
+  overflow: visible;
+  filter: drop-shadow(var(--dl-shadow-ticket));
+}
+
+.savings::backdrop {
+  background: var(--dl-backdrop);
+}
+
+.savings[open] {
+  animation: print var(--dl-duration) ease-out;
+}
+
+@keyframes print {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.ticket {
+  max-block-size: calc(100dvh - 2 * var(--dl-space-4));
+  overflow-y: auto;
+  padding: calc(var(--dl-space-5) + var(--dl-tear)) var(--dl-space-5);
+  background: var(--dl-bg-ticket);
+  -webkit-mask: var(--dl-tear-top), var(--dl-tear-bottom);
+  -webkit-mask-size: calc(2 * var(--dl-tear)) 51%;
+  -webkit-mask-position: top, bottom;
+  mask: var(--dl-tear-top), var(--dl-tear-bottom);
+  mask-size: calc(2 * var(--dl-tear)) 51%;
+  mask-position: top, bottom;
+}
+
+.ticket-close {
+  position: absolute;
+  inset-block-start: calc(var(--dl-space-3) + var(--dl-tear));
+  inset-inline-end: var(--dl-space-3);
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dl-radius-pill);
+  background: transparent;
+  color: var(--dl-text-muted);
+}
+
+.ticket-close:hover {
+  background: var(--dl-bg-hover);
+}
+
+.ticket-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--dl-space-1);
+  margin-block-end: var(--dl-space-4);
+  text-align: center;
+}
+
+.ticket-head::after {
+  content: '';
+  inline-size: 100%;
+  block-size: var(--dl-motif-size);
+  margin-block-start: var(--dl-space-3);
+  background: var(--dl-motif);
+}
+
+.ticket-logo {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+.ticket-head h2 {
+  margin: var(--dl-space-2) 0 0;
+  font-size: var(--dl-text-lg);
+  letter-spacing: var(--dl-tracking-tight);
+}
+
+.ticket-head p,
+.ticket-empty {
+  margin: 0;
+  font-size: var(--dl-text-xs);
+  color: var(--dl-text-muted);
+}
+
+.ticket-empty {
+  margin-block-end: var(--dl-space-3);
+  text-align: center;
+}
+
+.ticket-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket-rows + .ticket-rows,
+.ticket-total {
+  margin-block-start: var(--dl-space-3);
+  padding-block-start: var(--dl-space-3);
+  border-block-start: 1px dashed var(--dl-leader);
+}
+
+.ticket-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dl-space-2);
+  padding-block: 0.1875rem;
+  font-size: var(--dl-text-sm);
+}
+
+.ticket-leader {
+  flex: 1;
+  min-inline-size: var(--dl-space-4);
+  border-block-end: 2px dotted var(--dl-leader);
+  transform: translateY(-0.25em);
+}
+
+.ticket-value {
+  font-weight: var(--dl-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ticket-row--total {
+  font-size: var(--dl-text-read);
+  font-weight: var(--dl-weight-bold);
+}
+
+.ticket-row--total .ticket-value {
+  font-size: var(--dl-text-lg);
+  font-weight: var(--dl-weight-bold);
+  color: var(--dl-ok-text);
+}
+
+.ticket-equivalent {
+  margin: var(--dl-space-1) 0 0;
+  font-size: var(--dl-text-sm);
+  text-align: end;
+  color: var(--dl-text-muted);
+}
+
+.ticket-motto {
+  margin: var(--dl-space-5) 0 var(--dl-space-3);
+  font-weight: var(--dl-weight-bold);
+  text-align: center;
+}
+
+.ticket-how {
+  font-size: var(--dl-text-xs);
+  color: var(--dl-text-muted);
+}
+
+.ticket-how summary {
+  cursor: pointer;
+  font-weight: var(--dl-weight-medium);
+  color: var(--dl-link);
+  text-align: center;
+}
+
+.ticket-how ul {
+  margin: var(--dl-space-2) 0 0;
+  padding-inline-start: var(--dl-space-4);
+}
+
+.ticket-how li + li {
+  margin-block-start: var(--dl-space-1);
+}
+
+.ticket-how a {
+  color: var(--dl-link);
+}
+
+.ticket-ref-value {
+  margin-inline-start: var(--dl-space-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 @media (max-width: 34rem) {

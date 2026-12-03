@@ -75,8 +75,18 @@
   --dl-avatar-bg: var(--dl-p-indigo-900);
   --dl-avatar-ink: var(--dl-p-white);
 
+  /* Eco-receipt */
+  --dl-bg-receipt: #e9ecf6;
+  --dl-bg-ticket: var(--dl-p-white);
+  --dl-bg-header-hover: rgb(255 255 255 / 0.12);
+  --dl-backdrop: rgb(14 20 51 / 0.62);
+  --dl-leader: var(--dl-border);
+  --dl-tear: 6px;
+  --dl-ticket-width: 26rem;
+
   /* Elevation */
   --dl-shadow-prompt: 0 6px 24px -8px rgb(27 37 80 / 0.28);
+  --dl-shadow-ticket: 0 24px 48px -16px rgb(0 0 0 / 0.45);
 
   /* Type: system stacks, Arabic gets its own */
   --dl-font-latin: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial,
@@ -159,5 +169,8 @@
     --dl-avatar-bg: var(--dl-p-gold-500);
     --dl-avatar-ink: var(--dl-p-indigo-950);
     --dl-shadow-prompt: 0 6px 24px -8px rgb(0 0 0 / 0.6);
+    --dl-bg-receipt: #222a57;
+    --dl-bg-ticket: #1f2752;
+    --dl-backdrop: rgb(4 6 18 / 0.72);
   }
 }

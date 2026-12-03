@@ -3,6 +3,7 @@ import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.t
 import styles from './assistant.css?inline';
 import { h, icon, keepTogether, logo } from './dom.ts';
 import { dirOf, formatSize, STRINGS, type Strings } from './i18n.ts';
+import { answerReceipt, closeButton, savingsTicket } from './receipt.ts';
 import tokens from './tokens.css?inline';
 
 type StatusKey = 'online-ready' | 'online-preparing' | 'offline-ready' | 'offline-not-ready';
@@ -52,6 +53,13 @@ export class DalilAssistant extends HTMLElement {
   readonly #privacy = h('span', {});
   readonly #syncLine = h('span', { class: 'sync' });
   readonly #hint = h('p', { class: 'hint' }, this.#privacy, ' ', this.#syncLine);
+  readonly #savingsButton = h(
+    'button',
+    { class: 'icon-button', type: 'button', onclick: () => void this.#openSavings() },
+    icon('receipt'),
+  );
+  readonly #dialog = h('dialog', { class: 'savings', 'aria-labelledby': 'dl-savings-title' });
+  #state: AssistantState | null = null;
 
   // What the log currently shows, to append turns instead of redrawing.
   #view: { kind: string; lang: Lang | null; turns: number } = { kind: '', lang: null, turns: 0 };
@@ -86,6 +94,7 @@ export class DalilAssistant extends HTMLElement {
           ),
           this.#status,
           this.#langs,
+          this.#savingsButton,
         ),
         this.#log,
         h(
@@ -106,6 +115,15 @@ export class DalilAssistant extends HTMLElement {
         ),
       ),
     );
+    this.#setupDialog();
+  }
+
+  #setupDialog(): void {
+    // Click on the backdrop closes the dialog (Esc is handled natively).
+    this.#dialog.addEventListener('click', (e) => {
+      if (e.target === this.#dialog) this.#dialog.close();
+    });
+    this.#root.append(this.#dialog);
   }
 
   set store(store: AssistantStore) {
@@ -134,6 +152,7 @@ export class DalilAssistant extends HTMLElement {
   }
 
   #render(state: AssistantState): void {
+    this.#state = state;
     const t = STRINGS[state.lang];
     this.lang = state.lang;
     this.dir = dirOf(state.lang);
@@ -146,6 +165,8 @@ export class DalilAssistant extends HTMLElement {
       h('span', {}, t[STATUS_TEXT[key]] as string),
     );
     this.#renderLangs(state.lang, t);
+    this.#savingsButton.setAttribute('aria-label', t.savingsOpen);
+    this.#savingsButton.title = t.savingsOpen;
 
     this.#label.textContent = t.askLabel;
     this.#input.placeholder = t.askPlaceholder;
@@ -322,8 +343,11 @@ export class DalilAssistant extends HTMLElement {
         { class: 'reply' },
         this.#replyHead(answer.kind, t),
         answer.best
-          ? this.#renderAnswer(answer.kind, answer.best, answer.elapsedMs, t)
+          ? this.#renderAnswer(answer.kind, answer.best, t)
           : this.#renderUnknown(answer.related, state, t),
+        turn.footprint
+          ? answerReceipt(turn.footprint, state.lang, t, () => void this.#openSavings())
+          : null,
         answer.best && answer.related.length
           ? h(
               'div',
@@ -348,7 +372,7 @@ export class DalilAssistant extends HTMLElement {
     );
   }
 
-  #renderAnswer(kind: AnswerKind, best: Chunk, elapsedMs: number, t: Strings): HTMLElement {
+  #renderAnswer(kind: AnswerKind, best: Chunk, t: Strings): HTMLElement {
     const sourceChip = best.url
       ? h(
           'a',
@@ -381,15 +405,27 @@ export class DalilAssistant extends HTMLElement {
         { class: 'cite' },
         h('span', { class: 'visually-hidden' }, `${t.sourceLabel}: `),
         sourceChip,
-        h(
-          'p',
-          { class: 'trust' },
-          t.trustQuoted,
-          elapsedMs > 0 ? ' ' : null,
-          elapsedMs > 0 ? h('span', { class: 'elapsed' }, t.foundIn(elapsedMs.toFixed(1))) : null,
-        ),
+        h('p', { class: 'trust' }, t.trustQuoted),
       ),
     );
+  }
+
+  /** "What Dalil saved": a paper ticket in a native modal dialog. */
+  async #openSavings(): Promise<void> {
+    const state = this.#state;
+    if (!state) return;
+    const t = STRINGS[state.lang];
+    const close = () => this.#dialog.close();
+    const fill = (stored: number | null) =>
+      this.#dialog.replaceChildren(closeButton(t, close), savingsTicket(state.footprint, state.lang, t, stored));
+
+    fill(null);
+    this.#dialog.lang = state.lang;
+    this.#dialog.dir = dirOf(state.lang);
+    if (!this.#dialog.open) this.#dialog.showModal();
+    // Real measurement of what this origin stores (app cache + documents).
+    const estimate = await navigator.storage?.estimate?.().catch(() => null);
+    if (estimate?.usage && this.#dialog.open) fill(estimate.usage);
   }
 
   /** Weak or no match: say so, then point to the closest documents or all topics. */
