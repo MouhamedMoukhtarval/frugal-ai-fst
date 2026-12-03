@@ -6,6 +6,7 @@ import { h, icon, keepTogether, logo } from './dom.ts';
 import { dirOf, formatSize, STRINGS, type Strings } from './i18n.ts';
 import { displayPanel } from './display-panel.ts';
 import { answerReceipt, closeButton, savingsTicket } from './receipt.ts';
+import { sharePanel } from './share-panel.ts';
 import tokens from './tokens.css?inline';
 
 export type Sky = 'dawn' | 'day' | 'dusk' | 'night';
@@ -310,7 +311,7 @@ export class DalilAssistant extends HTMLElement {
 
   #listenButton(turnId: number, chunk: Chunk): HTMLButtonElement {
     const button = h('button', {
-      class: 'listen',
+      class: 'answer-action listen',
       type: 'button',
       hidden: '',
       onclick: () => {
@@ -572,7 +573,23 @@ export class DalilAssistant extends HTMLElement {
         best.heading ? h('p', { class: 'reply-heading' }, best.heading) : null,
       ),
       this.#renderPassage(best),
-      this.#listenButton(turnId, best),
+      h(
+        'div',
+        { class: 'answer-actions' },
+        this.#listenButton(turnId, best),
+        h(
+          'button',
+          {
+            class: 'answer-action',
+            type: 'button',
+            'aria-label': t.shareLabel(best.title),
+            'aria-haspopup': 'dialog',
+            onclick: () => this.#openShare(turnId),
+          },
+          icon('share'),
+          h('span', {}, t.share),
+        ),
+      ),
       h(
         'footer',
         { class: 'cite' },
@@ -584,7 +601,7 @@ export class DalilAssistant extends HTMLElement {
   }
 
   /** Show one panel in the shared native modal (focus trap, Esc and focus return are built in). */
-  #showDialog(variant: 'ticket' | 'display', titleId: string, content: Node[]): void {
+  #showDialog(variant: 'ticket' | 'display' | 'share', titleId: string, content: Node[]): void {
     const state = this.#state;
     if (!state) return;
     const t = STRINGS[state.lang];
@@ -605,6 +622,20 @@ export class DalilAssistant extends HTMLElement {
     const t = STRINGS[state.lang];
     this.#showDialog('ticket', 'dl-savings-title', [
       savingsTicket(state.footprint, state.lang, t, estimate?.usage ?? null),
+    ]);
+  }
+
+  /** "Partager": the message as it will be sent, its SMS cost, and the channels. */
+  #openShare(turnId: number): void {
+    const state = this.#state;
+    const store = this.#store;
+    const draft = store?.shareDraft(turnId);
+    if (!state || !store || !draft) return;
+    this.#showDialog('share', 'dl-share-title', [
+      sharePanel(draft, state.lang, state.online, STRINGS[state.lang], {
+        copy: () => store.share(turnId, 'copy'),
+        native: store.canShareNative() ? () => void store.share(turnId, 'native') : undefined,
+      }),
     ]);
   }
 

@@ -37,6 +37,21 @@ export interface Strings {
   listenStop: string;
   /** Accessible name while reading: names what is being read. */
   listenStopLabel: (title: string) => string;
+  share: string;
+  shareLabel: (title: string) => string;
+  shareTitle: string;
+  shareIntro: string;
+  sharePreview: string;
+  /** e.g. "Costs 2 SMS (245 characters)"; numbers come formatted. */
+  shareCost: (sms: string, chars: string) => string;
+  shareSimplified: (now: string, before: string) => string;
+  shareShortened: (max: string) => string;
+  shareSms: string;
+  shareWhatsapp: string;
+  shareCopy: string;
+  shareCopied: string;
+  shareCopyFailed: string;
+  shareMore: string;
   listenLabel: (title: string) => string;
   syncChecking: string;
   syncFirst: (docs: number, size: string) => string;
@@ -120,6 +135,20 @@ const fr: Strings = {
   listenStop: 'Arrêter',
   listenLabel: (title) => `Écouter la réponse : ${title}`,
   listenStopLabel: (title) => `Arrêter la lecture : ${title}`,
+  share: 'Partager',
+  shareLabel: (title) => `Partager la réponse : ${title}`,
+  shareTitle: 'Partager cette réponse',
+  shareIntro: 'Envoyez-la à un proche. Le SMS part même sans forfait internet.',
+  sharePreview: 'Aperçu du message',
+  shareCost: (sms, chars) => `Coûte ${sms} SMS (${chars} caractères)`,
+  shareSimplified: (now, before) => `Accents simplifiés pour économiser : ${now} SMS au lieu de ${before}.`,
+  shareShortened: (max) => `Réponse raccourcie pour tenir en ${max} SMS au plus.`,
+  shareSms: 'Envoyer par SMS',
+  shareWhatsapp: 'WhatsApp',
+  shareCopy: 'Copier le texte',
+  shareCopied: 'Texte copié.',
+  shareCopyFailed: "Copie impossible : sélectionnez le texte de l'aperçu.",
+  shareMore: 'Autres applications',
   syncChecking: 'Recherche de mises à jour…',
   syncFirst: (n, size) => `${n} documents enregistrés pour l'usage hors ligne (${size}).`,
   syncUpToDate: (n) => `Documents à jour (${n}).`,
@@ -209,6 +238,20 @@ const en: Strings = {
   listenStop: 'Stop',
   listenLabel: (title) => `Listen to the answer: ${title}`,
   listenStopLabel: (title) => `Stop reading: ${title}`,
+  share: 'Share',
+  shareLabel: (title) => `Share the answer: ${title}`,
+  shareTitle: 'Share this answer',
+  shareIntro: 'Send it to someone. SMS works even without mobile data.',
+  sharePreview: 'Message preview',
+  shareCost: (sms, chars) => `Costs ${sms} SMS (${chars} characters)`,
+  shareSimplified: (now, before) => `Accents simplified to save money: ${now} SMS instead of ${before}.`,
+  shareShortened: (max) => `Answer shortened to fit in ${max} SMS at most.`,
+  shareSms: 'Send by SMS',
+  shareWhatsapp: 'WhatsApp',
+  shareCopy: 'Copy text',
+  shareCopied: 'Text copied.',
+  shareCopyFailed: 'Could not copy: select the text in the preview.',
+  shareMore: 'Other apps',
   syncChecking: 'Checking for updates…',
   syncFirst: (n, size) => `${n} documents saved for offline use (${size}).`,
   syncUpToDate: (n) => `Documents up to date (${n}).`,
@@ -296,6 +339,20 @@ const ar: Strings = {
   listenStop: 'إيقاف',
   listenLabel: (title) => `استمع إلى الإجابة: ${title}`,
   listenStopLabel: (title) => `إيقاف القراءة: ${title}`,
+  share: 'مشاركة',
+  shareLabel: (title) => `مشاركة الإجابة: ${title}`,
+  shareTitle: 'مشاركة هذه الإجابة',
+  shareIntro: 'أرسلها إلى أحد معارفك. الرسالة القصيرة تصل حتى بدون باقة إنترنت.',
+  sharePreview: 'معاينة الرسالة',
+  shareCost: (sms, chars) => `عدد الرسائل القصيرة: ${sms} (${chars} حرفاً)`,
+  shareSimplified: (now, before) => `بُسّطت الحروف للتوفير: ${now} رسائل قصيرة بدل ${before}.`,
+  shareShortened: (max) => `اختُصرت الإجابة لتتسع في ${max} رسائل قصيرة على الأكثر.`,
+  shareSms: 'إرسال عبر SMS',
+  shareWhatsapp: 'واتساب',
+  shareCopy: 'نسخ النص',
+  shareCopied: 'تم نسخ النص.',
+  shareCopyFailed: 'تعذّر النسخ: حدِّد النص في المعاينة.',
+  shareMore: 'تطبيقات أخرى',
   syncChecking: 'جارٍ البحث عن تحديثات…',
   syncFirst: (n, size) => `حُفظت ${n} وثيقة للاستعمال بدون إنترنت (${size}).`,
   syncUpToDate: (n) => `الوثائق محدّثة (${n}).`,

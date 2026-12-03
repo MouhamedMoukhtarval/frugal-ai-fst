@@ -6,6 +6,7 @@
  */
 import { AssistantStore } from './application/assistant-store.ts';
 import { BrowserConnectivity } from './infrastructure/browser-connectivity.ts';
+import { BrowserShare } from './infrastructure/browser-share.ts';
 import { BrowserSpeech } from './infrastructure/browser-speech.ts';
 import { HttpKnowledgeRemote } from './infrastructure/http-knowledge-remote.ts';
 import { IndexedDbKnowledgeCache } from './infrastructure/indexeddb-knowledge-cache.ts';
@@ -31,6 +32,7 @@ export function createDalilStore({ manifestUrl, lang }: DalilOptions): Assistant
       stats: new LocalStorageStats(),
       preferences: new LocalStoragePreferences(),
       speech: BrowserSpeech.isSupported() ? new BrowserSpeech() : null,
+      share: new BrowserShare(),
     },
     detectLang(lang),
   );

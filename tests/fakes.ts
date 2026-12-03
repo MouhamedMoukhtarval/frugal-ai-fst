@@ -4,6 +4,7 @@ import type {
   ConnectivityMonitor,
   KnowledgeCache,
   KnowledgeRemote,
+  ShareTarget,
   SpeechSynthesizer,
 } from '../src/domain/ports.ts';
 import type { VoiceMap } from '../src/domain/speech.ts';
@@ -132,5 +133,26 @@ export class FakeSpeech implements SpeechSynthesizer {
   finish(): void {
     this.#onDone?.();
     this.#onDone = null;
+  }
+}
+
+/** Records what was handed to the share sheet or the clipboard. */
+export class FakeShare implements ShareTarget {
+  shared: { text: string; title: string }[] = [];
+  copied: string[] = [];
+  native = true;
+
+  canShareNative(): boolean {
+    return this.native;
+  }
+
+  async shareNative(text: string, title: string): Promise<boolean> {
+    this.shared.push({ text, title });
+    return true;
+  }
+
+  async copy(text: string): Promise<boolean> {
+    this.copied.push(text);
+    return true;
   }
 }

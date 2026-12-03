@@ -75,3 +75,12 @@ export interface SpeechSynthesizer {
   speak(parts: string[], lang: Lang, onDone: () => void): void;
   stop(): void;
 }
+
+/** Hand a text to the phone: the system share sheet, or the clipboard. */
+export interface ShareTarget {
+  /** True when the device offers its own share sheet (WhatsApp, SMS, Bluetooth...). */
+  canShareNative(): boolean;
+  /** Resolves false when the user closes the sheet without sharing. */
+  shareNative(text: string, title: string): Promise<boolean>;
+  copy(text: string): Promise<boolean>;
+}

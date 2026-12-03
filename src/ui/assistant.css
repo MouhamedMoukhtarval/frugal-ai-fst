@@ -482,8 +482,14 @@ a.cite-chip:hover {
   color: var(--dl-text-muted);
 }
 
-/* Listen: read the answer aloud with the device's voice */
-.listen {
+/* Answer actions: Listen (device voice) and Share (SMS first) */
+.answer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dl-space-2);
+}
+
+.answer-action {
   display: inline-flex;
   align-items: center;
   gap: var(--dl-space-2);
@@ -500,11 +506,11 @@ a.cite-chip:hover {
   transition: background var(--dl-duration), color var(--dl-duration);
 }
 
-.listen[hidden] {
+.answer-action[hidden] {
   display: none;
 }
 
-.listen:hover {
+.answer-action:hover {
   background: var(--dl-bg-hover);
 }
 
@@ -712,7 +718,8 @@ a.cite-chip:hover {
 }
 
 .send:active,
-.listen:active,
+.answer-action:active,
+.share-action:active,
 .chip:active {
   transform: scale(0.96);
 }
@@ -1006,6 +1013,112 @@ a.cite-chip:hover {
   }
 }
 
+/* ---------- "Partager": SMS preview, cost, channels ---------- */
+.sms {
+  margin: 0 0 var(--dl-space-3);
+}
+
+/* The message as it will leave the phone: an outgoing SMS bubble. */
+.sms-bubble {
+  /* No inner scroll: at most 3 SMS always fits, and the dialog itself scrolls. */
+  margin: 0;
+  margin-inline-start: var(--dl-space-6);
+  padding: var(--dl-space-3) var(--dl-space-4);
+  border-radius: var(--dl-radius-card);
+  border-end-end-radius: var(--dl-radius-small);
+  background: var(--dl-action-bg);
+  color: var(--dl-action-text);
+  font-size: var(--dl-text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: var(--dl-glass-shadow);
+}
+
+.sms-cost {
+  display: flex;
+  align-items: center;
+  gap: var(--dl-space-2);
+  margin: 0 0 var(--dl-space-2);
+  font-size: var(--dl-text-sm);
+  font-weight: var(--dl-weight-medium);
+}
+
+.sms-meter {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.sms-meter span {
+  inline-size: 1.125rem;
+  block-size: 0.75rem;
+  border: 2px solid var(--dl-action-bg);
+  border-radius: var(--dl-radius-pill);
+}
+
+.sms-meter span[data-used='true'] {
+  background: var(--dl-action-bg);
+}
+
+.sms-note {
+  margin: 0 0 var(--dl-space-2);
+  padding: var(--dl-space-1) var(--dl-space-3);
+  border-radius: var(--dl-radius-small);
+  background: var(--dl-ok-bg);
+  color: var(--dl-ok-text);
+  font-size: var(--dl-text-xs);
+}
+
+.share-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dl-space-2);
+  margin-block-start: var(--dl-space-4);
+}
+
+.share-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dl-space-2);
+  min-block-size: var(--dl-target);
+  padding: var(--dl-space-2) var(--dl-space-3);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border-radius: var(--dl-radius-control);
+  background: var(--dl-bg-surface);
+  color: var(--dl-text);
+  font: inherit;
+  font-size: var(--dl-text-sm);
+  font-weight: var(--dl-weight-medium);
+  text-decoration: none;
+  box-shadow: var(--dl-glass-shine);
+}
+
+.share-action:hover {
+  background: var(--dl-bg-hover);
+}
+
+.share-action--primary {
+  grid-column: 1 / -1;
+  border-color: var(--dl-action-bg);
+  background: var(--dl-action-bg);
+  color: var(--dl-action-text);
+}
+
+.share-action--primary:hover {
+  background: var(--dl-action-bg-hover);
+}
+
+.share-status {
+  min-block-size: 1.5em;
+  margin: var(--dl-space-2) 0 0;
+  font-size: var(--dl-text-sm);
+  color: var(--dl-ok-text);
+}
+
+.share-status[data-ok='false'] {
+  color: var(--dl-danger);
+}
+
 /* ---------- Header tools and "Affichage" panel ---------- */
 .tools {
   display: inline-flex;
@@ -1141,7 +1254,9 @@ a.cite-chip:hover {
   .prompt,
   .question,
   .bar,
-  .listen {
+  .answer-action,
+  .share-action,
+  .sms-bubble {
     border: 1px solid CanvasText;
   }
 

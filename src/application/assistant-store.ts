@@ -8,6 +8,7 @@ import {
 } from '../domain/footprint.ts';
 import { KnowledgeBase, type Topic } from '../domain/knowledge-base.ts';
 import type { Contrast, Preferences, TextSize } from '../domain/preferences.ts';
+import { composeShare, type ShareDraft } from '../domain/share.ts';
 import { canSpeak, speechText, splitForSpeech, type VoiceMap } from '../domain/speech.ts';
 import type {
   ConnectivityMonitor,
@@ -15,6 +16,7 @@ import type {
   KnowledgeRemote,
   PreferencesRepository,
   RetrieverFactory,
+  ShareTarget,
   SpeechSynthesizer,
   StatsRepository,
 } from '../domain/ports.ts';
@@ -77,7 +79,11 @@ export interface AssistantDeps {
   preferences: PreferencesRepository;
   /** Absent when the browser cannot speak: the listen button is then never shown. */
   speech?: SpeechSynthesizer | null;
+  /** System share sheet and clipboard; absent in tests or when unsupported. */
+  share?: ShareTarget | null;
 }
+
+export type ShareChannel = 'native' | 'copy';
 
 type Listener = (state: AssistantState) => void;
 
@@ -217,6 +223,25 @@ export class AssistantStore {
     speech.speak(splitForSpeech(speechText(best)), best.lang, () => {
       if (this.#state.speech.speakingTurn === turnId) this.#setSpeech({ speakingTurn: null });
     });
+  }
+
+  /** The answer of a turn as a message that costs as few SMS as possible. */
+  shareDraft(turnId: number): ShareDraft | null {
+    const best = this.#state.turns.find((turn) => turn.id === turnId)?.answer.best;
+    return best ? composeShare(best) : null;
+  }
+
+  canShareNative(): boolean {
+    return this.#deps.share?.canShareNative() ?? false;
+  }
+
+  /** Resolves true when the text was handed over (shared or copied). */
+  async share(turnId: number, channel: ShareChannel): Promise<boolean> {
+    const target = this.#deps.share;
+    const draft = this.shareDraft(turnId);
+    if (!target || !draft) return false;
+    const title = this.#state.turns.find((turn) => turn.id === turnId)?.answer.best?.title ?? '';
+    return channel === 'native' ? target.shareNative(draft.text, title) : target.copy(draft.text);
   }
 
   stopListening(): void {
