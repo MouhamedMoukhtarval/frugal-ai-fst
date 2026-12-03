@@ -230,6 +230,15 @@ export class DalilAssistant extends HTMLElement {
     this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
   }
 
+  /** `sky` can change at any time (host app, or ?sky= in the standalone demo). */
+  static get observedAttributes(): string[] {
+    return ['sky'];
+  }
+
+  attributeChangedCallback(name: string): void {
+    if (name === 'sky' && this.isConnected) this.#updateSky();
+  }
+
   connectedCallback(): void {
     if (!this.#store && DalilAssistant.storeFactory) this.store = DalilAssistant.storeFactory(this);
     if (this.#store && !this.#unsubscribe) {

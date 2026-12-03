@@ -19,6 +19,10 @@ npm run lint
 
 Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served under a sub-path.
 
+**Deploy:** `.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main` (lint, tests and build gate it; the sub-path is set automatically and offline mode works under it). One-time setup: *Settings → Pages → Source: GitHub Actions*.
+
+**Demo:** [docs/DEMO.md](docs/DEMO.md) has the 5-minute jury script, likely questions and the low-end phone check. Add `?sky=dawn|day|dusk|night` to the URL to show one sky.
+
 ## Demo scenario (online, then offline)
 
 1. `npm run build && npm run preview`, open http://localhost:4173.

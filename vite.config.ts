@@ -19,8 +19,9 @@ export default defineConfig(({ mode }) => {
           short_name: 'Dalil',
           description: 'Answers from local documents, even without internet.',
           lang: 'fr',
-          theme_color: '#1b2550',
-          background_color: '#f2f3f8',
+          // Splash screen and status bar of the installed app: sky and sand from tokens.css.
+          theme_color: '#bfddea',
+          background_color: '#fbf4e8',
           display: 'standalone',
           start_url: '.',
           icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],

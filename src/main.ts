@@ -12,6 +12,10 @@ if (!customElements.get(TAG)) customElements.define(TAG, DalilAssistant);
 const element = document.querySelector<DalilAssistant>(TAG);
 if (!element) throw new Error(`<${TAG}> not found in the page`);
 
+// Demo helper: ?sky=dawn|day|dusk|night shows one scenery (the element validates the value).
+const sky = new URLSearchParams(location.search).get('sky');
+if (sky) element.setAttribute('sky', sky);
+
 const store = createDalilStore({
   manifestUrl: new URL(
     element.getAttribute('manifest-url') ?? `${import.meta.env.BASE_URL}knowledge/manifest.json`,

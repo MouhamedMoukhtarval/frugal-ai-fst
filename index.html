@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Dalil: an assistant that answers from local documents, even without internet." />
-    <meta name="theme-color" content="#1b2550" />
+    <!-- Browser chrome matches the scenery: midday sky by day, desert night in dark mode (tokens.css). -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#bfddea" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12233b" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Dalil</title>
     <style>
@@ -12,7 +14,14 @@
       body {
         height: 100%;
         margin: 0;
-        background: #f2f3f8;
+        /* Before the component loads: the sand canvas of tokens.css, no flash of another color. */
+        background: #fbf4e8;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #141a33;
+        }
       }
     </style>
   </head>
