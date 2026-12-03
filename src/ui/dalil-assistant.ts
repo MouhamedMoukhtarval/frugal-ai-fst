@@ -3,7 +3,7 @@ import { canSpeak } from '../domain/speech.ts';
 import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
 import styles from './assistant.css?inline';
 import { h, icon, keepTogether, logo } from './dom.ts';
-import { dirOf, formatSize, STRINGS, type Strings } from './i18n.ts';
+import { dirOf, formatCount, formatSize, STRINGS, type Strings } from './i18n.ts';
 import { displayPanel } from './display-panel.ts';
 import { answerReceipt, closeButton, savingsTicket } from './receipt.ts';
 import { sharePanel } from './share-panel.ts';
@@ -19,6 +19,11 @@ export function skyAt(hour: number): Sky {
   if (hour >= 17 && hour < 20) return 'dusk';
   return 'night';
 }
+
+/** Longest question accepted; the counter appears from 80 % of it. */
+const MAX_QUESTION = 300;
+const COUNTER_FROM = 0.8;
+const COUNTER_WARN = 0.95;
 
 type StatusKey = 'online-ready' | 'online-preparing' | 'offline-ready' | 'offline-not-ready';
 
@@ -59,13 +64,21 @@ export class DalilAssistant extends HTMLElement {
   readonly #announcer = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
   readonly #contrastQuery = matchMedia('(prefers-contrast: more)');
   readonly #label = h('label', { class: 'visually-hidden', for: 'dl-question' });
-  readonly #input = h('input', {
+  /** Grows with the question; Enter sends, Shift+Enter adds a line. */
+  readonly #input = h('textarea', {
     id: 'dl-question',
-    type: 'text',
+    rows: '1',
+    // Follows what is typed: French in the Arabic interface stays left-to-right.
+    dir: 'auto',
     autocomplete: 'off',
     enterkeyhint: 'send',
-    maxlength: '300',
+    maxlength: String(MAX_QUESTION),
+    'aria-describedby': 'dl-counter',
+    oninput: () => this.#onInput(),
+    onkeydown: (e: Event) => this.#onInputKey(e as KeyboardEvent),
   });
+  /** Shown only near the limit, so it never distracts from short questions. */
+  readonly #counter = h('span', { class: 'counter', id: 'dl-counter', hidden: '' });
   readonly #submit = h('button', { class: 'send', type: 'submit' }, icon('send'));
   readonly #privacy = h('span', {});
   readonly #syncLine = h('span', { class: 'sync' });
@@ -82,6 +95,14 @@ export class DalilAssistant extends HTMLElement {
   );
   readonly #dialog = h('dialog', { class: 'sheet' });
   readonly #composer = h('section', { class: 'composer' });
+  readonly #prompt = h(
+    'form',
+    { class: 'prompt', onsubmit: (e: Event) => this.#onSubmit(e) },
+    this.#label,
+    this.#input,
+    this.#counter,
+    this.#submit,
+  );
   readonly #bar = h('header', { class: 'bar' });
   /** The header and question bar float over the log: keep its padding equal to their height. */
   readonly #resize = new ResizeObserver(() => {
@@ -138,13 +159,7 @@ export class DalilAssistant extends HTMLElement {
       h(
         'div',
         { class: 'column' },
-        h(
-          'form',
-          { class: 'prompt', onsubmit: (e: Event) => this.#onSubmit(e) },
-          this.#label,
-          this.#input,
-          this.#submit,
-        ),
+        this.#prompt,
         this.#hint,
       ),
     );
@@ -237,7 +252,33 @@ export class DalilAssistant extends HTMLElement {
     const question = this.#input.value;
     if (!question.trim()) return;
     this.#input.value = '';
+    this.#onInput();
     void this.#store?.ask(question);
+  }
+
+  #onInputKey(event: KeyboardEvent): void {
+    // Keep Enter for input methods that are composing a word (Arabic, Chinese, ...).
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    this.#prompt.requestSubmit();
+  }
+
+  /** Fit the box to the text (CSS caps it at a few lines) and update the counter. */
+  #onInput(): void {
+    const input = this.#input;
+    input.style.blockSize = 'auto';
+    input.style.blockSize = `${input.scrollHeight}px`;
+    this.#prompt.dataset.multiline = String(input.value.includes('\n') || input.offsetHeight > this.#submit.offsetHeight + 4);
+
+    const length = input.value.length;
+    const t = STRINGS[this.#state?.lang ?? 'fr'];
+    this.#counter.hidden = length < MAX_QUESTION * COUNTER_FROM;
+    this.#counter.dataset.warn = String(length >= MAX_QUESTION * COUNTER_WARN);
+    // Short on screen, a full sentence for screen readers (the field's description).
+    this.#counter.replaceChildren(
+      h('span', { 'aria-hidden': 'true' }, `${formatCount(length, this.#state?.lang ?? 'fr')}/${formatCount(MAX_QUESTION, this.#state?.lang ?? 'fr')}`),
+      h('span', { class: 'visually-hidden' }, t.charCount(length, MAX_QUESTION)),
+    );
   }
 
   #render(state: AssistantState): void {

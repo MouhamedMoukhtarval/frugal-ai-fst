@@ -38,6 +38,8 @@ export interface Strings {
   /** Accessible name while reading: names what is being read. */
   listenStopLabel: (title: string) => string;
   share: string;
+  /** Characters typed out of the maximum, e.g. "263/300". */
+  charCount: (n: number, max: number) => string;
   shareLabel: (title: string) => string;
   shareTitle: string;
   shareIntro: string;
@@ -136,6 +138,7 @@ const fr: Strings = {
   listenLabel: (title) => `Écouter la réponse : ${title}`,
   listenStopLabel: (title) => `Arrêter la lecture : ${title}`,
   share: 'Partager',
+  charCount: (n, max) => `${formatCount(n, 'fr')}/${formatCount(max, 'fr')} caractères`,
   shareLabel: (title) => `Partager la réponse : ${title}`,
   shareTitle: 'Partager cette réponse',
   shareIntro: 'Envoyez-la à un proche. Le SMS part même sans forfait internet.',
@@ -239,6 +242,7 @@ const en: Strings = {
   listenLabel: (title) => `Listen to the answer: ${title}`,
   listenStopLabel: (title) => `Stop reading: ${title}`,
   share: 'Share',
+  charCount: (n, max) => `${formatCount(n, 'en')}/${formatCount(max, 'en')} characters`,
   shareLabel: (title) => `Share the answer: ${title}`,
   shareTitle: 'Share this answer',
   shareIntro: 'Send it to someone. SMS works even without mobile data.',
@@ -340,6 +344,7 @@ const ar: Strings = {
   listenLabel: (title) => `استمع إلى الإجابة: ${title}`,
   listenStopLabel: (title) => `إيقاف القراءة: ${title}`,
   share: 'مشاركة',
+  charCount: (n, max) => `${formatCount(n, 'ar')}/${formatCount(max, 'ar')} حرفاً`,
   shareLabel: (title) => `مشاركة الإجابة: ${title}`,
   shareTitle: 'مشاركة هذه الإجابة',
   shareIntro: 'أرسلها إلى أحد معارفك. الرسالة القصيرة تصل حتى بدون باقة إنترنت.',

@@ -34,9 +34,9 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 104 KB (33.1 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 105.5 KB (33.6 KB gzip) |
 | App shell cached by the service worker | 108 KB |
-| Embed script for the host app (`dalil.js`) | 100.5 KB (31.7 KB gzip) |
+| Embed script for the host app (`dalil.js`) | 102 KB (32.2 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |

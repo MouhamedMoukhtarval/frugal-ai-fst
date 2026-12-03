@@ -661,7 +661,8 @@ a.cite-chip:hover {
 
 .prompt {
   display: flex;
-  align-items: center;
+  /* Send stays at the bottom when the question grows. */
+  align-items: flex-end;
   gap: var(--dl-space-2);
   padding: var(--dl-space-1);
   padding-inline-start: var(--dl-space-5);
@@ -675,28 +676,64 @@ a.cite-chip:hover {
   border-color: var(--dl-border-strong);
 }
 
-.prompt input {
+/* A pill for one line, a rounded card once the question wraps. */
+.prompt[data-multiline='true'] {
+  border-radius: var(--dl-radius-float);
+}
+
+.prompt textarea {
   flex: 1;
   min-inline-size: 0;
+  /* One line centred in a 44px target; at most about 5 lines, then it scrolls. */
   min-block-size: var(--dl-send);
-  padding: 0;
+  max-block-size: calc(5lh + var(--dl-send) - 1lh);
+  padding: calc((var(--dl-send) - 1lh) / 2) 0;
   border: 0;
   background: transparent;
   color: var(--dl-text);
   font: inherit;
+  resize: none;
+  overflow-y: auto;
 }
 
-/* The whole prompt box shows focus; the input itself needs no ring. */
-.prompt input::placeholder {
+/* The whole prompt box shows focus; the field itself needs no ring. */
+.prompt textarea::placeholder {
   color: var(--dl-text-muted);
   opacity: 1;
 }
 
-.prompt input:focus-visible {
+/* A long hint stays on one line (a textarea also sizes itself on its placeholder). */
+.prompt textarea:placeholder-shown {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prompt textarea:focus-visible {
   outline: none;
 }
 
-.prompt:has(input:focus-visible) {
+/* Characters left: appears near the limit only. */
+.counter {
+  align-self: center;
+  flex: none;
+  padding: 0 var(--dl-space-2);
+  border-radius: var(--dl-radius-pill);
+  font-size: var(--dl-text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--dl-text-muted);
+}
+
+.counter[hidden] {
+  display: none;
+}
+
+.counter[data-warn='true'] {
+  background: var(--dl-warn-bg);
+  color: var(--dl-warn-text);
+}
+
+.prompt:has(textarea:focus-visible) {
   outline: var(--dl-focus-width) solid var(--dl-focus);
   outline-offset: 2px;
 }
