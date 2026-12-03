@@ -1,0 +1,35 @@
+/**
+ * Composition root: the only module that knows every concrete adapter.
+ * Used by both the standalone app (main.ts) and the embed build (embed.ts).
+ * Swap an adapter here (e.g. a KnowledgeRemote reading the national
+ * challenge app's API) without touching the domain or the UI.
+ */
+import { AssistantStore } from './application/assistant-store.ts';
+import { BrowserConnectivity } from './infrastructure/browser-connectivity.ts';
+import { HttpKnowledgeRemote } from './infrastructure/http-knowledge-remote.ts';
+import { IndexedDbKnowledgeCache } from './infrastructure/indexeddb-knowledge-cache.ts';
+import { LocalStoragePreferences } from './infrastructure/local-storage-preferences.ts';
+import { LocalStorageStats } from './infrastructure/local-storage-stats.ts';
+import { createMiniSearchRetriever } from './infrastructure/minisearch-retriever.ts';
+import { detectLang } from './ui/i18n.ts';
+
+export interface DalilOptions {
+  /** Absolute URL of knowledge/manifest.json. */
+  manifestUrl: URL;
+  /** Preferred language (fr | ar | en); otherwise the browser's. */
+  lang?: string | null;
+}
+
+export function createDalilStore({ manifestUrl, lang }: DalilOptions): AssistantStore {
+  return new AssistantStore(
+    {
+      remote: new HttpKnowledgeRemote(manifestUrl),
+      cache: new IndexedDbKnowledgeCache(),
+      createRetriever: createMiniSearchRetriever,
+      connectivity: new BrowserConnectivity(),
+      stats: new LocalStorageStats(),
+      preferences: new LocalStoragePreferences(),
+    },
+    detectLang(lang),
+  );
+}

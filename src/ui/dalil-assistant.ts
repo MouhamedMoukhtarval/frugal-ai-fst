@@ -69,6 +69,19 @@ export class DalilAssistant extends HTMLElement {
   );
   readonly #dialog = h('dialog', { class: 'sheet' });
   readonly #composer = h('section', { class: 'composer' });
+  readonly #brandHeading = h(
+    'div',
+    { class: 'brand-name', role: 'heading' },
+    h('span', { class: 'brand-latin', lang: 'fr' }, 'Dalil'),
+    h('span', { class: 'brand-ar', lang: 'ar', dir: 'rtl' }, 'دليل'),
+  );
+  #readyAnnounced = false;
+
+  /**
+   * Set by the embed build: creates a store for any <dalil-assistant> that
+   * appears on the page (including ones a framework adds later).
+   */
+  static storeFactory: ((element: DalilAssistant) => AssistantStore) | null = null;
   #state: AssistantState | null = null;
 
   // What the log currently shows, to append turns instead of redrawing.
@@ -93,12 +106,7 @@ export class DalilAssistant extends HTMLElement {
             h(
               'div',
               { class: 'brand-words' },
-              h(
-                'h1',
-                { class: 'brand-name' },
-                h('span', { class: 'brand-latin', lang: 'fr' }, 'Dalil'),
-                h('span', { class: 'brand-ar', lang: 'ar', dir: 'rtl' }, 'دليل'),
-              ),
+              this.#brandHeading,
               this.#tagline,
             ),
           ),
@@ -136,8 +144,12 @@ export class DalilAssistant extends HTMLElement {
     this.#root.append(this.#dialog);
   }
 
-  /** "/" puts the cursor in the question box, unless the user is typing elsewhere. */
+  /**
+   * "/" puts the cursor in the question box, unless the user is typing
+   * elsewhere. Opt-in with the `shortcut` attribute, so a host app keeps its own keys.
+   */
   readonly #onKeydown = (event: KeyboardEvent): void => {
+    if (!this.hasAttribute('shortcut')) return;
     if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || this.#dialog.open) return;
     const target = event.composedPath()[0] as HTMLElement | undefined;
     if (target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
@@ -160,7 +172,23 @@ export class DalilAssistant extends HTMLElement {
     if (this.isConnected) this.#unsubscribe = store.subscribe((s) => this.#render(s));
   }
 
+  /** Ask a question from the host app (e.g. a "Ask Dalil" button elsewhere on the page). */
+  ask(question: string): Promise<void> {
+    return this.#store?.ask(question) ?? Promise.resolve();
+  }
+
+  /** Heading level relative to the `heading-level` attribute (default 1: Dalil is the page title). */
+  #level(offset: number): string {
+    const base = Number(this.getAttribute('heading-level'));
+    return String(Math.min(6, (base >= 1 && base <= 5 ? base : 1) + offset));
+  }
+
+  #emit(name: string, detail: unknown): void {
+    this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
+  }
+
   connectedCallback(): void {
+    if (!this.#store && DalilAssistant.storeFactory) this.store = DalilAssistant.storeFactory(this);
     if (this.#store && !this.#unsubscribe) {
       this.#unsubscribe = this.#store.subscribe((s) => this.#render(s));
     }
@@ -191,6 +219,11 @@ export class DalilAssistant extends HTMLElement {
     this.dataset.textSize = state.prefs.textSize;
     this.dataset.contrast = state.prefs.contrast ?? (this.#contrastQuery.matches ? 'high' : 'standard');
 
+    this.#brandHeading.setAttribute('aria-level', this.#level(0));
+    if (state.status === 'ready' && !this.#readyAnnounced) {
+      this.#readyAnnounced = true;
+      this.#emit('dalil:ready', { lang: state.lang, docCount: state.sync.docCount });
+    }
     this.#tagline.textContent = t.tagline;
     const key = statusKey(state);
     this.#status.dataset.state = key;
@@ -281,7 +314,15 @@ export class DalilAssistant extends HTMLElement {
     this.#view = { kind, lang: state.lang, turns: state.turns.length };
   }
 
-  #announce({ answer }: Turn, t: Strings): void {
+  #announce({ answer, question }: Turn, t: Strings): void {
+    this.#emit('dalil:answer', {
+      question,
+      kind: answer.kind,
+      docId: answer.best?.docId ?? null,
+      title: answer.best?.title ?? null,
+      source: answer.best?.source ?? null,
+      confidence: answer.confidence,
+    });
     const message =
       answer.kind === 'answer' && answer.best
         ? t.announceAnswer(answer.best.title)
@@ -304,7 +345,7 @@ export class DalilAssistant extends HTMLElement {
           h(
             'div',
             { class: 'error', role: 'alert' },
-            h('h2', {}, t.errorTitle),
+            h('p', { class: 'error-title', role: 'heading', 'aria-level': this.#level(1) }, t.errorTitle),
             h('p', {}, t.errorBody),
             state.errorDetail ? h('code', { dir: 'ltr' }, state.errorDetail) : null,
             h('button', { class: 'retry', type: 'button', onclick: () => void this.#store?.init() }, t.retry),
@@ -322,8 +363,8 @@ export class DalilAssistant extends HTMLElement {
     return h(
       'section',
       { class: 'empty' },
-      h('h2', {}, t.emptyTitle),
-      h('p', {}, t.emptyBody),
+      h('p', { class: 'empty-title', role: 'heading', 'aria-level': this.#level(1) }, t.emptyTitle),
+      h('p', { class: 'empty-body' }, t.emptyBody),
       state.examples.length ? h('p', { class: 'group-label' }, t.examplesLabel) : null,
       state.examples.length
         ? h(
@@ -390,8 +431,8 @@ export class DalilAssistant extends HTMLElement {
       'article',
       { class: 'turn' },
       h(
-        'h2',
-        { class: 'question', dir: 'auto' },
+        'p',
+        { class: 'question', dir: 'auto', role: 'heading', 'aria-level': this.#level(1) },
         h('span', { class: 'visually-hidden' }, `${t.youAsked}: `),
         keepTogether(turn.question),
       ),
@@ -453,7 +494,7 @@ export class DalilAssistant extends HTMLElement {
       h(
         'div',
         { lang: best.lang, dir: dirOf(best.lang) },
-        h('h3', { class: 'reply-title' }, keepTogether(best.title)),
+        h('p', { class: 'reply-title', role: 'heading', 'aria-level': this.#level(2) }, keepTogether(best.title)),
         best.heading ? h('p', { class: 'reply-heading' }, best.heading) : null,
       ),
       this.#renderPassage(best),

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>Démo d'intégration de Dalil</title>
+    <style>
+      /* A neutral stand-in for the national challenge app (not part of Dalil). */
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #1d2a2a;
+        background: #eef4f2;
+      }
+      body {
+        margin: 0;
+      }
+      .host-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1.25rem;
+        background: #0f5e57;
+        color: #fff;
+      }
+      .host-header h1 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+      .host-header input {
+        margin-inline-start: auto;
+        padding: 0.5rem 0.75rem;
+        border: 0;
+        border-radius: 0.5rem;
+        min-width: 12rem;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+        gap: 1.25rem;
+        padding: 1.25rem;
+      }
+      @media (max-width: 50rem) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .host-card {
+        padding: 1.25rem;
+        border-radius: 0.75rem;
+        background: #fff;
+      }
+      .host-card h2 {
+        margin-top: 0;
+      }
+      .host-card button {
+        margin: 0.25rem 0.25rem 0.25rem 0;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #0f5e57;
+        border-radius: 0.5rem;
+        background: #fff;
+        color: #0f5e57;
+        cursor: pointer;
+      }
+      #events {
+        max-height: 12rem;
+        overflow: auto;
+        padding: 0.5rem 0.5rem 0.5rem 2rem;
+        background: #f4f7f6;
+        font-size: 0.8125rem;
+      }
+      /* Dalil fills the panel; the host decides its size and may override tokens. */
+      dalil-assistant {
+        height: 640px;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        --dl-action-bg: #0f5e57;
+        --dl-action-bg-hover: #0b4843;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="host-header">
+      <h1>Application du défi national (démo)</h1>
+      <input id="host-search" type="search" placeholder="Recherche de l'application hôte" aria-label="Recherche de l'application hôte" />
+    </header>
+    <div class="layout">
+      <main class="host-card">
+        <h2>Contenu de l'application hôte</h2>
+        <p>Cette page simule l'application du défi national. Dalil est intégré à droite avec une seule balise.</p>
+        <p>Boutons de l'hôte qui interrogent Dalil (méthode <code>ask()</code>) :</p>
+        <button type="button" data-ask="Comment créer un mot de passe solide ?">Mot de passe</button>
+        <button type="button" data-ask="On me demande mon code par SMS, est-ce une arnaque ?">Arnaque SMS</button>
+        <button type="button" data-ask="Quelle est la capitale du Japon ?">Question hors sujet</button>
+        <h2>Événements reçus de Dalil</h2>
+        <ol id="events" aria-live="polite"></ol>
+      </main>
+      <aside aria-label="Assistant Dalil">
+        <dalil-assistant heading-level="2"></dalil-assistant>
+      </aside>
+    </div>
+
+    <script src="./dalil.js" defer></script>
+    <script>
+      const dalil = document.querySelector('dalil-assistant');
+      const log = (text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        document.getElementById('events').append(li);
+      };
+      dalil.addEventListener('dalil:ready', (e) => log(`dalil:ready ${JSON.stringify(e.detail)}`));
+      dalil.addEventListener('dalil:answer', (e) => log(`dalil:answer ${JSON.stringify(e.detail)}`));
+      document.querySelectorAll('[data-ask]').forEach((button) =>
+        button.addEventListener('click', () => dalil.ask(button.dataset.ask)),
+      );
+    </script>
+  </body>
+</html>

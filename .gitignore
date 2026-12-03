@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-embed/
 dev-dist/
 # Generated from content/docs by `npm run knowledge`
 public/knowledge/

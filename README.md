@@ -34,8 +34,9 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 83 KB (26.5 KB gzip) |
-| App shell cached by the service worker | 87.8 KB |
+| App JavaScript (incl. CSS, 3 languages) | 84 KB (26.9 KB gzip) |
+| App shell cached by the service worker | 89 KB |
+| Embed script for the host app (`dalil.js`) | 80.5 KB (25.4 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
@@ -165,7 +166,16 @@ IndexedDB database `dalil` (version 1):
 
 ## Embedding in the national challenge app
 
-`<dalil-assistant>` is a standard Web Component with Shadow DOM, so it works inside any framework. The host page can restyle it by overriding the `--dl-*` tokens on the element and can point it at another content source with `manifest-url="..."`.
+`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 80 KB / 25 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
+
+```html
+<script src="/dalil/dalil.js" defer></script>
+<dalil-assistant heading-level="2" style="height: 600px"></dalil-assistant>
+```
+
+`<dalil-assistant>` is a standard Web Component with Shadow DOM, so it works inside any framework. It follows the page's language, registers no service worker (no conflict with the host's), exposes `ask(question)` and emits `dalil:ready` / `dalil:answer` events, and can be restyled by overriding the `--dl-*` tokens. `npm run preview:embed` serves a demo host page at http://localhost:4174/demo.html.
+
+Full guide for the host app: [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
 ## Privacy
 

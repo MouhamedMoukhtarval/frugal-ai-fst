@@ -1,18 +1,10 @@
 /**
- * Composition root: the only file that knows every concrete adapter.
- * Swap an adapter here (e.g. a KnowledgeRemote reading the national
- * challenge app's API) without touching the domain or the UI.
+ * Standalone app entry: one full-page <dalil-assistant>, plus the service
+ * worker that caches the app shell for offline use.
  */
 import { registerSW } from 'virtual:pwa-register';
-import { AssistantStore } from './application/assistant-store.ts';
-import { BrowserConnectivity } from './infrastructure/browser-connectivity.ts';
-import { HttpKnowledgeRemote } from './infrastructure/http-knowledge-remote.ts';
-import { IndexedDbKnowledgeCache } from './infrastructure/indexeddb-knowledge-cache.ts';
-import { LocalStoragePreferences } from './infrastructure/local-storage-preferences.ts';
-import { LocalStorageStats } from './infrastructure/local-storage-stats.ts';
-import { createMiniSearchRetriever } from './infrastructure/minisearch-retriever.ts';
+import { createDalilStore } from './composition.ts';
 import { DalilAssistant } from './ui/dalil-assistant.ts';
-import { detectLang } from './ui/i18n.ts';
 
 const TAG = 'dalil-assistant';
 if (!customElements.get(TAG)) customElements.define(TAG, DalilAssistant);
@@ -20,22 +12,13 @@ if (!customElements.get(TAG)) customElements.define(TAG, DalilAssistant);
 const element = document.querySelector<DalilAssistant>(TAG);
 if (!element) throw new Error(`<${TAG}> not found in the page`);
 
-const manifestUrl = new URL(
-  element.getAttribute('manifest-url') ?? `${import.meta.env.BASE_URL}knowledge/manifest.json`,
-  document.baseURI,
-);
-
-const store = new AssistantStore(
-  {
-    remote: new HttpKnowledgeRemote(manifestUrl),
-    cache: new IndexedDbKnowledgeCache(),
-    createRetriever: createMiniSearchRetriever,
-    connectivity: new BrowserConnectivity(),
-    stats: new LocalStorageStats(),
-    preferences: new LocalStoragePreferences(),
-  },
-  detectLang(element.getAttribute('lang')),
-);
+const store = createDalilStore({
+  manifestUrl: new URL(
+    element.getAttribute('manifest-url') ?? `${import.meta.env.BASE_URL}knowledge/manifest.json`,
+    document.baseURI,
+  ),
+  lang: element.getAttribute('lang'),
+});
 element.store = store;
 void store.init();
 

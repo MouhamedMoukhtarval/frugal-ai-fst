@@ -203,14 +203,15 @@ button {
   padding-block: var(--dl-space-5);
 }
 
-.empty h2 {
+.empty-title {
   margin: 0 0 var(--dl-space-2);
+  font-weight: var(--dl-weight-bold);
   font-size: var(--dl-text-xl);
   line-height: var(--dl-leading-tight);
   letter-spacing: var(--dl-tracking-tight);
 }
 
-.empty > p {
+.empty-body {
   margin: 0 0 var(--dl-space-5);
   max-inline-size: 34rem;
   color: var(--dl-text-muted);
@@ -372,6 +373,7 @@ button {
 
 .reply-title {
   margin: 0;
+  font-weight: var(--dl-weight-bold);
   font-size: var(--dl-text-lg);
   line-height: var(--dl-leading-tight);
   letter-spacing: var(--dl-tracking-tight);
@@ -508,8 +510,9 @@ a.cite-chip:hover {
   background: var(--dl-danger-bg);
 }
 
-.error h2 {
+.error-title {
   margin: 0 0 var(--dl-space-2);
+  font-weight: var(--dl-weight-bold);
   font-size: var(--dl-text-lg);
 }
 

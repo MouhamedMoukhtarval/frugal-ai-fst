@@ -11,7 +11,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:embed": "npm run knowledge && tsc --noEmit && vite build -c vite.embed.config.ts && node --input-type=module -e \"import {copyFileSync} from 'node:fs'; copyFileSync('embed/demo.html','dist-embed/demo.html')\"",
+    "preview:embed": "vite preview --outDir dist-embed --port 4174"
   },
   "dependencies": {
     "minisearch": "^7.2.0"

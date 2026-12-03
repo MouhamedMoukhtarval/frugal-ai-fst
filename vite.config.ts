@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   return {
     // Set BASE_PATH when the app is served under a sub-path (see .env.example).
     base: env.BASE_PATH || '/',
+    define: { __DALIL_VERSION__: JSON.stringify(process.env.npm_package_version ?? 'dev') },
     build: { target: 'es2022' },
     plugins: [
       VitePWA({

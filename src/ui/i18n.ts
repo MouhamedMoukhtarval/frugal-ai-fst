@@ -332,9 +332,10 @@ export const STRINGS: Record<Lang, Strings> = { fr, en, ar };
 export const dirOf = (lang: Lang): 'rtl' | 'ltr' => (lang === 'ar' ? 'rtl' : 'ltr');
 
 /** Explicit choice, else the browser's language, else French. */
-export function detectLang(explicit?: string | null): Lang {
-  if (isLang(explicit)) return explicit;
-  for (const tag of navigator.languages ?? [navigator.language]) {
+export function detectLang(...hints: (string | null | undefined)[]): Lang {
+  // Hints first (element, then host page), then the browser; "fr-FR" counts as "fr".
+  for (const tag of [...hints, ...(navigator.languages ?? [navigator.language])]) {
+    if (!tag) continue;
     const base = tag.slice(0, 2).toLowerCase();
     if (isLang(base)) return base;
   }
