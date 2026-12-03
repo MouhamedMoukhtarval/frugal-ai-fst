@@ -8,6 +8,17 @@ import { displayPanel } from './display-panel.ts';
 import { answerReceipt, closeButton, savingsTicket } from './receipt.ts';
 import tokens from './tokens.css?inline';
 
+export type Sky = 'dawn' | 'day' | 'dusk' | 'night';
+const SKIES: readonly Sky[] = ['dawn', 'day', 'dusk', 'night'];
+
+/** The scenery follows the device's clock: 5–8 h dawn, 8–17 h day, 17–20 h dusk, else night. */
+export function skyAt(hour: number): Sky {
+  if (hour >= 5 && hour < 8) return 'dawn';
+  if (hour >= 8 && hour < 17) return 'day';
+  if (hour >= 17 && hour < 20) return 'dusk';
+  return 'night';
+}
+
 type StatusKey = 'online-ready' | 'online-preparing' | 'offline-ready' | 'offline-not-ready';
 
 function statusKey(state: AssistantState): StatusKey {
@@ -70,6 +81,12 @@ export class DalilAssistant extends HTMLElement {
   );
   readonly #dialog = h('dialog', { class: 'sheet' });
   readonly #composer = h('section', { class: 'composer' });
+  readonly #bar = h('header', { class: 'bar' });
+  /** The header and question bar float over the log: keep its padding equal to their height. */
+  readonly #resize = new ResizeObserver(() => {
+    this.#log.style.setProperty('--dl-bar-h', `${this.#bar.offsetHeight}px`);
+    this.#log.style.setProperty('--dl-composer-h', `${this.#composer.offsetHeight}px`);
+  });
   readonly #brandHeading = h(
     'div',
     { class: 'brand-name', role: 'heading' },
@@ -99,27 +116,22 @@ export class DalilAssistant extends HTMLElement {
       h(
         'div',
         { class: 'shell' },
-        h(
-          'header',
-          { class: 'bar' },
-          h(
-            'div',
-            { class: 'brand' },
-            logo('logo'),
-            h(
-              'div',
-              { class: 'brand-words' },
-              this.#brandHeading,
-              this.#tagline,
-            ),
-          ),
-          this.#status,
-          this.#langs,
-          h('div', { class: 'tools' }, this.#displayButton, this.#savingsButton),
-        ),
+        // Reading and tab order: header, conversation, question box. CSS stacks them.
+        this.#bar,
         this.#log,
         this.#composer,
       ),
+    );
+    this.#bar.append(
+      h(
+        'div',
+        { class: 'brand' },
+        logo('logo'),
+        h('div', { class: 'brand-words' }, this.#brandHeading, this.#tagline),
+      ),
+      this.#status,
+      this.#langs,
+      h('div', { class: 'tools' }, this.#displayButton, this.#savingsButton),
     );
     this.#composer.append(
       h(
@@ -160,6 +172,12 @@ export class DalilAssistant extends HTMLElement {
     this.#input.focus();
   };
 
+  /** A `sky` attribute (dawn | day | dusk | night) fixes the scenery, e.g. for a demo. */
+  readonly #updateSky = (): void => {
+    const fixed = this.getAttribute('sky') as Sky | null;
+    this.dataset.sky = fixed && SKIES.includes(fixed) ? fixed : skyAt(new Date().getHours());
+  };
+
   readonly #onContrastChange = (): void => {
     if (this.#state) this.#render(this.#state);
   };
@@ -196,6 +214,10 @@ export class DalilAssistant extends HTMLElement {
       this.#unsubscribe = this.#store.subscribe((s) => this.#render(s));
     }
     document.addEventListener('keydown', this.#onKeydown);
+    document.addEventListener('visibilitychange', this.#updateSky);
+    this.#updateSky();
+    this.#resize.observe(this.#bar);
+    this.#resize.observe(this.#composer);
     this.#contrastQuery.addEventListener('change', this.#onContrastChange);
   }
 
@@ -204,6 +226,8 @@ export class DalilAssistant extends HTMLElement {
     this.#unsubscribe?.();
     this.#unsubscribe = null;
     document.removeEventListener('keydown', this.#onKeydown);
+    document.removeEventListener('visibilitychange', this.#updateSky);
+    this.#resize.disconnect();
     this.#contrastQuery.removeEventListener('change', this.#onContrastChange);
   }
 
@@ -354,7 +378,8 @@ export class DalilAssistant extends HTMLElement {
       for (const turn of fresh) this.#column.append(this.#renderTurn(turn, state, t));
       const last = this.#column.lastElementChild as HTMLElement | null;
       // Scroll the log only (scrollIntoView would also scroll the host page).
-      if (fresh.length && last) this.#log.scrollTop = last.offsetTop;
+      // The header floats over the log: stop just below it.
+      if (fresh.length && last) this.#log.scrollTop = last.offsetTop - this.#bar.offsetHeight - 16; // 16px = --dl-space-4
     } else if (!sameView || kind === 'empty') {
       this.#column.replaceChildren(...this.#renderView(kind, state, t));
     }

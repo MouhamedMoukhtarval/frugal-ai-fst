@@ -1,11 +1,15 @@
 /* Component styles: semantic tokens only, logical properties for RTL. */
 :host {
-  /* Shared textile motif (header band, ticket header). */
-  --dl-motif:
-    linear-gradient(135deg, var(--dl-motif-a) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size),
-    linear-gradient(225deg, var(--dl-motif-a) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size),
-    linear-gradient(315deg, var(--dl-motif-b) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size),
-    linear-gradient(45deg, var(--dl-motif-b) 25%, transparent 25%) 0 0 / var(--dl-motif-size) var(--dl-motif-size);
+  /* Desert scenery behind the glass: sun or moon, stars at night, two dune ridges, sky. */
+  --dl-scenery:
+    radial-gradient(circle at var(--dl-sun-x) var(--dl-sun-y), var(--dl-sun) 0 var(--dl-sun-disc), transparent calc(var(--dl-sun-disc) + 1px)),
+    radial-gradient(circle at var(--dl-sun-x) var(--dl-sun-y), color-mix(in srgb, var(--dl-sun) 45%, transparent) 0, transparent var(--dl-sun-size)),
+    var(--dl-stars),
+    radial-gradient(130% 42% at 18% 100%, var(--dl-dune-near) 0 50%, transparent 50.4%),
+    radial-gradient(150% 48% at 88% 100%, var(--dl-dune-far) 0 50%, transparent 50.4%),
+    linear-gradient(to bottom, var(--dl-sky-top), var(--dl-sky-mid) 55%, var(--dl-dune-far));
+  /* Frosted layer: used by the floating header, the question bar and the sheets. */
+  --dl-frost: var(--dl-glass-blur);
   /* Torn-paper edges for receipts: zigzag cut with a mask. */
   --dl-tear-bottom: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dl-tear)) 100% repeat-x;
   --dl-tear-top: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dl-tear)) 100% repeat-x;
@@ -18,6 +22,7 @@
   background: var(--dl-bg-canvas);
   color-scheme: light dark;
 }
+
 
 *,
 *::before,
@@ -57,33 +62,36 @@ button {
 }
 
 .shell {
+  /* One cell: the log fills it, header and question bar float on top (real glass over content). */
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  /* Clamp the column so long text wraps instead of widening the page. */
-  grid-template-columns: minmax(0, 1fr);
+  grid-template: 'stack' minmax(0, 1fr) / minmax(0, 1fr);
   block-size: 100%;
+  overflow: hidden;
+  background: var(--dl-scenery);
+  background-color: var(--dl-bg-canvas);
 }
 
-/* ---------- Header: the one bold element ---------- */
+.shell > * {
+  grid-area: stack;
+}
+
+/* ---------- Header: floating glass capsule ---------- */
 .bar {
-  position: relative;
+  z-index: 1;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--dl-space-3) var(--dl-space-5);
-  padding: var(--dl-space-3) var(--dl-space-5) calc(var(--dl-space-3) + var(--dl-motif-size));
+  gap: var(--dl-space-3) var(--dl-space-4);
+  margin: var(--dl-space-3);
+  padding: var(--dl-space-2) var(--dl-space-3) var(--dl-space-2) var(--dl-space-4);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border-radius: var(--dl-radius-float);
   background: var(--dl-bg-header);
+  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
+  -webkit-backdrop-filter: var(--dl-frost);
+  backdrop-filter: var(--dl-frost);
   color: var(--dl-text-on-header);
-}
-
-/* Tent-textile band: alternating gold and green triangles, pure CSS. */
-.bar::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: var(--dl-motif-size);
-  background: var(--dl-motif);
 }
 
 .bar :focus-visible {
@@ -180,17 +188,22 @@ button {
 }
 
 .lang[aria-pressed='true'] {
-  background: var(--dl-text-on-header);
-  color: var(--dl-p-indigo-900);
+  background: var(--dl-bg-selected);
+  color: var(--dl-text);
   font-weight: var(--dl-weight-medium);
+  box-shadow: var(--dl-glass-shadow);
 }
 
 /* ---------- Conversation ---------- */
 .log {
-  /* Containing block for visually-hidden text, so it never grows the page. */
+  /* Containing block for visually-hidden text, so it never grows the page;
+     its own stacking context keeps every answer under the floating bars. */
   position: relative;
+  z-index: 0;
   overflow-y: auto;
-  padding: var(--dl-space-5) var(--dl-space-4) var(--dl-space-6);
+  /* Room for the floating bars (heights measured by the component). */
+  padding: calc(var(--dl-bar-h, 5rem) + var(--dl-space-3) + var(--dl-space-4)) var(--dl-space-4)
+    calc(var(--dl-composer-h, 6rem) + var(--dl-space-4));
 }
 
 .column {
@@ -205,7 +218,7 @@ button {
 
 .empty-title {
   margin: 0 0 var(--dl-space-2);
-  font-weight: var(--dl-weight-bold);
+  font-weight: var(--dl-weight-light);
   font-size: var(--dl-text-xl);
   line-height: var(--dl-leading-tight);
   letter-spacing: var(--dl-tracking-tight);
@@ -228,9 +241,10 @@ button {
   margin: 0 0 var(--dl-space-5);
   padding: 0;
   list-style: none;
-  border: var(--dl-border-width) solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-surface);
+  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
   overflow: hidden;
 }
 
@@ -243,7 +257,8 @@ button {
   align-items: center;
   gap: var(--dl-space-3);
   inline-size: 100%;
-  padding: var(--dl-space-3) var(--dl-space-4);
+  min-block-size: var(--dl-target);
+  padding: var(--dl-space-3) var(--dl-space-5);
   border: 0;
   background: transparent;
   text-align: start;
@@ -273,9 +288,10 @@ button {
 .chip {
   min-block-size: var(--dl-target);
   padding: var(--dl-space-2) var(--dl-space-4);
-  border: var(--dl-border-width) solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
   border-radius: var(--dl-radius-pill);
   background: var(--dl-bg-surface);
+  box-shadow: var(--dl-glass-shine);
   font-size: var(--dl-text-sm);
   text-align: start;
 }
@@ -299,8 +315,10 @@ button {
   margin: 0;
   padding: var(--dl-space-3) var(--dl-space-4);
   border-radius: var(--dl-radius-card);
-  border-end-end-radius: var(--dl-space-1);
+  border-end-end-radius: var(--dl-radius-small);
   background: var(--dl-bg-question);
+  color: var(--dl-question-text);
+  box-shadow: var(--dl-glass-shadow);
   overflow-wrap: anywhere;
 }
 
@@ -344,21 +362,24 @@ button {
   color: var(--dl-neutral-text);
 }
 
+/* Answer card: glass without blur (over a smooth gradient blur would be invisible, and it costs GPU). */
 .card {
   padding: var(--dl-space-5);
-  border: var(--dl-border-width) solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-surface);
+  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
 }
 
 .turn:last-child .reply {
-  animation: reveal var(--dl-duration) ease-out;
+  animation: reveal calc(2 * var(--dl-duration)) var(--dl-ease-spring);
 }
 
+/* The one motion: a new answer settles like a drop of glass. */
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px) scale(0.98);
   }
 }
 
@@ -616,8 +637,20 @@ a.cite-chip:hover {
 
 /* ---------- Composer: floating prompt box ---------- */
 .composer {
-  padding: 0 var(--dl-space-4) var(--dl-space-3);
-  background: linear-gradient(to bottom, transparent, var(--dl-bg-canvas) 40%);
+  z-index: 1;
+  align-self: end;
+  padding: 0 var(--dl-space-3) var(--dl-space-3);
+}
+
+/* One frosted tray holds the question box and the privacy line. */
+.composer > .column {
+  padding: var(--dl-space-2) var(--dl-space-2) var(--dl-space-1);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border-radius: var(--dl-radius-float);
+  background: var(--dl-glass);
+  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
+  -webkit-backdrop-filter: var(--dl-frost);
+  backdrop-filter: var(--dl-frost);
 }
 
 .prompt {
@@ -625,11 +658,11 @@ a.cite-chip:hover {
   align-items: center;
   gap: var(--dl-space-2);
   padding: var(--dl-space-1);
-  padding-inline-start: var(--dl-space-4);
-  border: var(--dl-border-width) solid var(--dl-border);
+  padding-inline-start: var(--dl-space-5);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
   border-radius: var(--dl-radius-prompt);
   background: var(--dl-bg-input);
-  box-shadow: var(--dl-shadow-prompt);
+  box-shadow: var(--dl-glass-shine);
 }
 
 .prompt:focus-within {
@@ -678,13 +711,20 @@ a.cite-chip:hover {
   background: var(--dl-action-bg-hover);
 }
 
+.send:active,
+.listen:active,
+.chip:active {
+  transform: scale(0.96);
+}
+
 .send:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 .hint {
-  margin: var(--dl-space-2) 0 0;
+  margin: var(--dl-space-1) 0 0;
+  padding: 0 var(--dl-space-3);
   font-size: var(--dl-text-xs);
   text-align: center;
   color: var(--dl-text-muted);
@@ -749,7 +789,7 @@ a.cite-chip:hover {
   padding: 0;
   border: 1px solid var(--dl-border-on-header);
   border-radius: var(--dl-radius-pill);
-  background: transparent;
+  background: var(--dl-glass);
   color: var(--dl-text-on-header);
 }
 
@@ -771,6 +811,8 @@ a.cite-chip:hover {
 
 .sheet::backdrop {
   background: var(--dl-backdrop);
+  -webkit-backdrop-filter: var(--dl-backdrop-blur);
+  backdrop-filter: var(--dl-backdrop-blur);
 }
 
 .sheet[open] {
@@ -789,6 +831,8 @@ a.cite-chip:hover {
   overflow-y: auto;
   padding: calc(var(--dl-space-5) + var(--dl-tear)) var(--dl-space-5);
   background: var(--dl-bg-ticket);
+  -webkit-backdrop-filter: var(--dl-frost);
+  backdrop-filter: var(--dl-frost);
   -webkit-mask: var(--dl-tear-top), var(--dl-tear-bottom);
   -webkit-mask-size: calc(2 * var(--dl-tear)) 51%;
   -webkit-mask-position: top, bottom;
@@ -825,12 +869,14 @@ a.cite-chip:hover {
   text-align: center;
 }
 
+/* A dune ridge under the ticket title. */
 .ticket-head::after {
   content: '';
   inline-size: 100%;
-  block-size: var(--dl-motif-size);
+  block-size: var(--dl-space-4);
   margin-block-start: var(--dl-space-3);
-  background: var(--dl-motif);
+  background: radial-gradient(60% 100% at 30% 100%, var(--dl-dune-near) 0 50%, transparent 51%),
+    radial-gradient(70% 100% at 75% 100%, var(--dl-dune-far) 0 50%, transparent 51%);
 }
 
 .ticket-logo {
@@ -968,8 +1014,12 @@ a.cite-chip:hover {
 
 .panel {
   padding: var(--dl-space-5);
+  border: var(--dl-border-width) solid var(--dl-glass-edge);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-ticket);
+  box-shadow: var(--dl-glass-shine);
+  -webkit-backdrop-filter: var(--dl-frost);
+  backdrop-filter: var(--dl-frost);
 }
 
 .panel h2 {
@@ -1053,18 +1103,18 @@ a.cite-chip:hover {
 }
 
 .choice-swatch[data-contrast='system'] {
-  --dl-swatch-a: var(--dl-p-indigo-100);
-  --dl-swatch-b: var(--dl-p-indigo-950);
+  --dl-swatch-a: var(--dl-swatch-light);
+  --dl-swatch-b: var(--dl-swatch-dark);
 }
 
 .choice-swatch[data-contrast='standard'] {
-  --dl-swatch-a: var(--dl-p-indigo-50);
-  --dl-swatch-b: var(--dl-p-indigo-600);
+  --dl-swatch-a: var(--dl-swatch-light);
+  --dl-swatch-b: var(--dl-swatch-mid);
 }
 
 .choice-swatch[data-contrast='high'] {
   --dl-swatch-a: var(--dl-p-white);
-  --dl-swatch-b: var(--dl-p-indigo-950);
+  --dl-swatch-b: var(--dl-swatch-dark);
 }
 
 .panel-note {
@@ -1079,7 +1129,6 @@ a.cite-chip:hover {
 
 /* Windows high-contrast / forced colors: keep structure visible, drop decoration. */
 @media (forced-colors: active) {
-  .bar::after,
   .ticket-head::after {
     display: none;
   }
@@ -1090,8 +1139,14 @@ a.cite-chip:hover {
   .cite-chip,
   .receipt,
   .prompt,
-  .question {
+  .question,
+  .bar,
+  .listen {
     border: 1px solid CanvasText;
+  }
+
+  .shell {
+    background: Canvas;
   }
 
   .receipt,
@@ -1106,6 +1161,14 @@ a.cite-chip:hover {
 
   :focus-visible {
     outline-color: Highlight;
+  }
+}
+
+/* No blur support (old browsers): solid surfaces, so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :host {
+    --dl-glass: var(--dl-bg-canvas);
+    --dl-bg-ticket: var(--dl-bg-canvas);
   }
 }
 

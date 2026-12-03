@@ -59,6 +59,7 @@ If you `import` `dalil.mjs` through a bundler instead, the script's own URL is n
 | `manifest-url` | `knowledge/manifest.json` next to the script | Where to load the content from (relative to the page). |
 | `heading-level` | `1` | Level of Dalil's title. Use `2` when the host page already has an `h1`. Inner headings follow (+1, +2). |
 | `shortcut` | off | When present, pressing `/` anywhere on the page focuses Dalil's question box. Leave it off if the host uses `/`. |
+| `sky` | the device's clock | `dawn`, `day`, `dusk` or `night` fixes the background scenery (e.g. for a demo). |
 
 ## 4. Talking to Dalil from the host
 

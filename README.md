@@ -44,9 +44,12 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 | Fonts downloaded | 0 (device fonts) |
 | Answer time | ~1–4 ms on a laptop |
 
-## Design: refined Mauritanian identity
+## Design: liquid glass over the dunes
 
-- Night indigo (dyed melhfa cloth) with the flag's green, gold and red; a tent-textile triangle band under the header, drawn in pure CSS.
+- Frosted glass layers (header, question tray, answer cards) float over a desert landscape drawn only with CSS gradients: sky, two dune ridges, the sun or the moon, stars at night. No image file.
+- **The sky follows the device's clock**: rose at dawn, pale blue at midday, apricot at dusk, moonlit at night (deep blue with stars in dark mode). The sun sits behind the frosted header, so the glass glows with the hour.
+- Frugal glass: real blur only on the floating header and question tray, where content scrolls underneath. Answer cards sit over a smooth gradient, so they use a translucent fill with no blur (no GPU cost).
+- Readable by construction: every text color is checked at ≥ 4.5:1 over every sky color, at every hour, in light and dark. "Reduce transparency", high contrast, forced colors and browsers without blur get solid surfaces.
 - AI interaction patterns from [The Shape of AI](https://www.shapeof.ai/) and Vercel AI Elements: example questions (wayfinders), an identified assistant with a match-strength badge, a citation chip and a "quoted, not generated" trust line on every answer.
 - Light and dark mode follow the device setting; Arabic switches the layout to right-to-left.
 
