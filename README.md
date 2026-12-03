@@ -38,15 +38,32 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 117 KB (37.2 KB gzip) |
-| App shell cached by the service worker | 121 KB |
-| Embed script for the host app (`dalil.js`) | 113.7 KB (35.8 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 118.6 KB (37.8 KB gzip) |
+| App shell cached by the service worker | 123 KB |
+| Embed script for the host app (`dalil.js`) | 115 KB (36.4 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
 | Fonts downloaded | 0 (device fonts) |
 | Answer time | ~1–4 ms on a laptop |
+
+## Low-end phone, simulated
+
+`scripts/measure-low-end.mjs` drives Chrome as a cheap Android phone: **CPU 6× slower, slow 3G (400 ms round trip, 400 kbit/s), 360×640 screen**. Three runs, Chrome 157 (median run in [`docs/measurements/simulated-low-end.json`](docs/measurements/simulated-low-end.json)):
+
+| Step | Result |
+|---|---|
+| First visit on slow 3G: first paint | 1.8 s |
+| First visit on slow 3G: ready to answer, and offline-ready | 3.4 s |
+| Page download on first visit | 52 KB, 16 requests (the service worker then caches the 123 KB app shell) |
+| Answer on the slow CPU, typed question to painted reply | 110–115 ms median, under 190 ms worst |
+| Built-in test, 200 searches on the slow CPU | 1 ms median, 2–3.4 ms p95 |
+| JavaScript memory after 8 answers and the test | 4.9 MB |
+| Scrolling under the glass header (3 s) | 60 fps, 0 frames over 50 ms; same as solid surfaces |
+| **Airplane mode, reopen** | ready in 0.3–0.4 s, answers in under 0.1 s |
+
+Limits: Chrome slows the CPU but not the GPU, so the glass blur's cost on a real cheap GPU is not captured here; that is checked on a real phone with the [low-end checklist](docs/DEMO.md#low-end-phone-check). Phones that ask for reduced transparency get solid surfaces anyway.
 
 ## Live measurements (in the app)
 
@@ -219,7 +236,7 @@ IndexedDB database `dalil` (version 1):
 
 ## Embedding in the national challenge app
 
-`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 80 KB / 25 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
+`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 115 KB / 36.4 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
 
 ```html
 <script src="/dalil/dalil.js" defer></script>

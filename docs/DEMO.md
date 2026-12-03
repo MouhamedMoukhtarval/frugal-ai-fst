@@ -21,11 +21,11 @@ Five minutes, one phone, airplane mode. Each step shows one judging criterion; t
 | 1:40 | Switch to **العربية**, ask *"كيف أتعرف على رسائل الاحتيال؟"* | "Arabic, right to left, same engine." | Multilingual bonus |
 | 2:00 | Tap **Écouter** on an answer | "Read aloud by the phone's own voice: nothing downloaded, works offline. For people who read with difficulty." | Voice bonus, inclusion |
 | 2:20 | Tap **Partager** | "Sharing by SMS, which works without a data plan. Dalil counts the cost: one accent can triple the number of SMS, so it simplifies them only when that saves an SMS: here 3 SMS instead of 6." | Innovation, low-end phones |
-| 3:00 | Receipt button → **Mesures** → **Lancer le test** | "Everything here is measured now, on this phone *(read the numbers out: ready after …, 200 searches, median …)*, and this line: **0 network requests while answering**, counted, not claimed. The whole app is 37 KB compressed." | Frugality 20 pts, measurements bonus |
+| 3:00 | Receipt button → **Mesures** → **Lancer le test** | "Everything here is measured now, on this phone *(read the numbers out: ready after …, 200 searches, median …)*, and this line: **0 network requests while answering**, counted, not claimed. The whole app is 38 KB compressed." | Frugality 20 pts, measurements bonus |
 | 3:40 | **Affichage** → text *Très grande*, contrast *Élevé* | "Text size and high contrast, kept between visits. Every color pair is checked at 4.5:1 or more, and the automated accessibility audit reports 0 violations." | Accessibility 15 pts |
 | 4:10 | Show the sky (or open `?sky=night`) | "The sky follows the phone's clock: dawn, day, dusk, night. Drawn in CSS: no image downloaded." | Creativity |
 | 4:30 | Laptop: integration demo page | "For the national app: one script, one tag. The host page asks Dalil questions and receives events." | Integration 25 pts |
-| 4:50 | Close | "Offline, sourced, honest, measured, and 37 KB." | |
+| 4:50 | Close | "Offline, sourced, honest, measured, and 38 KB." | |
 
 If something fails live, go straight to **Mesures**: it works offline and shows the numbers on its own.
 
@@ -39,7 +39,7 @@ If something fails live, go straight to **Mesures**: it works offline and shows 
 
 **"Hassaniya?"** The engine reads a Hassaniya → Arabic/French vocabulary (`content/dialects/hassaniya.json`): a question asked in Hassaniya is understood, and the reply shows what was understood (*«term» ≈ «meaning»*), so nobody is misled. The word list is written by native speakers rather than invented; it reaches phones like a document update.
 
-**"Does it work on a cheap phone?"** Yes: run the test on yours (Mesures → Lancer le test). See the low-end check below for our own measurement.
+**"Does it work on a cheap phone?"** Yes: run the test on yours (Mesures → Lancer le test). Simulated cheap phone (CPU 6× slower, slow 3G): ready in 3.4 s on the first visit, 0.3 s when reopened offline, answers in about 0.1 s, 5 MB of memory. See the low-end check below.
 
 ## Low-end phone check
 
@@ -54,7 +54,8 @@ Record the result here:
 
 | Phone | Android / Chrome | Ready after | Test median | Test p95 | Requests while answering | Smooth? |
 |---|---|---|---|---|---|---|
-| *(to fill)* | | | | | 0 | |
+| Simulated: Chrome 157, CPU 6× slower, slow 3G, 360×640 (`scripts/measure-low-end.mjs`) | n/a | 3.4 s (first visit), 0.3 s (offline reopen) | 1 ms | 2–3.4 ms | 0 | 60 fps |
+| *(real phone, to fill)* | | | | | 0 | |
 
 ## Deploying (GitHub Pages)
 

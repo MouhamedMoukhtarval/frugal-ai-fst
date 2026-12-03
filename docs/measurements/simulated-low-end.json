@@ -1,0 +1,55 @@
+{
+  "measuredAt": "2026-12-03T23:41:40.872Z",
+  "chrome": "157.0.8103.38",
+  "profile": {
+    "cpuSlowdown": 6,
+    "network": "slow 3G (400 ms RTT, 400 kbit/s)",
+    "screen": "360×640 @2x"
+  },
+  "firstVisit": {
+    "firstPaintMs": 1808,
+    "readyToAnswerMs": 3449,
+    "offlineReadyMs": 3457,
+    "pageRequests": 16,
+    "pageBytes": 53420,
+    "note": "pageBytes excludes the service worker precache download (not visible to the page)"
+  },
+  "answerWithRenderMs": {
+    "first": 94,
+    "median": 115,
+    "max": 186
+  },
+  "benchmark": {
+    "count": 200,
+    "median": 1.1999999955296516,
+    "p95": 3.399999998509884,
+    "max": 10.199999995529652,
+    "total": 279.8999999985099
+  },
+  "memory": {
+    "jsHeapUsedMB": 4.9,
+    "domNodes": 1930
+  },
+  "scroll": {
+    "glass": {
+      "frames": 180,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "over50ms": 0
+    },
+    "solid": {
+      "frames": 182,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "over50ms": 0
+    }
+  },
+  "offlineReopen": {
+    "readyToAnswerMs": 381,
+    "answerWithRenderMs": 89,
+    "answerKind": "answer"
+  },
+  "errors": []
+}

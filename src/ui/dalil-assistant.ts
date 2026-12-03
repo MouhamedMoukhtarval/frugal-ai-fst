@@ -209,6 +209,11 @@ export class DalilAssistant extends HTMLElement {
     if ((event as MouseEvent).detail === 0) this.#input.focus();
   }
 
+  /** The connected store (read-only for hosts and diagnostics: state, measurements). */
+  get store(): AssistantStore | null {
+    return this.#store;
+  }
+
   set store(store: AssistantStore) {
     this.#unsubscribe?.();
     this.#store = store;
