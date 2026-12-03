@@ -1,0 +1,143 @@
+import { isLang, type Lang } from '../domain/types.ts';
+
+export interface Strings {
+  langName: string;
+  langGroup: string;
+  tagline: string;
+  statusOnlineReady: string;
+  statusOnlinePreparing: string;
+  statusOfflineReady: string;
+  statusOfflineNotReady: string;
+  loading: string;
+  errorTitle: string;
+  errorBody: string;
+  retry: string;
+  emptyTitle: string;
+  emptyBody: string;
+  topicsLabel: string;
+  askLabel: string;
+  askPlaceholder: string;
+  askButton: string;
+  searching: string;
+  youAsked: string;
+  matchStrong: string;
+  matchPartial: string;
+  partialNote: string;
+  unknownTitle: string;
+  unknownBody: string;
+  unknownNoTopics: string;
+  sourceLabel: string;
+  seeAlso: string;
+  foundIn: (ms: string) => string;
+}
+
+const fr: Strings = {
+  langName: 'Français',
+  langGroup: 'Langue',
+  tagline: 'Assistant hors ligne',
+  statusOnlineReady: 'Connecté. Fonctionne aussi hors ligne.',
+  statusOnlinePreparing: 'Connecté. Préparation du mode hors ligne…',
+  statusOfflineReady: 'Hors ligne. Les réponses viennent de cet appareil.',
+  statusOfflineNotReady: 'Hors ligne. Connectez-vous une fois pour activer le mode hors ligne.',
+  loading: 'Chargement des documents…',
+  errorTitle: "Les documents n'ont pas pu être chargés.",
+  errorBody:
+    "Vérifiez votre connexion puis réessayez. Après un premier chargement réussi, l'assistant fonctionne sans Internet.",
+  retry: 'Réessayer',
+  emptyTitle: 'Posez votre question',
+  emptyBody:
+    'Les réponses viennent de documents enregistrés sur cet appareil. Elles restent disponibles sans Internet.',
+  topicsLabel: 'Sujets disponibles',
+  askLabel: 'Votre question',
+  askPlaceholder: 'Ex. : comment créer un mot de passe solide ?',
+  askButton: 'Demander',
+  searching: 'Recherche…',
+  youAsked: 'Votre question',
+  matchStrong: 'Correspondance forte',
+  matchPartial: 'Correspondance partielle',
+  partialNote: "Réponse la plus proche trouvée. Vérifiez qu'elle correspond à votre question.",
+  unknownTitle: "Je n'ai pas trouvé de réponse fiable dans mes documents.",
+  unknownBody: "Essayez avec d'autres mots, ou choisissez un sujet proche :",
+  unknownNoTopics: "Essayez avec d'autres mots.",
+  sourceLabel: 'Source',
+  seeAlso: 'Voir aussi',
+  foundIn: (ms) => `Trouvé en ${ms} ms`,
+};
+
+const en: Strings = {
+  langName: 'English',
+  langGroup: 'Language',
+  tagline: 'Offline assistant',
+  statusOnlineReady: 'Connected. Also works offline.',
+  statusOnlinePreparing: 'Connected. Preparing offline mode…',
+  statusOfflineReady: 'Offline. Answers come from this device.',
+  statusOfflineNotReady: 'Offline. Connect once to turn on offline mode.',
+  loading: 'Loading documents…',
+  errorTitle: 'The documents could not be loaded.',
+  errorBody:
+    'Check your connection and try again. After one successful load, the assistant works without internet.',
+  retry: 'Try again',
+  emptyTitle: 'Ask your question',
+  emptyBody:
+    'Answers come from documents stored on this device. They stay available without internet.',
+  topicsLabel: 'Available topics',
+  askLabel: 'Your question',
+  askPlaceholder: 'E.g. how do I create a strong password?',
+  askButton: 'Ask',
+  searching: 'Searching…',
+  youAsked: 'Your question',
+  matchStrong: 'Strong match',
+  matchPartial: 'Partial match',
+  partialNote: 'Closest answer found. Check that it matches your question.',
+  unknownTitle: 'I did not find a reliable answer in my documents.',
+  unknownBody: 'Try other words, or pick a related topic:',
+  unknownNoTopics: 'Try other words.',
+  sourceLabel: 'Source',
+  seeAlso: 'See also',
+  foundIn: (ms) => `Found in ${ms} ms`,
+};
+
+const ar: Strings = {
+  langName: 'العربية',
+  langGroup: 'اللغة',
+  tagline: 'مساعد يعمل بدون إنترنت',
+  statusOnlineReady: 'متصل. يعمل أيضاً بدون إنترنت.',
+  statusOnlinePreparing: 'متصل. جارٍ تجهيز الوضع بدون إنترنت…',
+  statusOfflineReady: 'غير متصل. الإجابات من هذا الجهاز.',
+  statusOfflineNotReady: 'غير متصل. اتصل مرة واحدة لتفعيل الوضع بدون إنترنت.',
+  loading: 'جارٍ تحميل الوثائق…',
+  errorTitle: 'تعذّر تحميل الوثائق.',
+  errorBody: 'تحقق من اتصالك ثم أعد المحاولة. بعد أول تحميل ناجح، يعمل المساعد بدون إنترنت.',
+  retry: 'إعادة المحاولة',
+  emptyTitle: 'اطرح سؤالك',
+  emptyBody: 'الإجابات مأخوذة من وثائق محفوظة على هذا الجهاز، وتبقى متاحة بدون إنترنت.',
+  topicsLabel: 'المواضيع المتاحة',
+  askLabel: 'سؤالك',
+  askPlaceholder: 'مثال: كيف أنشئ كلمة سر قوية؟',
+  askButton: 'اسأل',
+  searching: 'جارٍ البحث…',
+  youAsked: 'سؤالك',
+  matchStrong: 'تطابق قوي',
+  matchPartial: 'تطابق جزئي',
+  partialNote: 'هذه أقرب إجابة وجدتها. تأكد أنها تجيب عن سؤالك.',
+  unknownTitle: 'لم أجد إجابة موثوقة في وثائقي.',
+  unknownBody: 'جرّب كلمات أخرى، أو اختر موضوعاً قريباً:',
+  unknownNoTopics: 'جرّب كلمات أخرى.',
+  sourceLabel: 'المصدر',
+  seeAlso: 'انظر أيضاً',
+  foundIn: (ms) => `وُجدت في ${ms} ملي ثانية`,
+};
+
+export const STRINGS: Record<Lang, Strings> = { fr, en, ar };
+
+export const dirOf = (lang: Lang): 'rtl' | 'ltr' => (lang === 'ar' ? 'rtl' : 'ltr');
+
+/** Explicit choice, else the browser's language, else French. */
+export function detectLang(explicit?: string | null): Lang {
+  if (isLang(explicit)) return explicit;
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    const base = tag.slice(0, 2).toLowerCase();
+    if (isLang(base)) return base;
+  }
+  return 'fr';
+}

@@ -1,0 +1,40 @@
+/// <reference types="vitest/config" />
+import { defineConfig, loadEnv } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  return {
+    // Set BASE_PATH when the app is served under a sub-path (see .env.example).
+    base: env.BASE_PATH || '/',
+    build: { target: 'es2022' },
+    plugins: [
+      VitePWA({
+        registerType: 'autoUpdate',
+        injectRegister: false,
+        includeAssets: ['icon.svg'],
+        manifest: {
+          name: 'Dalil — assistant hors ligne',
+          short_name: 'Dalil',
+          description: 'Answers from local documents, even without internet.',
+          lang: 'fr',
+          theme_color: '#1b2550',
+          background_color: '#f2f3f8',
+          display: 'standalone',
+          start_url: '.',
+          icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+        },
+        workbox: {
+          // App shell + knowledge pack: everything needed to answer offline.
+          globPatterns: ['**/*.{js,css,html,svg,json,webmanifest}'],
+          navigateFallback: 'index.html',
+          cleanupOutdatedCaches: true,
+        },
+      }),
+    ],
+    test: {
+      environment: 'node',
+      include: ['tests/**/*.test.ts'],
+    },
+  };
+});

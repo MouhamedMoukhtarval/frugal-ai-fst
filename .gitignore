@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dev-dist/
+# Generated from content/docs by `npm run knowledge`
+public/knowledge/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

@@ -1,0 +1,142 @@
+import { isLang, type Chunk, type KnowledgeDoc, type KnowledgePack } from './types.ts';
+
+/** Max characters per chunk before a section is split at a paragraph boundary. */
+export const MAX_CHUNK_CHARS = 700;
+
+export class DocFormatError extends Error {}
+
+/**
+ * Parse a Markdown document with a small front matter block:
+ *
+ * ---
+ * id: unique-id
+ * title: Title shown to users
+ * lang: fr | ar | en
+ * source: Citation shown with answers
+ * url: https://... (optional)
+ * tags: comma, separated (optional)
+ * ---
+ * Body in Markdown (## headings split sections).
+ */
+export function parseDoc(raw: string, fileName: string): KnowledgeDoc {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw.replace(/^\uFEFF/, ''));
+  if (!match) throw new DocFormatError(`${fileName}: missing front matter block (--- ... ---)`);
+  const [, head, body] = match;
+
+  const meta: Record<string, string> = {};
+  for (const line of head.split(/\r?\n/)) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    const sep = line.indexOf(':');
+    if (sep === -1) throw new DocFormatError(`${fileName}: invalid front matter line "${line}"`);
+    meta[line.slice(0, sep).trim()] = line.slice(sep + 1).trim();
+  }
+
+  for (const key of ['id', 'title', 'lang', 'source']) {
+    if (!meta[key]) throw new DocFormatError(`${fileName}: missing required field "${key}"`);
+  }
+  if (!/^[a-z0-9-]+$/.test(meta.id)) {
+    throw new DocFormatError(`${fileName}: id must use a-z, 0-9 and "-" only`);
+  }
+  if (!isLang(meta.lang)) throw new DocFormatError(`${fileName}: lang must be fr, ar or en`);
+  if (!body.trim()) throw new DocFormatError(`${fileName}: empty body`);
+
+  const tags = (meta.tags ?? '')
+    .replace(/^\[|\]$/g, '')
+    .split(/[,،]/) // Latin or Arabic comma
+    .map((t) => t.trim())
+    .filter(Boolean);
+
+  return {
+    id: meta.id,
+    title: meta.title,
+    lang: meta.lang,
+    source: meta.source,
+    ...(meta.url ? { url: meta.url } : {}),
+    tags,
+    body: body.trim(),
+  };
+}
+
+/** Strip inline Markdown that we do not render (links, emphasis, code ticks). */
+function plainInline(text: string): string {
+  return text
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .replace(/(\*|_)(.+?)\1/g, '$2')
+    .replace(/`([^`]*)`/g, '$1');
+}
+
+function normalizeBlock(block: string): string {
+  return block
+    .split(/\r?\n/)
+    .map((line) => plainInline(line.trim().replace(/^[*+]\s+/, '- ')))
+    .filter(Boolean)
+    .join('\n');
+}
+
+/** Split a document into passages: one per `##` section, split further if too long. */
+export function chunkDoc(doc: KnowledgeDoc): Chunk[] {
+  const sections: { heading: string; blocks: string[] }[] = [{ heading: '', blocks: [] }];
+  for (const block of doc.body.split(/\r?\n\s*\r?\n/)) {
+    const lines = block.trim().split(/\r?\n/);
+    const headingMatch = /^#{1,6}\s+(.*)$/.exec(lines[0] ?? '');
+    if (headingMatch) {
+      sections.push({ heading: plainInline(headingMatch[1].trim()), blocks: [] });
+      lines.shift();
+    }
+    const text = normalizeBlock(lines.join('\n'));
+    if (text) sections[sections.length - 1].blocks.push(text);
+  }
+
+  const chunks: Chunk[] = [];
+  for (const section of sections) {
+    let current: string[] = [];
+    const flush = () => {
+      if (!current.length) return;
+      chunks.push({
+        id: `${doc.id}#${chunks.length}`,
+        docId: doc.id,
+        title: doc.title,
+        heading: section.heading,
+        lang: doc.lang,
+        source: doc.source,
+        ...(doc.url ? { url: doc.url } : {}),
+        tags: doc.tags,
+        text: current.join('\n\n'),
+      });
+      current = [];
+    };
+    for (const block of section.blocks) {
+      const size = current.join('\n\n').length;
+      if (current.length && size + block.length > MAX_CHUNK_CHARS) flush();
+      current.push(block);
+    }
+    flush();
+  }
+  return chunks;
+}
+
+/** Small, dependency-free FNV-1a hash, used as the pack version. */
+function fnv1a(text: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+export function buildPack(docs: KnowledgeDoc[], now = new Date()): KnowledgePack {
+  const seen = new Set<string>();
+  for (const doc of docs) {
+    if (seen.has(doc.id)) throw new DocFormatError(`duplicate document id "${doc.id}"`);
+    seen.add(doc.id);
+  }
+  const chunks = docs.flatMap(chunkDoc);
+  return {
+    version: fnv1a(JSON.stringify(chunks)),
+    generatedAt: now.toISOString(),
+    docCount: docs.length,
+    chunks,
+  };
+}

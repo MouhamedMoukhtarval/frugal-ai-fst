@@ -1,0 +1,78 @@
+/*
+ * Dalil design tokens. The only place colors, type, spacing and radii are
+ * defined. A host app restyles the assistant by overriding these custom
+ * properties on <dalil-assistant>.
+ *
+ * Palette: night indigo of dyed melhfa cloth; green, gold and red of the
+ * Mauritanian flag; a cool canvas. Fonts: device fonts only (0 bytes
+ * downloaded).
+ */
+:host {
+  /* Color */
+  --dl-color-indigo: #1b2550;
+  --dl-color-indigo-soft: #2c3a73;
+  --dl-color-ink: #1b2550;
+  --dl-color-ink-muted: #4a5378;
+  --dl-color-canvas: #f2f3f8;
+  --dl-color-surface: #ffffff;
+  --dl-color-line: #d6daea;
+  --dl-color-on-indigo: #ffffff;
+  --dl-color-on-indigo-muted: #c3c9e6;
+  --dl-color-green: #0a7b4f;
+  --dl-color-green-strong: #08603e;
+  --dl-color-on-green: #ffffff;
+  --dl-color-gold: #f2b705;
+  --dl-color-gold-soft: #fff4cc;
+  --dl-color-gold-ink: #6b4f00;
+  --dl-color-red: #c2181b;
+  --dl-color-red-soft: #fdeaea;
+  --dl-color-green-bright: #3fd08f;
+  --dl-color-focus: #1b2550;
+  --dl-color-focus-on-dark: #f2b705;
+  --dl-color-question: #e3e6f3;
+
+  /* Type: system stacks, Arabic gets its own */
+  --dl-font-latin: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial,
+    sans-serif;
+  --dl-font-arabic: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Segoe UI', 'Geeza Pro', 'Arabic Typesetting',
+    Tahoma, sans-serif;
+  --dl-font-body: var(--dl-font-latin);
+  --dl-text-xs: 0.8125rem;
+  --dl-text-sm: 0.875rem;
+  --dl-text-base: 1rem;
+  --dl-text-read: 1.0625rem;
+  --dl-text-lg: 1.375rem;
+  --dl-text-xl: 1.75rem;
+  --dl-text-brand: 1.5rem;
+  --dl-leading-tight: 1.2;
+  --dl-leading-body: 1.55;
+  --dl-leading-arabic: 1.8;
+  --dl-weight-regular: 400;
+  --dl-weight-medium: 550;
+  --dl-weight-bold: 700;
+
+  /* Space (4px base) */
+  --dl-space-1: 0.25rem;
+  --dl-space-2: 0.5rem;
+  --dl-space-3: 0.75rem;
+  --dl-space-4: 1rem;
+  --dl-space-5: 1.5rem;
+  --dl-space-6: 2rem;
+  --dl-space-7: 3rem;
+
+  /* Radius: by hierarchy, not one value everywhere */
+  --dl-radius-control: 0.75rem;
+  --dl-radius-reply: 1.125rem;
+  --dl-radius-pill: 999px;
+
+  /* Layout & motion */
+  --dl-measure: 42rem;
+  --dl-bar-height: 4rem;
+  --dl-duration: 160ms;
+  --dl-focus-width: 3px;
+}
+
+:host([dir='rtl']) {
+  --dl-font-body: var(--dl-font-arabic);
+  --dl-leading-body: var(--dl-leading-arabic);
+}

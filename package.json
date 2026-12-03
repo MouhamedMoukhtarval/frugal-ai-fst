@@ -1,0 +1,30 @@
+{
+  "name": "dalil-frugal-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dalil: a frugal, offline-first assistant (Nuit de l'Info 2026, Frugal AI Challenge by FST-UN).",
+  "type": "module",
+  "scripts": {
+    "knowledge": "node scripts/build-knowledge.ts",
+    "dev": "npm run knowledge && vite",
+    "build": "npm run knowledge && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "minisearch": "^7.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
+  }
+}
