@@ -340,7 +340,7 @@ export class AssistantStore {
     const metrics = this.#deps.metrics;
     const start = metrics?.now() ?? 0;
     this.#kb = new KnowledgeBase(pack);
-    this.#ask = new AskQuestion(this.#deps.createRetriever(pack));
+    this.#ask = new AskQuestion(this.#deps.createRetriever(pack), pack.dialect ?? []);
     if (metrics) {
       const now = metrics.now();
       this.#setPerf({

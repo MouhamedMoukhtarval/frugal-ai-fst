@@ -47,5 +47,6 @@ export function assemblePack(stored: StoredKnowledge): KnowledgePack {
     docCount: docs.length,
     chunks: docs.flatMap((d) => d.chunks),
     examples: stored.examples,
+    dialect: stored.dialect ?? [],
   };
 }

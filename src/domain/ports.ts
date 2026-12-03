@@ -3,6 +3,7 @@ import type { RuntimeSnapshot } from './measures.ts';
 import type { Preferences } from './preferences.ts';
 import type { VoiceMap } from './speech.ts';
 import type {
+  DialectEntry,
   DocBundle,
   ExampleQuestion,
   KnowledgeManifest,
@@ -22,7 +23,7 @@ export interface KnowledgeRemote {
 export interface CacheChange {
   put: DocBundle[];
   remove: string[];
-  meta: { version: string; order: string[]; examples: ExampleQuestion[]; syncedAt: string };
+  meta: { version: string; order: string[]; examples: ExampleQuestion[]; dialect?: DialectEntry[]; syncedAt: string };
 }
 
 /** Content kept on the device between visits. `save` must be all-or-nothing. */

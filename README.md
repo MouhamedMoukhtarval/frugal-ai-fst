@@ -183,6 +183,24 @@ public/knowledge/manifest.json            id, title, lang, fingerprint and size 
 public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fingerprint
 ```
 
+## Hassaniya vocabulary
+
+People often ask in Hassaniya; the documents are in standard Arabic and French. `content/dialects/hassaniya.json` maps Hassaniya words and phrases to the words the documents use:
+
+```json
+{
+  "entries": [
+    { "term": "<Hassaniya word or phrase>", "means": ["<standard Arabic>", "<French>"] }
+  ]
+}
+```
+
+- **Written by native speakers.** The file ships empty: no vocabulary is invented. 50–100 everyday question words cover most questions.
+- **Matching** uses the same normalization as the search (tashkeel, alef/ya/ta-marbuta variants, case, accents), whole words only, multi-word phrases in order, and a glued و/ف ("and"/"so") on the first word.
+- **Transparency:** when a term is recognized, the reply says so above the answer, e.g. *Compris en hassaniya : «term» ≈ «meaning»*.
+- **Updates** like a document: the vocabulary is part of the content version, so phones pick up an edited list on their next visit online, without downloading the documents again.
+- `npm run knowledge` rejects a malformed file (missing `term`/`means`, duplicate term) with the entry number.
+
 ## Content updates (download only what changed)
 
 1. On start, Dalil loads the documents stored on the device (IndexedDB), so it is ready instantly, even offline.

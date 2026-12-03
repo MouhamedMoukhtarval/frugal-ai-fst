@@ -43,6 +43,12 @@ export interface Chunk {
   text: string;
 }
 
+/** A dialect word or phrase (e.g. Hassaniya) and the standard words it means. */
+export interface DialectEntry {
+  term: string;
+  means: string[];
+}
+
 /** What the build script produces and the app loads. */
 export interface KnowledgePack {
   version: string;
@@ -50,6 +56,8 @@ export interface KnowledgePack {
   docCount: number;
   chunks: Chunk[];
   examples: ExampleQuestion[];
+  /** Hassaniya vocabulary; absent in content published before it existed. */
+  dialect?: DialectEntry[];
 }
 
 /** One downloadable document file listed in the manifest. */
@@ -71,6 +79,7 @@ export interface KnowledgeManifest {
   generatedAt: string;
   docs: ManifestEntry[];
   examples: ExampleQuestion[];
+  dialect?: DialectEntry[];
 }
 
 /** The content of one document file. */
@@ -86,6 +95,7 @@ export interface StoredKnowledge {
   /** Document ids in manifest order. */
   order: string[];
   examples: ExampleQuestion[];
+  dialect?: DialectEntry[];
   syncedAt: string;
   docs: DocBundle[];
 }
@@ -107,4 +117,6 @@ export interface Answer {
   related: Chunk[];
   confidence: number;
   elapsedMs: number;
+  /** Dialect words recognized in the question, shown with the answer. */
+  understood?: { term: string; means: string[] }[];
 }

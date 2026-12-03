@@ -383,6 +383,17 @@ button {
   }
 }
 
+/* Dialect words recognized in the question: quiet, factual, before the answer. */
+.understood {
+  margin: 0 0 var(--dl-space-2);
+  color: var(--dl-text-muted);
+  font-size: var(--dl-text-sm);
+}
+
+.understood-label {
+  font-weight: 600;
+}
+
 .note {
   margin: 0 0 var(--dl-space-4);
   padding: var(--dl-space-2) var(--dl-space-3);

@@ -1,0 +1,4 @@
+{
+  "about": "Hassaniya vocabulary for Dalil, written by native speakers. Each entry: a Hassaniya word or phrase (Arabic script or Latin) and the Modern Standard Arabic and/or French words the documents use. Matching ignores tashkeel, case and alef/ya/ta-marbuta variants, and only matches whole words. Rebuild with `npm run knowledge`.",
+  "entries": []
+}

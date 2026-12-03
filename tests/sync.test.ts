@@ -94,6 +94,22 @@ describe('SyncKnowledge (feature 4: download only what changed)', () => {
     expect(report.changed).toBe(true);
     expect(pack.examples).toEqual([{ docId: 'a', lang: 'fr', question: 'Comment ?' }]);
   });
+
+  it('delivers an edited dialect vocabulary like a content update', async () => {
+    const remote = new FakeRemote(release(V1));
+    const sync = new SyncKnowledge(remote, new MemoryCache());
+    const first = await sync.update();
+    expect(first.pack.dialect).toEqual([]);
+
+    const vocabulary = [{ term: 'zorblak', means: ['mot de passe'] }];
+    remote.fetched = [];
+    remote.publish(release(V1, vocabulary));
+    const { pack, report } = await sync.update();
+    expect(remote.fetched).toEqual([]);
+    expect(report.changed).toBe(true);
+    expect(pack.version).not.toBe(first.pack.version);
+    expect(pack.dialect).toEqual(vocabulary);
+  });
 });
 
 describe('IndexedDbKnowledgeCache (adapter)', () => {

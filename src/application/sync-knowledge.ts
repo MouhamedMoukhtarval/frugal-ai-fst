@@ -66,6 +66,7 @@ export class SyncKnowledge {
           version: manifest.version,
           order: manifest.docs.map((d) => d.id),
           examples: manifest.examples,
+          dialect: manifest.dialect ?? [],
           syncedAt: this.#now().toISOString(),
         },
       });

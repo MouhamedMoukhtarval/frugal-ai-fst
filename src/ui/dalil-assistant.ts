@@ -573,6 +573,7 @@ export class DalilAssistant extends HTMLElement {
         'section',
         { class: 'reply' },
         this.#replyHead(answer.kind, t),
+        answer.understood?.length ? understoodNote(answer.understood, t) : null,
         answer.best
           ? this.#renderAnswer(answer.kind, answer.best, t, turn.id)
           : this.#renderUnknown(answer.related, state, t),
@@ -781,4 +782,19 @@ export class DalilAssistant extends HTMLElement {
     });
     return h('div', { class: 'passage', lang: chunk.lang, dir: dirOf(chunk.lang) }, ...blocks);
   }
+}
+
+/** Transparency: which dialect words were read as which standard words, e.g. «شنهو» ≈ «ما هو». */
+function understoodNote(matches: { term: string; means: string[] }[], t: Strings): HTMLElement {
+  return h(
+    'p',
+    { class: 'understood' },
+    h('span', { class: 'understood-label' }, `${t.understood}: `),
+    ...matches.flatMap((m, i) => [
+      i ? ', ' : null,
+      h('bdi', {}, `«${m.term}»`),
+      ' ≈ ',
+      h('bdi', {}, `«${m.means.join(' / ')}»`),
+    ]),
+  );
 }

@@ -37,7 +37,7 @@ If something fails live, go straight to **Mesures**: it works offline and shows 
 
 **"Where do the energy numbers come from?"** Google's August 2025 measurement for a median Gemini prompt (0.24 Wh) and GSMA's 2023 figure for mobile data (0.15 kWh per GB); the phone's own processing is estimated from the measured answer time. The sources are listed in the savings ticket ("Comment c'est calculé").
 
-**"Hassaniya?"** Next step: a Hassaniya → Arabic/French vocabulary so Dalil understands questions asked in Hassaniya. The words are being collected with native speakers rather than invented.
+**"Hassaniya?"** The engine reads a Hassaniya → Arabic/French vocabulary (`content/dialects/hassaniya.json`): a question asked in Hassaniya is understood, and the reply shows what was understood (*«term» ≈ «meaning»*), so nobody is misled. The word list is written by native speakers rather than invented; it reaches phones like a document update.
 
 **"Does it work on a cheap phone?"** Yes: run the test on yours (Mesures → Lancer le test). See the low-end check below for our own measurement.
 

@@ -3,7 +3,7 @@ import type { DocBundle, KnowledgeManifest, ManifestEntry } from '../domain/type
 
 function isManifest(value: unknown): value is KnowledgeManifest {
   const v = value as KnowledgeManifest | null;
-  return !!v && typeof v.version === 'string' && Array.isArray(v.docs) && Array.isArray(v.examples);
+  return !!v && typeof v.version === 'string' && Array.isArray(v.docs) && Array.isArray(v.examples) && (v.dialect === undefined || Array.isArray(v.dialect));
 }
 
 /**
