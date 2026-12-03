@@ -52,6 +52,44 @@ export interface KnowledgePack {
   examples: ExampleQuestion[];
 }
 
+/** One downloadable document file listed in the manifest. */
+export interface ManifestEntry {
+  id: string;
+  lang: Lang;
+  title: string;
+  /** Content fingerprint: changes whenever the document's passages change. */
+  hash: string;
+  /** Size of the document file in bytes. */
+  bytes: number;
+  /** Path relative to the manifest, e.g. "docs/<id>.<hash>.json". */
+  file: string;
+}
+
+/** Small index of the published content, checked on every sync. */
+export interface KnowledgeManifest {
+  version: string;
+  generatedAt: string;
+  docs: ManifestEntry[];
+  examples: ExampleQuestion[];
+}
+
+/** The content of one document file. */
+export interface DocBundle {
+  id: string;
+  hash: string;
+  chunks: Chunk[];
+}
+
+/** What the device keeps between visits. */
+export interface StoredKnowledge {
+  version: string;
+  /** Document ids in manifest order. */
+  order: string[];
+  examples: ExampleQuestion[];
+  syncedAt: string;
+  docs: DocBundle[];
+}
+
 /** A retriever's candidate passage. `confidence` is in [0, 1]. */
 export interface RetrievalHit {
   chunk: Chunk;

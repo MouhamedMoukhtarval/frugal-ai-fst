@@ -1,7 +1,13 @@
 import { KnowledgeBase, type Topic } from '../domain/knowledge-base.ts';
-import type { ConnectivityMonitor, KnowledgeSource, RetrieverFactory } from '../domain/ports.ts';
-import type { Answer, ExampleQuestion, Lang } from '../domain/types.ts';
+import type {
+  ConnectivityMonitor,
+  KnowledgeCache,
+  KnowledgeRemote,
+  RetrieverFactory,
+} from '../domain/ports.ts';
+import type { Answer, ExampleQuestion, KnowledgePack, Lang } from '../domain/types.ts';
 import { AskQuestion } from './ask-question.ts';
+import { SyncKnowledge, type SyncReport } from './sync-knowledge.ts';
 
 export type Status = 'loading' | 'ready' | 'error';
 
@@ -11,13 +17,21 @@ export interface Turn {
   answer: Answer;
 }
 
+/** Content update status, shown under the question box. */
+export interface SyncInfo {
+  phase: 'idle' | 'checking' | 'done' | 'failed' | 'offline';
+  report: SyncReport | null;
+  /** Documents available on this device. */
+  docCount: number;
+}
+
 export interface AssistantState {
   status: Status;
   /** Technical detail of the last load failure (the UI shows its own message). */
   errorDetail: string | null;
   lang: Lang;
   online: boolean;
-  /** True once the service worker has cached the app for offline use. */
+  /** True once both the app (service worker) and the documents are stored on the device. */
   offlineReady: boolean;
   topics: Topic[];
   /** Suggested questions for the empty state (wayfinders). */
@@ -25,10 +39,12 @@ export interface AssistantState {
   turns: Turn[];
   /** True while a question is being answered. */
   busy: boolean;
+  sync: SyncInfo;
 }
 
 export interface AssistantDeps {
-  source: KnowledgeSource;
+  remote: KnowledgeRemote;
+  cache: KnowledgeCache;
   createRetriever: RetrieverFactory;
   connectivity: ConnectivityMonitor;
 }
@@ -38,14 +54,18 @@ type Listener = (state: AssistantState) => void;
 /** Application state + actions. The UI subscribes and renders (Observer). */
 export class AssistantStore {
   readonly #deps: AssistantDeps;
+  readonly #sync: SyncKnowledge;
   readonly #listeners = new Set<Listener>();
   #state: AssistantState;
   #kb: KnowledgeBase | null = null;
   #ask: AskQuestion | null = null;
   #nextTurnId = 1;
+  #appCached = false;
+  #syncing: Promise<void> | null = null;
 
   constructor(deps: AssistantDeps, lang: Lang) {
     this.#deps = deps;
+    this.#sync = new SyncKnowledge(deps.remote, deps.cache);
     this.#state = {
       status: 'loading',
       errorDetail: null,
@@ -56,8 +76,14 @@ export class AssistantStore {
       examples: [],
       turns: [],
       busy: false,
+      sync: { phase: 'idle', report: null, docCount: 0 },
     };
-    deps.connectivity.subscribe((online) => this.#set({ online }));
+    deps.connectivity.subscribe((online) => {
+      this.#set({ online });
+      // Connection is back: fetch whatever changed meanwhile.
+      if (online && this.#kb) void this.syncNow();
+      if (!online && this.#kb) this.#setSync({ phase: 'offline' });
+    });
   }
 
   get state(): AssistantState {
@@ -70,18 +96,49 @@ export class AssistantStore {
     return () => this.#listeners.delete(listener);
   }
 
+  /** Start from the device's documents, then update them if online. */
   async init(): Promise<void> {
     this.#set({ status: 'loading', errorDetail: null });
     try {
-      const pack = await this.#deps.source.load();
-      this.#kb = new KnowledgeBase(pack);
-      this.#ask = new AskQuestion(this.#deps.createRetriever(pack));
-      this.#set({ status: 'ready', ...this.#forLang(this.#state.lang) });
+      const local = await this.#sync.loadLocal();
+      if (local) this.#apply(local);
+    } catch {
+      // Storage unavailable (e.g. blocked by the browser): continue online only.
+    }
+
+    if (this.#deps.connectivity.isOnline()) {
+      await this.syncNow();
+    } else if (this.#kb) {
+      this.#setSync({ phase: 'offline' });
+    } else {
+      this.#set({ status: 'error', errorDetail: 'offline and no documents stored on this device yet' });
+    }
+  }
+
+  /** Download new or changed documents. Concurrent calls share one run. */
+  syncNow(): Promise<void> {
+    this.#syncing ??= this.#runSync().finally(() => {
+      this.#syncing = null;
+    });
+    return this.#syncing;
+  }
+
+  async #runSync(): Promise<void> {
+    this.#setSync({ phase: 'checking' });
+    try {
+      const { pack, report } = await this.#sync.update();
+      if (report.changed || !this.#kb) this.#apply(pack);
+      this.#setSync({ phase: 'done', report, docCount: pack.docCount });
     } catch (error) {
-      this.#set({
-        status: 'error',
-        errorDetail: error instanceof Error ? error.message : String(error),
-      });
+      if (this.#kb) {
+        // Keep answering from the stored documents.
+        this.#setSync({ phase: this.#state.online ? 'failed' : 'offline' });
+      } else {
+        this.#set({
+          status: 'error',
+          errorDetail: error instanceof Error ? error.message : String(error),
+        });
+      }
     }
   }
 
@@ -114,14 +171,33 @@ export class AssistantStore {
     this.#set({ lang, ...this.#forLang(lang) });
   }
 
+  /** Called when the service worker has cached the app shell. */
+  setOfflineReady(appCached: boolean): void {
+    this.#appCached = appCached;
+    this.#set({ offlineReady: this.#appCached && !!this.#kb });
+  }
+
+  /** Swap in a new pack: rebuild the index, keep the conversation. */
+  #apply(pack: KnowledgePack): void {
+    this.#kb = new KnowledgeBase(pack);
+    this.#ask = new AskQuestion(this.#deps.createRetriever(pack));
+    this.#set({
+      status: 'ready',
+      errorDetail: null,
+      offlineReady: this.#appCached,
+      ...this.#forLang(this.#state.lang),
+      sync: { ...this.#state.sync, docCount: pack.docCount },
+    });
+  }
+
   #forLang(lang: Lang): Pick<AssistantState, 'topics' | 'examples'> {
     return this.#kb
       ? { topics: this.#kb.topics(lang), examples: this.#kb.examples(lang) }
       : { topics: [], examples: [] };
   }
 
-  setOfflineReady(offlineReady: boolean): void {
-    this.#set({ offlineReady });
+  #setSync(patch: Partial<SyncInfo>): void {
+    this.#set({ sync: { ...this.#state.sync, ...patch } });
   }
 
   #addTurn(question: string, answer: Answer): void {

@@ -28,14 +28,16 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 5. Indicator shows **"Hors ligne. Les réponses viennent de cet appareil."** Ask again: same answers.
 6. Ask *"Quelle est la capitale du Japon ?"* → honest "no reliable answer" plus topic suggestions.
 7. Switch to **العربية**: right-to-left layout; ask *"كيف أتعرف على رسائل الاحتيال؟"*.
+8. Content update: edit one file in `content/docs/`, run `npm run build`, reload online. The line under the question box shows *"1 document mis à jour : 1,9 ko téléchargés sur 19 ko."*
 
 ## Measured footprint (current build)
 
 | Item | Size / time |
 |---|---|
-| App JavaScript | 53.2 KB (17.8 KB gzip) |
-| Everything cached for offline (app + pack) | 77.6 KB |
-| Knowledge pack (11 docs, 38 passages) | 18.8 KB |
+| App shell cached by the service worker | 64.2 KB |
+| Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
+| Content check when nothing changed | manifest only (304 revalidation), 0 document files |
+| Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
 | Fonts downloaded | 0 (device fonts) |
 | Answer time | ~1–4 ms on a laptop |
@@ -53,15 +55,18 @@ src/
   domain/           Pure logic, no browser APIs (unit-tested in Node)
     types.ts          KnowledgeDoc, Chunk, KnowledgePack, Answer
     text.ts           FR/AR/EN normalization, stopwords, light stemming
-    markdown-doc.ts   Parse + chunk documents into a pack (used by the build script)
+    markdown-doc.ts   Parse + chunk documents; build the release (manifest + one file per doc)
+    sync-plan.ts      Which documents to fetch / remove; assemble the searchable pack
     knowledge-base.ts Topics and document lookup
     answer-policy.ts  Confidence → answer | partial | unknown
-    ports.ts          Interfaces: KnowledgeSource, Retriever, ConnectivityMonitor
+    ports.ts          Interfaces: KnowledgeRemote, KnowledgeCache, Retriever, ConnectivityMonitor
   application/
     ask-question.ts   Use case: question → Retriever → AnswerPolicy
+    sync-knowledge.ts Use case: download only new/changed documents, all-or-nothing save
     assistant-store.ts State + actions; the UI subscribes (Observer)
   infrastructure/   Adapters implementing the ports
-    http-knowledge-source.ts  Loads the pack (served from the SW cache offline)
+    http-knowledge-remote.ts  Manifest (revalidated) + fingerprinted document files
+    indexeddb-knowledge-cache.ts  Documents kept on the device (IndexedDB "dalil")
     minisearch-retriever.ts   Keyword search, fuzzy + prefix (Strategy)
     browser-connectivity.ts   online/offline events
   ui/
@@ -103,11 +108,32 @@ Intro paragraph.
 Each `##` section becomes a searchable passage (long sections are split).
 ```
 
-`npm run knowledge` validates every file and writes `public/knowledge/pack.json` (also run by `dev` and `build`).
+`npm run knowledge` validates every file and writes the release (also run by `dev` and `build`):
+
+```
+public/knowledge/manifest.json            id, title, lang, fingerprint and size of every document
+public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fingerprint
+```
+
+## Content updates (download only what changed)
+
+1. On start, Dalil loads the documents stored on the device (IndexedDB), so it is ready instantly, even offline.
+2. If online, it revalidates the small manifest and compares fingerprints: only new or changed documents are downloaded, deleted ones are removed.
+3. Every downloaded file is checked against its fingerprint and saved in one transaction: a failed or partial update changes nothing.
+4. The search index is rebuilt only if something changed; the conversation is kept. Sync runs again when the connection comes back.
+
+The service worker caches only the app shell, so publishing new content never requires an app update.
+
+IndexedDB database `dalil` (version 1):
+
+| Store | Key | Value |
+|---|---|---|
+| `docs` | `id` | `{ id, hash, chunks }` |
+| `meta` | `"state"` | `{ version, order, examples, syncedAt }` |
 
 ## Embedding in the national challenge app
 
-`<dalil-assistant>` is a standard Web Component with Shadow DOM, so it works inside any framework. The host page can restyle it by overriding the `--dl-*` tokens on the element and can point it at another pack with `pack-url="..."`.
+`<dalil-assistant>` is a standard Web Component with Shadow DOM, so it works inside any framework. The host page can restyle it by overriding the `--dl-*` tokens on the element and can point it at another content source with `manifest-url="..."`.
 
 ## Privacy
 

@@ -1,4 +1,13 @@
-import { isLang, type Chunk, type KnowledgeDoc, type KnowledgePack } from './types.ts';
+import {
+  isLang,
+  type Chunk,
+  type DocBundle,
+  type ExampleQuestion,
+  type KnowledgeDoc,
+  type KnowledgeManifest,
+  type KnowledgePack,
+  type ManifestEntry,
+} from './types.ts';
 
 /** Max characters per chunk before a section is split at a paragraph boundary. */
 export const MAX_CHUNK_CHARS = 700;
@@ -128,16 +137,60 @@ function fnv1a(text: string): string {
   return (hash >>> 0).toString(16).padStart(8, '0');
 }
 
-export function buildPack(docs: KnowledgeDoc[], now = new Date()): KnowledgePack {
+function assertUniqueIds(docs: KnowledgeDoc[]): void {
   const seen = new Set<string>();
   for (const doc of docs) {
     if (seen.has(doc.id)) throw new DocFormatError(`duplicate document id "${doc.id}"`);
     seen.add(doc.id);
   }
+}
+
+const examplesOf = (docs: KnowledgeDoc[]): ExampleQuestion[] =>
+  docs.flatMap((doc) => (doc.question ? [{ docId: doc.id, lang: doc.lang, question: doc.question }] : []));
+
+export interface ReleaseFile {
+  /** Path relative to the manifest. */
+  file: string;
+  json: string;
+}
+
+/**
+ * Published form of the content: a small manifest plus one file per
+ * document, named by its fingerprint so clients fetch only what changed.
+ */
+export function buildRelease(
+  docs: KnowledgeDoc[],
+  now = new Date(),
+): { manifest: KnowledgeManifest; files: ReleaseFile[] } {
+  assertUniqueIds(docs);
+  const encoder = new TextEncoder();
+  const files: ReleaseFile[] = [];
+  const entries: ManifestEntry[] = docs.map((doc) => {
+    const chunks = chunkDoc(doc);
+    const hash = fnv1a(JSON.stringify(chunks));
+    const bundle: DocBundle = { id: doc.id, hash, chunks };
+    const json = JSON.stringify(bundle);
+    const file = `docs/${doc.id}.${hash}.json`;
+    files.push({ file, json });
+    return { id: doc.id, lang: doc.lang, title: doc.title, hash, bytes: encoder.encode(json).length, file };
+  });
+  const examples = examplesOf(docs);
+  return {
+    manifest: {
+      version: fnv1a(JSON.stringify({ hashes: entries.map((e) => `${e.id}:${e.hash}`), examples })),
+      generatedAt: now.toISOString(),
+      docs: entries,
+      examples,
+    },
+    files,
+  };
+}
+
+/** Everything in one object (used by tests and tools; the app syncs a release). */
+export function buildPack(docs: KnowledgeDoc[], now = new Date()): KnowledgePack {
+  assertUniqueIds(docs);
   const chunks = docs.flatMap(chunkDoc);
-  const examples = docs.flatMap((doc) =>
-    doc.question ? [{ docId: doc.id, lang: doc.lang, question: doc.question }] : [],
-  );
+  const examples = examplesOf(docs);
   return {
     version: fnv1a(JSON.stringify({ chunks, examples })),
     generatedAt: now.toISOString(),

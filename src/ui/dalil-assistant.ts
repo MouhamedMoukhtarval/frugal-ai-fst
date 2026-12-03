@@ -2,7 +2,7 @@ import type { AssistantState, AssistantStore, Turn } from '../application/assist
 import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
 import styles from './assistant.css?inline';
 import { h, icon, keepTogether, logo } from './dom.ts';
-import { dirOf, STRINGS, type Strings } from './i18n.ts';
+import { dirOf, formatSize, STRINGS, type Strings } from './i18n.ts';
 import tokens from './tokens.css?inline';
 
 type StatusKey = 'online-ready' | 'online-preparing' | 'offline-ready' | 'offline-not-ready';
@@ -49,7 +49,9 @@ export class DalilAssistant extends HTMLElement {
     maxlength: '300',
   });
   readonly #submit = h('button', { class: 'send', type: 'submit' }, icon('send'));
-  readonly #hint = h('p', { class: 'hint' });
+  readonly #privacy = h('span', {});
+  readonly #syncLine = h('span', { class: 'sync' });
+  readonly #hint = h('p', { class: 'hint' }, this.#privacy, ' ', this.#syncLine);
 
   // What the log currently shows, to append turns instead of redrawing.
   #view: { kind: string; lang: Lang | null; turns: number } = { kind: '', lang: null, turns: 0 };
@@ -151,9 +153,36 @@ export class DalilAssistant extends HTMLElement {
     this.#submit.setAttribute('aria-label', state.busy ? t.searching : t.askButton);
     this.#submit.title = t.askButton;
     this.#submit.disabled = state.status !== 'ready' || state.busy;
-    this.#hint.textContent = t.privacyHint;
+    this.#privacy.textContent = t.privacyHint;
+    this.#syncLine.textContent = this.#syncText(state, t);
+    this.#syncLine.dataset.phase = state.sync.phase;
 
     this.#renderLog(state, t);
+  }
+
+  /** One line on content freshness: what was checked and what it cost. */
+  #syncText({ sync, lang }: AssistantState, t: Strings): string {
+    const { phase, report, docCount } = sync;
+    switch (phase) {
+      case 'checking':
+        return t.syncChecking;
+      case 'failed':
+        return t.syncFailed;
+      case 'offline':
+        return t.syncOffline(docCount);
+      case 'done':
+        if (!report || !report.changed || (report.fetched === 0 && report.removed === 0)) {
+          return t.syncUpToDate(docCount);
+        }
+        if (report.fetched === report.docCount) return t.syncFirst(docCount, formatSize(report.bytesTotal, lang));
+        return t.syncUpdated(
+          report.fetched + report.removed,
+          formatSize(report.bytesDownloaded, lang),
+          formatSize(report.bytesTotal, lang),
+        );
+      default:
+        return '';
+    }
   }
 
   #renderLangs(current: Lang, t: Strings): void {

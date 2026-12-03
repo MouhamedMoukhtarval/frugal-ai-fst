@@ -1,0 +1,86 @@
+import { buildRelease, parseDoc } from '../src/domain/markdown-doc.ts';
+import type { CacheChange, ConnectivityMonitor, KnowledgeCache, KnowledgeRemote } from '../src/domain/ports.ts';
+import type { DocBundle, KnowledgeManifest, ManifestEntry, StoredKnowledge } from '../src/domain/types.ts';
+
+/** Make a small published release from (id, body) pairs. */
+export function release(docs: { id: string; body: string; question?: string }[]) {
+  const parsed = docs.map((d) =>
+    parseDoc(
+      `---\nid: ${d.id}\ntitle: Title ${d.id}\nlang: fr\nsource: Src ${d.id}\n${
+        d.question ? `question: ${d.question}\n` : ''
+      }---\n${d.body}`,
+      `${d.id}.md`,
+    ),
+  );
+  return buildRelease(parsed, new Date('2026-12-01T00:00:00Z'));
+}
+
+/** Serves a release from memory and records which documents were fetched. */
+export class FakeRemote implements KnowledgeRemote {
+  fetched: string[] = [];
+  online = true;
+  corrupt = new Set<string>();
+  #manifest: KnowledgeManifest;
+  #files = new Map<string, DocBundle>();
+
+  constructor(r: ReturnType<typeof release>) {
+    this.#manifest = r.manifest;
+    this.publish(r);
+  }
+
+  publish(r: ReturnType<typeof release>): void {
+    this.#manifest = r.manifest;
+    for (const f of r.files) this.#files.set(f.file, JSON.parse(f.json) as DocBundle);
+  }
+
+  async fetchManifest(): Promise<KnowledgeManifest> {
+    if (!this.online) throw new TypeError('Failed to fetch');
+    return structuredClone(this.#manifest);
+  }
+
+  async fetchDoc(entry: ManifestEntry): Promise<DocBundle> {
+    if (!this.online) throw new TypeError('Failed to fetch');
+    this.fetched.push(entry.id);
+    const bundle = structuredClone(this.#files.get(entry.file)!);
+    if (this.corrupt.has(entry.id)) bundle.hash = 'tampered';
+    return bundle;
+  }
+}
+
+export class MemoryCache implements KnowledgeCache {
+  docs = new Map<string, DocBundle>();
+  meta: CacheChange['meta'] | null = null;
+
+  async load(): Promise<StoredKnowledge | null> {
+    return this.meta ? structuredClone({ ...this.meta, docs: [...this.docs.values()] }) : null;
+  }
+
+  async save(change: CacheChange): Promise<void> {
+    for (const b of change.put) this.docs.set(b.id, structuredClone(b));
+    for (const id of change.remove) this.docs.delete(id);
+    this.meta = structuredClone(change.meta);
+  }
+}
+
+export class FakeConnectivity implements ConnectivityMonitor {
+  #online: boolean;
+  #listeners = new Set<(online: boolean) => void>();
+
+  constructor(online = true) {
+    this.#online = online;
+  }
+
+  isOnline(): boolean {
+    return this.#online;
+  }
+
+  subscribe(listener: (online: boolean) => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  set(online: boolean): void {
+    this.#online = online;
+    for (const l of this.#listeners) l(online);
+  }
+}

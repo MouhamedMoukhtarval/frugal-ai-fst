@@ -25,8 +25,10 @@ export default defineConfig(({ mode }) => {
           icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
         },
         workbox: {
-          // App shell + knowledge pack: everything needed to answer offline.
-          globPatterns: ['**/*.{js,css,html,svg,json,webmanifest}'],
+          // App shell only. Documents are synced into IndexedDB by the app,
+          // so content updates never require a new service worker.
+          globPatterns: ['**/*.{js,css,html,svg,webmanifest}'],
+          globIgnores: ['knowledge/**'],
           navigateFallback: 'index.html',
           cleanupOutdatedCaches: true,
         },

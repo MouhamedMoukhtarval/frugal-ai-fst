@@ -34,6 +34,12 @@ export interface Strings {
   trustQuoted: string;
   privacyHint: string;
   openSource: string;
+  syncChecking: string;
+  syncFirst: (docs: number, size: string) => string;
+  syncUpToDate: (docs: number) => string;
+  syncUpdated: (changed: number, downloaded: string, total: string) => string;
+  syncFailed: string;
+  syncOffline: (docs: number) => string;
 }
 
 const fr: Strings = {
@@ -72,6 +78,13 @@ const fr: Strings = {
   trustQuoted: 'Texte cité du document, non généré.',
   privacyHint: 'Vos questions restent sur cet appareil.',
   openSource: 'Ouvrir la source',
+  syncChecking: 'Recherche de mises à jour…',
+  syncFirst: (n, size) => `${n} documents enregistrés pour l'usage hors ligne (${size}).`,
+  syncUpToDate: (n) => `Documents à jour (${n}).`,
+  syncUpdated: (n, dl, total) =>
+    `${n} ${n > 1 ? 'documents mis à jour' : 'document mis à jour'} : ${dl} téléchargés sur ${total}.`,
+  syncFailed: 'Mise à jour impossible. Les documents enregistrés restent disponibles.',
+  syncOffline: (n) => `Hors ligne : ${n} documents enregistrés sur l'appareil.`,
 };
 
 const en: Strings = {
@@ -110,6 +123,13 @@ const en: Strings = {
   trustQuoted: 'Quoted from the document, not generated.',
   privacyHint: 'Your questions stay on this device.',
   openSource: 'Open the source',
+  syncChecking: 'Checking for updates…',
+  syncFirst: (n, size) => `${n} documents saved for offline use (${size}).`,
+  syncUpToDate: (n) => `Documents up to date (${n}).`,
+  syncUpdated: (n, dl, total) =>
+    `${n} ${n > 1 ? 'documents' : 'document'} updated: ${dl} downloaded out of ${total}.`,
+  syncFailed: 'Update failed. Saved documents are still available.',
+  syncOffline: (n) => `Offline: ${n} documents saved on this device.`,
 };
 
 const ar: Strings = {
@@ -146,6 +166,12 @@ const ar: Strings = {
   trustQuoted: 'نص مقتبس من الوثيقة، وليس مولَّداً.',
   privacyHint: 'أسئلتك تبقى على هذا الجهاز.',
   openSource: 'فتح المصدر',
+  syncChecking: 'جارٍ البحث عن تحديثات…',
+  syncFirst: (n, size) => `حُفظت ${n} وثيقة للاستعمال بدون إنترنت (${size}).`,
+  syncUpToDate: (n) => `الوثائق محدّثة (${n}).`,
+  syncUpdated: (n, dl, total) => `حُدّثت ${n} وثيقة: نُزّل ${dl} من أصل ${total}.`,
+  syncFailed: 'تعذّر التحديث. الوثائق المحفوظة ما زالت متاحة.',
+  syncOffline: (n) => `غير متصل: ${n} وثيقة محفوظة على الجهاز.`,
 };
 
 export const STRINGS: Record<Lang, Strings> = { fr, en, ar };
@@ -160,4 +186,13 @@ export function detectLang(explicit?: string | null): Lang {
     if (isLang(base)) return base;
   }
   return 'fr';
+}
+
+/** Byte count as a localized kilobyte size, e.g. "4,2 ko" / "4.2 kB". */
+export function formatSize(bytes: number, lang: Lang): string {
+  return new Intl.NumberFormat(lang, {
+    style: 'unit',
+    unit: 'kilobyte',
+    maximumFractionDigits: 1,
+  }).format(bytes / 1000);
 }

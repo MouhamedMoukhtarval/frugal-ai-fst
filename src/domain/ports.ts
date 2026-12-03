@@ -1,8 +1,30 @@
-import type { KnowledgePack, Lang, RetrievalHit } from './types.ts';
+import type {
+  DocBundle,
+  ExampleQuestion,
+  KnowledgeManifest,
+  KnowledgePack,
+  Lang,
+  ManifestEntry,
+  RetrievalHit,
+  StoredKnowledge,
+} from './types.ts';
 
-/** Where the knowledge pack comes from (HTTP + service worker cache, teammate API, ...). */
-export interface KnowledgeSource {
-  load(): Promise<KnowledgePack>;
+/** Where published content comes from (HTTP today; could be the national app's API). */
+export interface KnowledgeRemote {
+  fetchManifest(): Promise<KnowledgeManifest>;
+  fetchDoc(entry: ManifestEntry): Promise<DocBundle>;
+}
+
+export interface CacheChange {
+  put: DocBundle[];
+  remove: string[];
+  meta: { version: string; order: string[]; examples: ExampleQuestion[]; syncedAt: string };
+}
+
+/** Content kept on the device between visits. `save` must be all-or-nothing. */
+export interface KnowledgeCache {
+  load(): Promise<StoredKnowledge | null>;
+  save(change: CacheChange): Promise<void>;
 }
 
 export interface SearchOptions {
