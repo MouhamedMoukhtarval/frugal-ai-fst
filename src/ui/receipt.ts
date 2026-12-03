@@ -47,7 +47,7 @@ export function answerReceipt(f: AnswerFootprint, lang: Lang, t: Strings, onDeta
 }
 
 /** One dotted-leader line. Energy values (Latin units) are isolated as LTR so Arabic keeps "≈ 2 µWh". */
-function row(label: string, value: string, extra = '', ltr = false): HTMLElement {
+export function row(label: string, value: string, extra = '', ltr = false): HTMLElement {
   return h(
     'li',
     { class: `ticket-row ${extra}`.trim() },

@@ -1,4 +1,5 @@
 import type { FootprintTotals } from './footprint.ts';
+import type { RuntimeSnapshot } from './measures.ts';
 import type { Preferences } from './preferences.ts';
 import type { VoiceMap } from './speech.ts';
 import type {
@@ -83,4 +84,13 @@ export interface ShareTarget {
   /** Resolves false when the user closes the sheet without sharing. */
   shareNative(text: string, title: string): Promise<boolean>;
   copy(text: string): Promise<boolean>;
+}
+
+/** Live readings from the runtime (timers, resource timing, storage, device). */
+export interface RuntimeMetrics {
+  /** Milliseconds since the page started (same clock as answer timings). */
+  now(): number;
+  /** Network requests that started between two `now()` readings. */
+  requestsBetween(start: number, end: number): number;
+  snapshot(): Promise<RuntimeSnapshot>;
 }

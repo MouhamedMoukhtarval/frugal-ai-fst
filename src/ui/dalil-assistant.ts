@@ -1,4 +1,5 @@
-import type { AssistantState, AssistantStore, Turn } from '../application/assistant-store.ts';
+import { BENCHMARK_RUNS, type AssistantState, type AssistantStore, type Turn } from '../application/assistant-store.ts';
+import { measurementReport, type RuntimeSnapshot } from '../domain/measures.ts';
 import { canSpeak } from '../domain/speech.ts';
 import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
 import styles from './assistant.css?inline';
@@ -6,6 +7,7 @@ import { h, icon, keepTogether, logo } from './dom.ts';
 import { dirOf, formatCount, formatSize, STRINGS, type Strings } from './i18n.ts';
 import { displayPanel } from './display-panel.ts';
 import { answerReceipt, closeButton, savingsTicket } from './receipt.ts';
+import { measuresPanel, sheetTabs } from './measures-panel.ts';
 import { sharePanel } from './share-panel.ts';
 import tokens from './tokens.css?inline';
 
@@ -116,6 +118,9 @@ export class DalilAssistant extends HTMLElement {
     h('span', { class: 'brand-ar', lang: 'ar', dir: 'rtl' }, 'دليل'),
   );
   #readyAnnounced = false;
+  /** Which view the receipt sheet shows, and the readings taken when it opened. */
+  #sheetView: 'savings' | 'measures' | null = null;
+  #snapshot: RuntimeSnapshot | null = null;
   /** Listen buttons by turn id, updated in place (turns are appended, not redrawn). */
   readonly #listenButtons = new Map<number, { button: HTMLButtonElement; chunk: Chunk }>();
 
@@ -171,6 +176,7 @@ export class DalilAssistant extends HTMLElement {
     this.#dialog.addEventListener('click', (e) => {
       if (e.target === this.#dialog) this.#dialog.close();
     });
+    this.#dialog.addEventListener('close', () => (this.#sheetView = null));
     this.#log.append(this.#announcer);
     this.#root.append(this.#dialog);
   }
@@ -320,6 +326,8 @@ export class DalilAssistant extends HTMLElement {
 
     this.#renderLog(state, t);
     this.#syncListenButtons(state, t);
+    // Live while the test runs or answers arrive.
+    if (this.#dialog.open && this.#sheetView === 'measures') this.#renderMeasures(state);
   }
 
   /** Show a listen button only when a voice can read that answer now; reflect what is playing. */
@@ -642,7 +650,7 @@ export class DalilAssistant extends HTMLElement {
   }
 
   /** Show one panel in the shared native modal (focus trap, Esc and focus return are built in). */
-  #showDialog(variant: 'ticket' | 'display' | 'share', titleId: string, content: Node[]): void {
+  #showDialog(variant: 'ticket' | 'display' | 'share' | 'measures', titleId: string, content: Node[]): void {
     const state = this.#state;
     if (!state) return;
     const t = STRINGS[state.lang];
@@ -654,16 +662,64 @@ export class DalilAssistant extends HTMLElement {
     if (!this.#dialog.open) this.#dialog.showModal();
   }
 
-  /** "What Dalil saved": a paper ticket. */
-  async #openSavings(): Promise<void> {
+  /** "What Dalil saved" (a paper ticket) or "Mesures" (live measurements), in one sheet. */
+  async #openSavings(view: 'savings' | 'measures' = 'savings'): Promise<void> {
     const state = this.#state;
     if (!state) return;
+    const select = (next: 'savings' | 'measures') => void this.#openSavings(next).then(() => this.#focusKey(`tab-${next}`));
+    const t = STRINGS[state.lang];
+    if (view === 'measures') {
+      this.#snapshot = (await this.#store?.runtimeSnapshot()) ?? null;
+      this.#sheetView = 'measures';
+      this.#showDialog('measures', 'dl-measures-title', [sheetTabs('measures', t, select), this.#measuresContent(state)]);
+      return;
+    }
     // Real measurement of what this origin stores (app cache + documents).
     const estimate = await navigator.storage?.estimate?.().catch(() => null);
-    const t = STRINGS[state.lang];
+    this.#sheetView = 'savings';
     this.#showDialog('ticket', 'dl-savings-title', [
+      sheetTabs('savings', t, select),
       savingsTicket(state.footprint, state.lang, t, estimate?.usage ?? null),
     ]);
+  }
+
+  #measuresContent(state: AssistantState): HTMLElement {
+    const store = this.#store;
+    return measuresPanel(
+      state,
+      this.#snapshot,
+      STRINGS[state.lang],
+      {
+        runTest: () => void store?.benchmark(),
+        copyReport: async () => {
+          const report = measurementReport({
+            perf: state.perf,
+            runtime: this.#snapshot ?? { code: null, storageBytes: null, heapBytes: null, device: { cores: null, memoryGb: null, connection: null, saveData: null } },
+            docCount: state.sync.docCount,
+            version: __DALIL_VERSION__,
+            userAgent: navigator.userAgent,
+            measuredAt: new Date(),
+          });
+          return (await store?.copyText(report)) ?? false;
+        },
+      },
+      { testRuns: BENCHMARK_RUNS },
+    );
+  }
+
+  /** Redraw the measurements in place, keeping focus and scroll where they were. */
+  #renderMeasures(state: AssistantState): void {
+    const old = this.#dialog.querySelector('.measures');
+    if (!old) return;
+    const focusKey = (this.#root.activeElement as HTMLElement | null)?.dataset?.key;
+    const scroll = this.#dialog.scrollTop;
+    old.replaceWith(this.#measuresContent(state));
+    this.#dialog.scrollTop = scroll;
+    if (focusKey) this.#focusKey(focusKey);
+  }
+
+  #focusKey(key: string): void {
+    this.#dialog.querySelector<HTMLElement>(`[data-key="${key}"]`)?.focus();
   }
 
   /** "Partager": the message as it will be sent, its SMS cost, and the channels. */

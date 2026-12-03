@@ -6,6 +6,7 @@
  */
 import { AssistantStore } from './application/assistant-store.ts';
 import { BrowserConnectivity } from './infrastructure/browser-connectivity.ts';
+import { BrowserMetrics } from './infrastructure/browser-metrics.ts';
 import { BrowserShare } from './infrastructure/browser-share.ts';
 import { BrowserSpeech } from './infrastructure/browser-speech.ts';
 import { HttpKnowledgeRemote } from './infrastructure/http-knowledge-remote.ts';
@@ -20,9 +21,11 @@ export interface DalilOptions {
   manifestUrl: URL;
   /** Preferred language (fr | ar | en); otherwise the browser's. */
   lang?: string | null;
+  /** URL of the script holding the app code, for the "Mesures" panel (null if unknown). */
+  codeUrl?: string | null;
 }
 
-export function createDalilStore({ manifestUrl, lang }: DalilOptions): AssistantStore {
+export function createDalilStore({ manifestUrl, lang, codeUrl = null }: DalilOptions): AssistantStore {
   return new AssistantStore(
     {
       remote: new HttpKnowledgeRemote(manifestUrl),
@@ -33,6 +36,7 @@ export function createDalilStore({ manifestUrl, lang }: DalilOptions): Assistant
       preferences: new LocalStoragePreferences(),
       speech: BrowserSpeech.isSupported() ? new BrowserSpeech() : null,
       share: new BrowserShare(),
+      metrics: new BrowserMetrics(codeUrl),
     },
     detectLang(lang),
   );

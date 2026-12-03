@@ -18,6 +18,8 @@ const store = createDalilStore({
     document.baseURI,
   ),
   lang: element.getAttribute('lang'),
+  // The built bundle's own URL: the "Mesures" panel reads its real size.
+  codeUrl: import.meta.url,
 });
 element.store = store;
 void store.init();

@@ -1,5 +1,47 @@
 import { isLang, type Lang } from '../domain/types.ts';
 
+/** "Mesures" panel: live measurements of speed, weight, network and device. */
+export interface MeasureStrings {
+  tab: string;
+  savingsTab: string;
+  title: string;
+  intro: string;
+  speed: string;
+  weight: string;
+  network: string;
+  device: string;
+  ready: string;
+  index: string;
+  answerMedian: (n: string) => string;
+  answerP95: string;
+  noAnswers: string;
+  runTest: (n: string) => string;
+  running: string;
+  testTotal: (n: string) => string;
+  testMedian: string;
+  testP95: string;
+  code: string;
+  compressed: (size: string) => string;
+  codeNow: string;
+  fromDevice: string;
+  docs: (n: string) => string;
+  storage: string;
+  heap: string;
+  requests: string;
+  received: string;
+  cpu: string;
+  cores: (n: string) => string;
+  ram: string;
+  ramValue: (n: string) => string;
+  connection: string;
+  saveData: string;
+  offline: string;
+  unavailable: string;
+  copy: string;
+  copied: string;
+  copyFailed: string;
+}
+
 export interface Strings {
   langName: string;
   langGroup: string;
@@ -38,6 +80,7 @@ export interface Strings {
   /** Accessible name while reading: names what is being read. */
   listenStopLabel: (title: string) => string;
   share: string;
+  measures: MeasureStrings;
   /** Characters typed out of the maximum, e.g. "263/300". */
   charCount: (n: number, max: number) => string;
   shareLabel: (title: string) => string;
@@ -138,6 +181,46 @@ const fr: Strings = {
   listenLabel: (title) => `Écouter la réponse : ${title}`,
   listenStopLabel: (title) => `Arrêter la lecture : ${title}`,
   share: 'Partager',
+  measures: {
+    tab: 'Mesures',
+    savingsTab: 'Économies',
+    title: 'Mesures en direct',
+    intro: "Mesurées à l'instant dans ce navigateur, sur cet appareil. Rien n'est estimé.",
+    speed: 'Vitesse',
+    weight: 'Poids',
+    network: 'Réseau',
+    device: 'Cet appareil',
+    ready: 'Prêt après',
+    index: 'Index de recherche construit en',
+    answerMedian: (n) => `Réponse médiane (${n} questions)`,
+    answerP95: 'Réponse au 95e centile',
+    noAnswers: 'Aucune question pour le moment.',
+    runTest: (n) => `Lancer le test (${n} recherches)`,
+    running: 'Test en cours…',
+    testTotal: (n) => `Test : ${n} recherches en`,
+    testMedian: 'Test : recherche médiane',
+    testP95: 'Test : 95e centile',
+    code: "Code de l'application",
+    compressed: (size) => `${size} compressé`,
+    codeNow: 'Code reçu par le réseau à ce chargement',
+    fromDevice: "0 octet (déjà sur l'appareil)",
+    docs: (n) => `Documents (${n})`,
+    storage: "Stockage utilisé sur l'appareil",
+    heap: 'Mémoire JavaScript',
+    requests: 'Requêtes réseau pendant les réponses',
+    received: "Documents reçus depuis l'ouverture",
+    cpu: 'Processeur',
+    cores: (n) => `${n} cœurs`,
+    ram: 'Mémoire vive',
+    ramValue: (n) => `≈ ${n} Go`,
+    connection: 'Connexion',
+    saveData: 'économie de données',
+    offline: 'hors ligne',
+    unavailable: 'non disponible',
+    copy: 'Copier le rapport (JSON)',
+    copied: 'Rapport copié.',
+    copyFailed: 'Copie impossible.',
+  },
   charCount: (n, max) => `${formatCount(n, 'fr')}/${formatCount(max, 'fr')} caractères`,
   shareLabel: (title) => `Partager la réponse : ${title}`,
   shareTitle: 'Partager cette réponse',
@@ -242,6 +325,46 @@ const en: Strings = {
   listenLabel: (title) => `Listen to the answer: ${title}`,
   listenStopLabel: (title) => `Stop reading: ${title}`,
   share: 'Share',
+  measures: {
+    tab: 'Measurements',
+    savingsTab: 'Savings',
+    title: 'Live measurements',
+    intro: 'Measured just now in this browser, on this device. Nothing is estimated.',
+    speed: 'Speed',
+    weight: 'Weight',
+    network: 'Network',
+    device: 'This device',
+    ready: 'Ready after',
+    index: 'Search index built in',
+    answerMedian: (n) => `Median answer (${n} questions)`,
+    answerP95: 'Answer, 95th percentile',
+    noAnswers: 'No question yet.',
+    runTest: (n) => `Run the test (${n} searches)`,
+    running: 'Test running…',
+    testTotal: (n) => `Test: ${n} searches in`,
+    testMedian: 'Test: median search',
+    testP95: 'Test: 95th percentile',
+    code: 'App code',
+    compressed: (size) => `${size} compressed`,
+    codeNow: 'Code received over the network this load',
+    fromDevice: '0 bytes (already on the device)',
+    docs: (n) => `Documents (${n})`,
+    storage: 'Storage used on the device',
+    heap: 'JavaScript memory',
+    requests: 'Network requests while answering',
+    received: 'Documents received since opening',
+    cpu: 'Processor',
+    cores: (n) => `${n} cores`,
+    ram: 'Memory',
+    ramValue: (n) => `≈ ${n} GB`,
+    connection: 'Connection',
+    saveData: 'data saver',
+    offline: 'offline',
+    unavailable: 'not available',
+    copy: 'Copy the report (JSON)',
+    copied: 'Report copied.',
+    copyFailed: 'Could not copy.',
+  },
   charCount: (n, max) => `${formatCount(n, 'en')}/${formatCount(max, 'en')} characters`,
   shareLabel: (title) => `Share the answer: ${title}`,
   shareTitle: 'Share this answer',
@@ -344,6 +467,46 @@ const ar: Strings = {
   listenLabel: (title) => `استمع إلى الإجابة: ${title}`,
   listenStopLabel: (title) => `إيقاف القراءة: ${title}`,
   share: 'مشاركة',
+  measures: {
+    tab: 'القياسات',
+    savingsTab: 'التوفير',
+    title: 'قياسات مباشرة',
+    intro: 'قيست الآن في هذا المتصفح وعلى هذا الجهاز. لا شيء تقديري.',
+    speed: 'السرعة',
+    weight: 'الحجم',
+    network: 'الشبكة',
+    device: 'هذا الجهاز',
+    ready: 'جاهز بعد',
+    index: 'بُني فهرس البحث في',
+    answerMedian: (n) => `الإجابة الوسيطة (عدد الأسئلة: ${n})`,
+    answerP95: 'الإجابة، المئين 95',
+    noAnswers: 'لا توجد أسئلة بعد.',
+    runTest: (n) => `تشغيل الاختبار (عدد عمليات البحث: ${n})`,
+    running: 'الاختبار جارٍ…',
+    testTotal: (n) => `الاختبار: مدة ${n} عملية بحث`,
+    testMedian: 'الاختبار: البحث الوسيط',
+    testP95: 'الاختبار: المئين 95',
+    code: 'شيفرة التطبيق',
+    compressed: (size) => `${size} مضغوطة`,
+    codeNow: 'الشيفرة المستلمة عبر الشبكة في هذا التحميل',
+    fromDevice: '0 بايت (موجودة على الجهاز)',
+    docs: (n) => `الوثائق (${n})`,
+    storage: 'التخزين المستخدم على الجهاز',
+    heap: 'ذاكرة JavaScript',
+    requests: 'طلبات الشبكة أثناء الإجابات',
+    received: 'الوثائق المستلمة منذ الفتح',
+    cpu: 'المعالج',
+    cores: (n) => `عدد الأنوية: ${n}`,
+    ram: 'الذاكرة',
+    ramValue: (n) => `≈ ${n} غيغابايت`,
+    connection: 'الاتصال',
+    saveData: 'توفير البيانات',
+    offline: 'دون اتصال',
+    unavailable: 'غير متاح',
+    copy: 'نسخ التقرير (JSON)',
+    copied: 'تم نسخ التقرير.',
+    copyFailed: 'تعذّر النسخ.',
+  },
   charCount: (n, max) => `${formatCount(n, 'ar')}/${formatCount(max, 'ar')} حرفاً`,
   shareLabel: (title) => `مشاركة الإجابة: ${title}`,
   shareTitle: 'مشاركة هذه الإجابة',
@@ -434,9 +597,9 @@ export function formatSize(bytes: number, lang: Lang): string {
 
 /** Small counts in bytes, larger ones in kilobytes. */
 export function formatBytes(bytes: number, lang: Lang): string {
-  return bytes < 1000
-    ? num(lang, bytes, { style: 'unit', unit: 'byte', unitDisplay: 'long' })
-    : formatSize(bytes, lang);
+  if (bytes < 1000) return num(lang, bytes, { style: 'unit', unit: 'byte', unitDisplay: 'long' });
+  if (bytes < 1e6) return formatSize(bytes, lang);
+  return num(lang, bytes / 1e6, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 });
 }
 
 export const formatMs = (ms: number, lang: Lang): string =>

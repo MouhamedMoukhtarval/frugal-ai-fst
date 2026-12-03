@@ -21,7 +21,8 @@ const TAG = 'dalil-assistant';
  * Where this script was loaded from: the knowledge/ folder ships next to it.
  * Known for a classic <script>; when bundled as a module, set manifest-url.
  */
-const scriptBase: string = (document.currentScript as HTMLScriptElement | null)?.src ?? document.baseURI;
+const scriptUrl: string | null = (document.currentScript as HTMLScriptElement | null)?.src ?? null;
+const scriptBase: string = scriptUrl ?? document.baseURI;
 
 DalilAssistant.storeFactory = (element) => {
   const attr = element.getAttribute('manifest-url');
@@ -30,6 +31,7 @@ DalilAssistant.storeFactory = (element) => {
     manifestUrl: attr ? new URL(attr, document.baseURI) : new URL('knowledge/manifest.json', scriptBase),
     // The element's lang, else the nearest ancestor's (the host page's <html lang>).
     lang: element.closest('[lang]')?.getAttribute('lang'),
+    codeUrl: scriptUrl,
   });
   // Caching dalil.js itself is the host's job (its service worker or HTTP cache, see
   // docs/INTEGRATION.md); "offline ready" then only waits for the documents.

@@ -34,15 +34,29 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 105.5 KB (33.6 KB gzip) |
-| App shell cached by the service worker | 108 KB |
-| Embed script for the host app (`dalil.js`) | 102 KB (32.2 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 117 KB (37.2 KB gzip) |
+| App shell cached by the service worker | 121 KB |
+| Embed script for the host app (`dalil.js`) | 113.7 KB (35.8 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
 | Fonts downloaded | 0 (device fonts) |
 | Answer time | ~1–4 ms on a laptop |
+
+## Live measurements (in the app)
+
+Receipt button in the header → **Mesures**. Every value is measured in the browser that opens it, on that device; nothing is estimated, and what a browser does not expose is shown as "not available".
+
+| Group | Measured | How |
+|---|---|---|
+| Speed | Ready after, search index build, median and 95th-percentile answer time | `performance.now()` around each step |
+| Speed test | 200 searches on this device (median, p95, total), conversation untouched | the real search engine, in-process |
+| Weight | App code size and **bytes received this load** (0 when served from the device), documents, storage used, JS memory | Resource Timing (Cache API fallback), `navigator.storage.estimate()`, `performance.memory` (Chrome) |
+| Network | **Requests started while answering: counted, always 0**; documents received this session | Resource Timing entries between the start and end of each answer |
+| Device | CPU cores, memory, connection type, data saver | `navigator.hardwareConcurrency`, `deviceMemory`, `connection` |
+
+"Copier le rapport (JSON)" puts the full measurement on the clipboard, to compare phones or attach to a report. On a laptop (Chrome, second visit): ready after ~90 ms, index built in ~13 ms, 200 searches with a 0.2 ms median, 0 network requests while answering, 0 bytes of code received.
 
 ## Design: liquid glass over the dunes
 

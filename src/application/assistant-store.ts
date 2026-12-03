@@ -7,6 +7,7 @@ import {
   type FootprintTotals,
 } from '../domain/footprint.ts';
 import { KnowledgeBase, type Topic } from '../domain/knowledge-base.ts';
+import { emptyPerf, timeStats, type PerfState, type RuntimeSnapshot } from '../domain/measures.ts';
 import type { Contrast, Preferences, TextSize } from '../domain/preferences.ts';
 import { composeShare, type ShareDraft } from '../domain/share.ts';
 import { canSpeak, speechText, splitForSpeech, type VoiceMap } from '../domain/speech.ts';
@@ -16,11 +17,12 @@ import type {
   KnowledgeRemote,
   PreferencesRepository,
   RetrieverFactory,
+  RuntimeMetrics,
   ShareTarget,
   SpeechSynthesizer,
   StatsRepository,
 } from '../domain/ports.ts';
-import type { Answer, ExampleQuestion, KnowledgePack, Lang } from '../domain/types.ts';
+import { LANGS, type Answer, type ExampleQuestion, type KnowledgePack, type Lang } from '../domain/types.ts';
 import { AskQuestion } from './ask-question.ts';
 import { SyncKnowledge, type SyncReport } from './sync-knowledge.ts';
 
@@ -63,6 +65,8 @@ export interface AssistantState {
   prefs: Preferences;
   /** Read-aloud: voices on this device and the turn being read. */
   speech: SpeechState;
+  /** Live measurements for the "Mesures" panel. */
+  perf: PerfState;
 }
 
 export interface SpeechState {
@@ -81,7 +85,12 @@ export interface AssistantDeps {
   speech?: SpeechSynthesizer | null;
   /** System share sheet and clipboard; absent in tests or when unsupported. */
   share?: ShareTarget | null;
+  /** Timers and browser readings; absent in unit tests. */
+  metrics?: RuntimeMetrics | null;
 }
+
+/** Searches run by the on-device speed test. */
+export const BENCHMARK_RUNS = 200;
 
 export type ShareChannel = 'native' | 'copy';
 
@@ -119,6 +128,7 @@ export class AssistantStore {
       footprint: deps.stats.load() ?? emptyTotals(new Date()),
       prefs,
       speech: { voices: deps.speech?.voices() ?? {}, speakingTurn: null },
+      perf: emptyPerf(),
     };
     deps.speech?.onVoicesChanged(() => this.#setSpeech({ voices: deps.speech?.voices() ?? {} }));
     deps.connectivity.subscribe((online) => {
@@ -172,6 +182,7 @@ export class AssistantStore {
       const { pack, report } = await this.#sync.update();
       if (report.changed || !this.#kb) this.#apply(pack);
       this.#setSync({ phase: 'done', report, docCount: pack.docCount });
+      this.#setPerf({ bytesReceived: this.#state.perf.bytesReceived + report.bytesDownloaded });
       this.#record(addSync(this.#state.footprint, report.bytesDownloaded, report.bytesTotal));
     } catch (error) {
       if (this.#kb) {
@@ -192,7 +203,17 @@ export class AssistantStore {
     this.stopListening(); // a new question interrupts the reading
     this.#set({ busy: true });
     try {
+      const metrics = this.#deps.metrics;
+      const start = metrics?.now() ?? 0;
       const answer = await this.#ask.execute(text, this.#state.lang);
+      if (metrics) {
+        // Proof, not a claim: count every request that started while answering.
+        const requests = metrics.requestsBetween(start, metrics.now());
+        this.#setPerf({
+          answerMs: [...this.#state.perf.answerMs, answer.elapsedMs],
+          requestsDuringAnswers: this.#state.perf.requestsDuringAnswers + requests,
+        });
+      }
       const footprint = answerFootprint(text, answer.best?.text ?? '', answer.elapsedMs);
       this.#addTurn(text, answer, footprint);
       this.#record(addAnswer(this.#state.footprint, footprint));
@@ -214,6 +235,39 @@ export class AssistantStore {
     }, null);
   }
 
+  /**
+   * Speed test on this device: the real search engine answers the example
+   * questions and topic titles of every language, BENCHMARK_RUNS times in all.
+   * The conversation is not touched.
+   */
+  async benchmark(runs = BENCHMARK_RUNS): Promise<void> {
+    const kb = this.#kb;
+    const ask = this.#ask;
+    if (!kb || !ask || this.#state.perf.benchmarking) return;
+    const queries = LANGS.flatMap((lang) => [
+      ...kb.examples(lang, 10).map((e) => ({ text: e.question, lang })),
+      ...kb.topics(lang).map((topic) => ({ text: topic.title, lang })),
+    ]);
+    if (!queries.length) return;
+    this.#setPerf({ benchmarking: true });
+    const times: number[] = [];
+    try {
+      for (let i = 0; i < runs; i++) {
+        const query = queries[i % queries.length];
+        times.push((await ask.execute(query.text, query.lang)).elapsedMs);
+        // Let the page breathe on slow phones.
+        if (i % 25 === 24) await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+    } finally {
+      this.#setPerf({ benchmarking: false, benchmark: timeStats(times) });
+    }
+  }
+
+  /** Readings that are only taken when the panel opens (storage, memory, device). */
+  async runtimeSnapshot(): Promise<RuntimeSnapshot | null> {
+    return (await this.#deps.metrics?.snapshot()) ?? null;
+  }
+
   /** Read a turn's answer aloud with a device voice. */
   listen(turnId: number): void {
     const speech = this.#deps.speech;
@@ -231,7 +285,12 @@ export class AssistantStore {
     return best ? composeShare(best) : null;
   }
 
-  canShareNative(): boolean {
+  /** Copy any text (e.g. the measurement report) to the clipboard. */
+  async copyText(text: string): Promise<boolean> {
+    return (await this.#deps.share?.copy(text)) ?? false;
+  }
+
+    canShareNative(): boolean {
     return this.#deps.share?.canShareNative() ?? false;
   }
 
@@ -278,8 +337,18 @@ export class AssistantStore {
 
   /** Swap in a new pack: rebuild the index, keep the conversation. */
   #apply(pack: KnowledgePack): void {
+    const metrics = this.#deps.metrics;
+    const start = metrics?.now() ?? 0;
     this.#kb = new KnowledgeBase(pack);
     this.#ask = new AskQuestion(this.#deps.createRetriever(pack));
+    if (metrics) {
+      const now = metrics.now();
+      this.#setPerf({
+        indexMs: now - start,
+        readyMs: this.#state.perf.readyMs ?? now,
+        docBytes: new TextEncoder().encode(JSON.stringify(pack.chunks)).length,
+      });
+    }
     this.#set({
       status: 'ready',
       errorDetail: null,
@@ -293,6 +362,10 @@ export class AssistantStore {
     return this.#kb
       ? { topics: this.#kb.topics(lang), examples: this.#kb.examples(lang) }
       : { topics: [], examples: [] };
+  }
+
+  #setPerf(patch: Partial<PerfState>): void {
+    this.#set({ perf: { ...this.#state.perf, ...patch } });
   }
 
   #setSpeech(patch: Partial<SpeechState>): void {

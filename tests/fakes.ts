@@ -4,9 +4,11 @@ import type {
   ConnectivityMonitor,
   KnowledgeCache,
   KnowledgeRemote,
+  RuntimeMetrics,
   ShareTarget,
   SpeechSynthesizer,
 } from '../src/domain/ports.ts';
+import type { RuntimeSnapshot } from '../src/domain/measures.ts';
 import type { VoiceMap } from '../src/domain/speech.ts';
 import type { DocBundle, KnowledgeManifest, Lang, ManifestEntry, StoredKnowledge } from '../src/domain/types.ts';
 
@@ -154,5 +156,28 @@ export class FakeShare implements ShareTarget {
   async copy(text: string): Promise<boolean> {
     this.copied.push(text);
     return true;
+  }
+}
+
+/** A clock that ticks 1 ms per reading, and a configurable request count. */
+export class FakeMetrics implements RuntimeMetrics {
+  #clock = 0;
+  requestsPerAnswer = 0;
+
+  now(): number {
+    return (this.#clock += 1);
+  }
+
+  requestsBetween(): number {
+    return this.requestsPerAnswer;
+  }
+
+  async snapshot(): Promise<RuntimeSnapshot> {
+    return {
+      code: { decoded: 100, encoded: 40, transferred: 0 },
+      storageBytes: 1000,
+      heapBytes: null,
+      device: { cores: 4, memoryGb: 2, connection: '3g', saveData: true },
+    };
   }
 }
