@@ -61,6 +61,14 @@ describe('chunkDoc', () => {
 });
 
 describe('buildPack', () => {
+  it('collects example questions from the optional "question" field', () => {
+    const withQuestion = parseDoc(SAMPLE.replace('tags:', 'question: How?\ntags:'), 'q.md');
+    const other = parseDoc(SAMPLE.replace('id: sample', 'id: other'), 'o.md');
+    expect(buildPack([withQuestion, other]).examples).toEqual([
+      { docId: 'sample', lang: 'fr', question: 'How?' },
+    ]);
+  });
+
   it('rejects duplicate ids and gives a stable version for the same content', () => {
     const doc = parseDoc(SAMPLE, 'sample.md');
     expect(() => buildPack([doc, doc])).toThrow(/duplicate/);

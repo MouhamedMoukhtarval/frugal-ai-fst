@@ -15,6 +15,7 @@ export class DocFormatError extends Error {}
  * source: Citation shown with answers
  * url: https://... (optional)
  * tags: comma, separated (optional)
+ * question: Example question this document answers (optional, shown as a suggestion)
  * ---
  * Body in Markdown (## headings split sections).
  */
@@ -52,6 +53,7 @@ export function parseDoc(raw: string, fileName: string): KnowledgeDoc {
     lang: meta.lang,
     source: meta.source,
     ...(meta.url ? { url: meta.url } : {}),
+    ...(meta.question ? { question: meta.question } : {}),
     tags,
     body: body.trim(),
   };
@@ -133,10 +135,14 @@ export function buildPack(docs: KnowledgeDoc[], now = new Date()): KnowledgePack
     seen.add(doc.id);
   }
   const chunks = docs.flatMap(chunkDoc);
+  const examples = docs.flatMap((doc) =>
+    doc.question ? [{ docId: doc.id, lang: doc.lang, question: doc.question }] : [],
+  );
   return {
-    version: fnv1a(JSON.stringify(chunks)),
+    version: fnv1a(JSON.stringify({ chunks, examples })),
     generatedAt: now.toISOString(),
     docCount: docs.length,
     chunks,
+    examples,
   };
 }

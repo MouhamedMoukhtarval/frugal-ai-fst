@@ -14,8 +14,17 @@ export interface KnowledgeDoc {
   source: string;
   /** Optional link to the original source. */
   url?: string;
+  /** Example question this document answers, offered as a suggestion. */
+  question?: string;
   tags: string[];
   body: string;
+}
+
+/** A suggested question shown before the user types anything. */
+export interface ExampleQuestion {
+  docId: string;
+  lang: Lang;
+  question: string;
 }
 
 /** A searchable passage of a document. */
@@ -40,6 +49,7 @@ export interface KnowledgePack {
   generatedAt: string;
   docCount: number;
   chunks: Chunk[];
+  examples: ExampleQuestion[];
 }
 
 /** A retriever's candidate passage. `confidence` is in [0, 1]. */

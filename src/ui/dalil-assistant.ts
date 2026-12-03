@@ -1,7 +1,7 @@
 import type { AssistantState, AssistantStore, Turn } from '../application/assistant-store.ts';
-import { LANGS, type Chunk, type Lang } from '../domain/types.ts';
+import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
 import styles from './assistant.css?inline';
-import { h } from './dom.ts';
+import { h, icon, keepTogether, logo } from './dom.ts';
 import { dirOf, STRINGS, type Strings } from './i18n.ts';
 import tokens from './tokens.css?inline';
 
@@ -19,6 +19,12 @@ const STATUS_TEXT: Record<StatusKey, keyof Strings> = {
   'offline-not-ready': 'statusOfflineNotReady',
 };
 
+interface DocLink {
+  docId: string;
+  title: string;
+  lang: Lang;
+}
+
 /**
  * <dalil-assistant>: presentation only. It renders the store's state and
  * forwards user actions to the store; it holds no business logic.
@@ -29,7 +35,7 @@ export class DalilAssistant extends HTMLElement {
   readonly #root: ShadowRoot;
 
   // Persistent parts of the shell.
-  readonly #tagline = h('p', { class: 'tagline' });
+  readonly #tagline = h('span', { class: 'tagline' });
   readonly #status = h('p', { class: 'status', role: 'status' });
   readonly #langs = h('div', { class: 'langs', role: 'group' });
   readonly #log = h('main', { class: 'log' });
@@ -42,7 +48,8 @@ export class DalilAssistant extends HTMLElement {
     enterkeyhint: 'send',
     maxlength: '300',
   });
-  readonly #submit = h('button', { class: 'primary', type: 'submit' });
+  readonly #submit = h('button', { class: 'send', type: 'submit' }, icon('send'));
+  readonly #hint = h('p', { class: 'hint' });
 
   // What the log currently shows, to append turns instead of redrawing.
   #view: { kind: string; lang: Lang | null; turns: number } = { kind: '', lang: null, turns: 0 };
@@ -50,17 +57,9 @@ export class DalilAssistant extends HTMLElement {
   constructor() {
     super();
     this.#root = this.attachShadow({ mode: 'open' });
-    const sheet = h('style', {}, `${tokens}\n${styles}`);
-    const form = h(
-      'form',
-      { class: 'column', onsubmit: (e: Event) => this.#onSubmit(e) },
-      this.#label,
-      this.#input,
-      this.#submit,
-    );
     this.#log.append(this.#column);
     this.#root.append(
-      sheet,
+      h('style', {}, `${tokens}\n${styles}`),
       h(
         'div',
         { class: 'shell' },
@@ -69,20 +68,40 @@ export class DalilAssistant extends HTMLElement {
           { class: 'bar' },
           h(
             'div',
-            {},
+            { class: 'brand' },
+            logo('logo'),
             h(
-              'p',
-              { class: 'brand' },
-              h('span', { class: 'brand-latin', lang: 'fr' }, 'Dalil'),
-              h('span', { class: 'brand-ar', lang: 'ar', dir: 'rtl' }, 'دليل'),
+              'div',
+              { class: 'brand-words' },
+              h(
+                'span',
+                { class: 'brand-name' },
+                h('span', { class: 'brand-latin', lang: 'fr' }, 'Dalil'),
+                h('span', { class: 'brand-ar', lang: 'ar', dir: 'rtl' }, 'دليل'),
+              ),
+              this.#tagline,
             ),
-            this.#tagline,
           ),
           this.#status,
           this.#langs,
         ),
         this.#log,
-        h('div', { class: 'composer' }, form),
+        h(
+          'div',
+          { class: 'composer' },
+          h(
+            'div',
+            { class: 'column' },
+            h(
+              'form',
+              { class: 'prompt', onsubmit: (e: Event) => this.#onSubmit(e) },
+              this.#label,
+              this.#input,
+              this.#submit,
+            ),
+            this.#hint,
+          ),
+        ),
       ),
     );
   }
@@ -129,8 +148,10 @@ export class DalilAssistant extends HTMLElement {
     this.#label.textContent = t.askLabel;
     this.#input.placeholder = t.askPlaceholder;
     this.#input.disabled = state.status !== 'ready';
-    this.#submit.textContent = state.busy ? t.searching : t.askButton;
+    this.#submit.setAttribute('aria-label', state.busy ? t.searching : t.askButton);
+    this.#submit.title = t.askButton;
     this.#submit.disabled = state.status !== 'ready' || state.busy;
+    this.#hint.textContent = t.privacyHint;
 
     this.#renderLog(state, t);
   }
@@ -185,26 +206,54 @@ export class DalilAssistant extends HTMLElement {
             h('h2', {}, t.errorTitle),
             h('p', {}, t.errorBody),
             state.errorDetail ? h('code', { dir: 'ltr' }, state.errorDetail) : null,
-            h('button', { class: 'primary', type: 'button', onclick: () => void this.#store?.init() }, t.retry),
+            h('button', { class: 'retry', type: 'button', onclick: () => void this.#store?.init() }, t.retry),
           ),
         ];
       case 'empty':
-        return [
-          h(
-            'section',
-            { class: 'empty' },
-            h('h2', {}, t.emptyTitle),
-            h('p', {}, t.emptyBody),
-            state.topics.length ? h('p', { class: 'chips-label' }, t.topicsLabel) : null,
-            this.#chipList(state.topics.map((topic) => ({ docId: topic.docId, title: topic.title, lang: topic.lang }))),
-          ),
-        ];
+        return [this.#renderEmpty(state, t)];
       default:
         return state.turns.map((turn) => this.#renderTurn(turn, state, t));
     }
   }
 
-  #chipList(items: { docId: string; title: string; lang: Lang }[]): HTMLElement {
+  /** Wayfinders: example questions first, then the topic list. */
+  #renderEmpty(state: AssistantState, t: Strings): HTMLElement {
+    return h(
+      'section',
+      { class: 'empty' },
+      h('h2', {}, t.emptyTitle),
+      h('p', {}, t.emptyBody),
+      state.examples.length ? h('p', { class: 'group-label' }, t.examplesLabel) : null,
+      state.examples.length
+        ? h(
+            'ul',
+            { class: 'examples' },
+            ...state.examples.map((example) =>
+              h(
+                'li',
+                {},
+                h(
+                  'button',
+                  {
+                    class: 'example',
+                    type: 'button',
+                    lang: example.lang,
+                    dir: dirOf(example.lang),
+                    onclick: () => void this.#store?.ask(example.question),
+                  },
+                  h('span', {}, keepTogether(example.question)),
+                  icon('arrow', 'icon-directional'),
+                ),
+              ),
+            ),
+          )
+        : null,
+      state.topics.length ? h('p', { class: 'group-label' }, t.topicsLabel) : null,
+      this.#chipList(state.topics),
+    );
+  }
+
+  #chipList(items: DocLink[]): HTMLElement {
     return h(
       'ul',
       { class: 'chips' },
@@ -221,7 +270,7 @@ export class DalilAssistant extends HTMLElement {
               dir: dirOf(item.lang),
               onclick: () => this.#store?.openDoc(item.docId),
             },
-            item.title,
+            keepTogether(item.title),
           ),
         ),
       ),
@@ -233,53 +282,93 @@ export class DalilAssistant extends HTMLElement {
     return h(
       'article',
       { class: 'turn' },
-      h('p', { class: 'question', dir: 'auto' }, h('span', { class: 'visually-hidden' }, `${t.youAsked}: `), turn.question),
-      answer.best
-        ? this.#renderAnswer(answer.kind, answer.best, answer.related, answer.elapsedMs, t)
-        : this.#renderUnknown(answer.related, state, t),
+      h(
+        'p',
+        { class: 'question', dir: 'auto' },
+        h('span', { class: 'visually-hidden' }, `${t.youAsked}: `),
+        keepTogether(turn.question),
+      ),
+      h(
+        'section',
+        { class: 'reply' },
+        this.#replyHead(answer.kind, t),
+        answer.best
+          ? this.#renderAnswer(answer.kind, answer.best, answer.elapsedMs, t)
+          : this.#renderUnknown(answer.related, state, t),
+        answer.best && answer.related.length
+          ? h(
+              'div',
+              { class: 'related' },
+              h('p', { class: 'group-label' }, t.seeAlso),
+              this.#chipList(answer.related),
+            )
+          : null,
+      ),
     );
   }
 
-  #renderAnswer(kind: string, best: Chunk, related: Chunk[], elapsedMs: number, t: Strings): HTMLElement {
-    const partial = kind === 'partial';
+  /** Identifier: who is answering and how strong the match is. */
+  #replyHead(kind: AnswerKind, t: Strings): HTMLElement {
+    const label = kind === 'answer' ? t.matchStrong : kind === 'partial' ? t.matchPartial : t.badgeUnknown;
     return h(
-      'section',
-      { class: 'reply', 'data-kind': kind },
-      h(
-        'p',
-        { class: 'match' },
-        h('span', { class: 'bars', 'aria-hidden': 'true' }, h('span'), h('span'), h('span')),
-        partial ? t.matchPartial : t.matchStrong,
-      ),
-      partial ? h('p', { class: 'note' }, t.partialNote) : null,
+      'div',
+      { class: 'reply-head' },
+      logo('avatar'),
+      h('span', { class: 'reply-name', lang: 'fr' }, 'Dalil'),
+      h('span', { class: 'badge', 'data-kind': kind }, label),
+    );
+  }
+
+  #renderAnswer(kind: AnswerKind, best: Chunk, elapsedMs: number, t: Strings): HTMLElement {
+    const sourceChip = best.url
+      ? h(
+          'a',
+          {
+            class: 'cite-chip',
+            href: best.url,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            title: t.openSource,
+          },
+          icon('doc'),
+          h('span', { dir: 'auto' }, best.source),
+          icon('external'),
+        )
+      : h('span', { class: 'cite-chip' }, icon('doc'), h('span', { dir: 'auto' }, best.source));
+
+    return h(
+      'div',
+      { class: 'card' },
+      kind === 'partial' ? h('p', { class: 'note' }, t.partialNote) : null,
       h(
         'div',
         { lang: best.lang, dir: dirOf(best.lang) },
-        h('h3', { class: 'reply-title' }, best.title),
+        h('h3', { class: 'reply-title' }, keepTogether(best.title)),
         best.heading ? h('p', { class: 'reply-heading' }, best.heading) : null,
       ),
       this.#renderPassage(best),
       h(
         'footer',
-        { class: 'source' },
-        h('strong', {}, t.sourceLabel),
-        best.url
-          ? h('a', { href: best.url, target: '_blank', rel: 'noopener noreferrer', dir: 'auto' }, best.source)
-          : h('span', { dir: 'auto' }, best.source),
-        elapsedMs > 0 ? h('span', { class: 'elapsed' }, t.foundIn(elapsedMs.toFixed(1))) : null,
+        { class: 'cite' },
+        h('span', { class: 'visually-hidden' }, `${t.sourceLabel}: `),
+        sourceChip,
+        h(
+          'p',
+          { class: 'trust' },
+          t.trustQuoted,
+          elapsedMs > 0 ? ' ' : null,
+          elapsedMs > 0 ? h('span', { class: 'elapsed' }, t.foundIn(elapsedMs.toFixed(1))) : null,
+        ),
       ),
-      related.length
-        ? h('div', { class: 'related' }, h('p', { class: 'chips-label' }, t.seeAlso), this.#chipList(related))
-        : null,
     );
   }
 
   /** Weak or no match: say so, then point to the closest documents or all topics. */
   #renderUnknown(closest: Chunk[], state: AssistantState, t: Strings): HTMLElement {
-    const suggestions: { docId: string; title: string; lang: Lang }[] = closest.length ? closest : state.topics;
+    const suggestions: DocLink[] = closest.length ? closest : state.topics;
     return h(
-      'section',
-      { class: 'reply', 'data-kind': 'unknown' },
+      'div',
+      { class: 'card' },
       h('p', { class: 'unknown-title' }, t.unknownTitle),
       h('p', { class: 'unknown-body' }, suggestions.length ? t.unknownBody : t.unknownNoTopics),
       suggestions.length ? this.#chipList(suggestions) : null,
@@ -291,9 +380,9 @@ export class DalilAssistant extends HTMLElement {
     const blocks = chunk.text.split(/\n\n+/).map((block) => {
       const lines = block.split('\n');
       if (lines.every((line) => line.startsWith('- '))) {
-        return h('ul', {}, ...lines.map((line) => h('li', {}, line.slice(2))));
+        return h('ul', {}, ...lines.map((line) => h('li', {}, keepTogether(line.slice(2)))));
       }
-      return h('p', {}, lines.join(' '));
+      return h('p', {}, keepTogether(lines.join(' ')));
     });
     return h('div', { class: 'passage', lang: chunk.lang, dir: dirOf(chunk.lang) }, ...blocks);
   }

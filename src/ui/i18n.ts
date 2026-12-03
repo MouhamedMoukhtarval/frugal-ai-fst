@@ -29,6 +29,11 @@ export interface Strings {
   sourceLabel: string;
   seeAlso: string;
   foundIn: (ms: string) => string;
+  examplesLabel: string;
+  badgeUnknown: string;
+  trustQuoted: string;
+  privacyHint: string;
+  openSource: string;
 }
 
 const fr: Strings = {
@@ -62,6 +67,11 @@ const fr: Strings = {
   sourceLabel: 'Source',
   seeAlso: 'Voir aussi',
   foundIn: (ms) => `Trouvé en ${ms} ms`,
+  examplesLabel: 'Essayez par exemple',
+  badgeUnknown: 'Pas de réponse fiable',
+  trustQuoted: 'Texte cité du document, non généré.',
+  privacyHint: 'Vos questions restent sur cet appareil.',
+  openSource: 'Ouvrir la source',
 };
 
 const en: Strings = {
@@ -95,6 +105,11 @@ const en: Strings = {
   sourceLabel: 'Source',
   seeAlso: 'See also',
   foundIn: (ms) => `Found in ${ms} ms`,
+  examplesLabel: 'Try asking',
+  badgeUnknown: 'No reliable answer',
+  trustQuoted: 'Quoted from the document, not generated.',
+  privacyHint: 'Your questions stay on this device.',
+  openSource: 'Open the source',
 };
 
 const ar: Strings = {
@@ -126,6 +141,11 @@ const ar: Strings = {
   sourceLabel: 'المصدر',
   seeAlso: 'انظر أيضاً',
   foundIn: (ms) => `وُجدت في ${ms} ملي ثانية`,
+  examplesLabel: 'جرّب مثلاً',
+  badgeUnknown: 'لا توجد إجابة موثوقة',
+  trustQuoted: 'نص مقتبس من الوثيقة، وليس مولَّداً.',
+  privacyHint: 'أسئلتك تبقى على هذا الجهاز.',
+  openSource: 'فتح المصدر',
 };
 
 export const STRINGS: Record<Lang, Strings> = { fr, en, ar };

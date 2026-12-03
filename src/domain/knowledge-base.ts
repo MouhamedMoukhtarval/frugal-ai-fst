@@ -1,4 +1,4 @@
-import type { Chunk, KnowledgePack, Lang } from './types.ts';
+import type { Chunk, ExampleQuestion, KnowledgePack, Lang } from './types.ts';
 
 export interface Topic {
   docId: string;
@@ -10,9 +10,11 @@ export interface Topic {
 export class KnowledgeBase {
   readonly version: string;
   readonly #firstChunkByDoc = new Map<string, Chunk>();
+  readonly #examples: ExampleQuestion[];
 
   constructor(pack: KnowledgePack) {
     this.version = pack.version;
+    this.#examples = pack.examples ?? [];
     for (const chunk of pack.chunks) {
       if (!this.#firstChunkByDoc.has(chunk.docId)) this.#firstChunkByDoc.set(chunk.docId, chunk);
     }
@@ -31,6 +33,11 @@ export class KnowledgeBase {
     }));
     const inLang = all.filter((t) => t.lang === lang);
     return inLang.length ? inLang : all;
+  }
+
+  /** Example questions in the given language (none if the content has none in it). */
+  examples(lang: Lang, limit = 3): ExampleQuestion[] {
+    return this.#examples.filter((e) => e.lang === lang).slice(0, limit);
   }
 
   firstChunk(docId: string): Chunk | undefined {

@@ -1,35 +1,82 @@
 /*
- * Dalil design tokens. The only place colors, type, spacing and radii are
- * defined. A host app restyles the assistant by overriding these custom
- * properties on <dalil-assistant>.
+ * Dalil design tokens: the only place colors, type, spacing and radii live.
+ * A host app restyles the assistant by overriding these custom properties
+ * on <dalil-assistant>.
  *
- * Palette: night indigo of dyed melhfa cloth; green, gold and red of the
- * Mauritanian flag; a cool canvas. Fonts: device fonts only (0 bytes
- * downloaded).
+ * Direction "refined Mauritanian identity": night indigo of dyed melhfa
+ * cloth, the flag's green, gold and red, and a tent-textile triangle motif.
+ * Fonts are the device's own (0 bytes downloaded).
+ *
+ * Two layers: palette primitives (--dl-p-*) and semantic roles (--dl-*).
+ * Components only use semantic roles; dark mode only remaps roles.
  */
 :host {
-  /* Color */
-  --dl-color-indigo: #1b2550;
-  --dl-color-indigo-soft: #2c3a73;
-  --dl-color-ink: #1b2550;
-  --dl-color-ink-muted: #4a5378;
-  --dl-color-canvas: #f2f3f8;
-  --dl-color-surface: #ffffff;
-  --dl-color-line: #d6daea;
-  --dl-color-on-indigo: #ffffff;
-  --dl-color-on-indigo-muted: #c3c9e6;
-  --dl-color-green: #0a7b4f;
-  --dl-color-green-strong: #08603e;
-  --dl-color-on-green: #ffffff;
-  --dl-color-gold: #f2b705;
-  --dl-color-gold-soft: #fff4cc;
-  --dl-color-gold-ink: #6b4f00;
-  --dl-color-red: #c2181b;
-  --dl-color-red-soft: #fdeaea;
-  --dl-color-green-bright: #3fd08f;
-  --dl-color-focus: #1b2550;
-  --dl-color-focus-on-dark: #f2b705;
-  --dl-color-question: #e3e6f3;
+  /* Palette primitives */
+  --dl-p-indigo-950: #0e1433;
+  --dl-p-indigo-900: #1b2550;
+  --dl-p-indigo-800: #2c3a73;
+  --dl-p-indigo-600: #4a5378;
+  --dl-p-indigo-300: #aab2d5;
+  --dl-p-indigo-200: #c3c9e6;
+  --dl-p-indigo-100: #e3e6f3;
+  --dl-p-indigo-50: #f2f3f8;
+  --dl-p-white: #ffffff;
+  --dl-p-green-700: #08603e;
+  --dl-p-green-600: #0a7b4f;
+  --dl-p-green-300: #6fe0ae;
+  --dl-p-green-100: #e1f3ea;
+  --dl-p-gold-500: #f2b705;
+  --dl-p-gold-800: #6b4f00;
+  --dl-p-gold-100: #fff4cc;
+  --dl-p-red-600: #c2181b;
+  --dl-p-red-100: #fdeaea;
+
+  /* Semantic roles: surfaces */
+  --dl-bg-canvas: var(--dl-p-indigo-50);
+  --dl-bg-surface: var(--dl-p-white);
+  --dl-bg-header: var(--dl-p-indigo-900);
+  --dl-bg-question: var(--dl-p-indigo-100);
+  --dl-bg-input: var(--dl-p-white);
+  --dl-bg-hover: var(--dl-p-indigo-50);
+
+  /* Text */
+  --dl-text: var(--dl-p-indigo-900);
+  --dl-text-muted: var(--dl-p-indigo-600);
+  --dl-text-on-header: var(--dl-p-white);
+  --dl-text-on-header-muted: var(--dl-p-indigo-200);
+  --dl-link: var(--dl-p-indigo-800);
+
+  /* Lines */
+  --dl-border: #d6daea;
+  --dl-border-strong: var(--dl-p-indigo-800);
+  --dl-border-on-header: var(--dl-p-indigo-800);
+
+  /* Actions and states */
+  --dl-action-bg: var(--dl-p-green-600);
+  --dl-action-bg-hover: var(--dl-p-green-700);
+  --dl-action-text: var(--dl-p-white);
+  --dl-ok: #3fd08f;
+  --dl-ok-bg: var(--dl-p-green-100);
+  --dl-ok-text: var(--dl-p-green-700);
+  --dl-warn: var(--dl-p-gold-500);
+  --dl-warn-bg: var(--dl-p-gold-100);
+  --dl-warn-text: var(--dl-p-gold-800);
+  --dl-danger: var(--dl-p-red-600);
+  --dl-danger-bg: var(--dl-p-red-100);
+  --dl-neutral-bg: var(--dl-p-indigo-100);
+  --dl-neutral-text: var(--dl-p-indigo-600);
+  --dl-focus: var(--dl-p-indigo-900);
+  --dl-focus-on-header: var(--dl-p-gold-500);
+
+  /* Identity */
+  --dl-brand-accent: var(--dl-p-gold-500);
+  --dl-motif-a: var(--dl-p-gold-500);
+  --dl-motif-b: var(--dl-p-green-600);
+  --dl-avatar-bg: var(--dl-p-indigo-900);
+  --dl-avatar-ink: var(--dl-p-white);
+
+  /* Elevation */
+  --dl-shadow-prompt: 0 6px 24px -8px rgb(27 37 80 / 0.28);
 
   /* Type: system stacks, Arabic gets its own */
   --dl-font-latin: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial,
@@ -41,15 +88,16 @@
   --dl-text-sm: 0.875rem;
   --dl-text-base: 1rem;
   --dl-text-read: 1.0625rem;
-  --dl-text-lg: 1.375rem;
-  --dl-text-xl: 1.75rem;
-  --dl-text-brand: 1.5rem;
+  --dl-text-lg: 1.25rem;
+  --dl-text-xl: 1.875rem;
+  --dl-text-brand: 1.375rem;
   --dl-leading-tight: 1.2;
   --dl-leading-body: 1.55;
   --dl-leading-arabic: 1.8;
   --dl-weight-regular: 400;
   --dl-weight-medium: 550;
   --dl-weight-bold: 700;
+  --dl-tracking-tight: -0.015em;
 
   /* Space (4px base) */
   --dl-space-1: 0.25rem;
@@ -61,18 +109,55 @@
   --dl-space-7: 3rem;
 
   /* Radius: by hierarchy, not one value everywhere */
+  --dl-radius-small: 0.5rem;
   --dl-radius-control: 0.75rem;
-  --dl-radius-reply: 1.125rem;
+  --dl-radius-card: 1.125rem;
+  --dl-radius-prompt: 1.5rem;
   --dl-radius-pill: 999px;
 
-  /* Layout & motion */
-  --dl-measure: 42rem;
-  --dl-bar-height: 4rem;
-  --dl-duration: 160ms;
+  /* Sizes */
+  --dl-measure: 44rem;
+  --dl-avatar: 1.75rem;
+  --dl-icon: 1.125rem;
+  --dl-send: 2.75rem;
+  --dl-motif-size: 14px;
+  --dl-dot: 0.5rem;
   --dl-focus-width: 3px;
+  --dl-bubble-max: 85%;
+
+  /* Motion */
+  --dl-duration: 180ms;
 }
 
 :host([dir='rtl']) {
   --dl-font-body: var(--dl-font-arabic);
   --dl-leading-body: var(--dl-leading-arabic);
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --dl-bg-canvas: #121838;
+    --dl-bg-surface: #1a2149;
+    --dl-bg-header: var(--dl-p-indigo-950);
+    --dl-bg-question: #2a3466;
+    --dl-bg-input: #1a2149;
+    --dl-bg-hover: #222a57;
+    --dl-text: #eceef8;
+    --dl-text-muted: var(--dl-p-indigo-300);
+    --dl-link: #c9cfff;
+    --dl-border: #2f3a6e;
+    --dl-border-strong: var(--dl-p-indigo-300);
+    --dl-border-on-header: #2a3466;
+    --dl-ok-bg: #12392b;
+    --dl-ok-text: var(--dl-p-green-300);
+    --dl-warn-bg: #3a3112;
+    --dl-warn-text: #f7d774;
+    --dl-danger-bg: #3d1a22;
+    --dl-neutral-bg: #2a3466;
+    --dl-neutral-text: var(--dl-p-indigo-200);
+    --dl-focus: var(--dl-p-gold-500);
+    --dl-avatar-bg: var(--dl-p-gold-500);
+    --dl-avatar-ink: var(--dl-p-indigo-950);
+    --dl-shadow-prompt: 0 6px 24px -8px rgb(0 0 0 / 0.6);
+  }
 }

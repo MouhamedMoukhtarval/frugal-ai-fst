@@ -4,6 +4,7 @@ title: Économiser ses données mobiles
 lang: fr
 source: Fiche pratique Dalil (contenu de démonstration)
 tags: internet, forfait, données mobiles, connexion, crédit
+question: Comment économiser mon forfait internet ?
 ---
 Un forfait internet s'épuise vite à cause des vidéos et des mises à jour automatiques. Quelques réglages suffisent pour le faire durer.
 

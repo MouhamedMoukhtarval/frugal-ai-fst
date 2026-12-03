@@ -4,6 +4,7 @@ title: Créer un mot de passe solide
 lang: fr
 source: Fiche pratique Dalil (contenu de démonstration)
 tags: sécurité, compte, mot de passe, piratage
+question: Comment créer un mot de passe solide ?
 ---
 Un mot de passe solide protège vos comptes (messagerie, réseaux sociaux, paiement mobile) contre le vol.
 

@@ -4,6 +4,7 @@ title: Using Dalil without internet
 lang: en
 source: Dalil user guide
 tags: offline, install, app, connection, help
+question: How do I use Dalil without internet?
 ---
 Dalil answers from documents stored on your device. It does not send your questions over the internet.
 

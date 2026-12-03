@@ -4,6 +4,7 @@ title: Spotting scam text messages and calls
 lang: en
 source: Dalil practical sheet (demo content)
 tags: scam, fraud, sms, call, mobile money, code
+question: Someone asks for my PIN by text, is it a scam?
 ---
 Scammers pretend to be a bank, a phone operator or a relative to get money or your secret codes.
 

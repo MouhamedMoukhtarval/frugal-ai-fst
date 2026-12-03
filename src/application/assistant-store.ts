@@ -1,6 +1,6 @@
 import { KnowledgeBase, type Topic } from '../domain/knowledge-base.ts';
 import type { ConnectivityMonitor, KnowledgeSource, RetrieverFactory } from '../domain/ports.ts';
-import type { Answer, Lang } from '../domain/types.ts';
+import type { Answer, ExampleQuestion, Lang } from '../domain/types.ts';
 import { AskQuestion } from './ask-question.ts';
 
 export type Status = 'loading' | 'ready' | 'error';
@@ -20,6 +20,8 @@ export interface AssistantState {
   /** True once the service worker has cached the app for offline use. */
   offlineReady: boolean;
   topics: Topic[];
+  /** Suggested questions for the empty state (wayfinders). */
+  examples: ExampleQuestion[];
   turns: Turn[];
   /** True while a question is being answered. */
   busy: boolean;
@@ -51,6 +53,7 @@ export class AssistantStore {
       online: deps.connectivity.isOnline(),
       offlineReady: false,
       topics: [],
+      examples: [],
       turns: [],
       busy: false,
     };
@@ -73,7 +76,7 @@ export class AssistantStore {
       const pack = await this.#deps.source.load();
       this.#kb = new KnowledgeBase(pack);
       this.#ask = new AskQuestion(this.#deps.createRetriever(pack));
-      this.#set({ status: 'ready', topics: this.#kb.topics(this.#state.lang) });
+      this.#set({ status: 'ready', ...this.#forLang(this.#state.lang) });
     } catch (error) {
       this.#set({
         status: 'error',
@@ -108,7 +111,13 @@ export class AssistantStore {
   }
 
   setLang(lang: Lang): void {
-    this.#set({ lang, topics: this.#kb ? this.#kb.topics(lang) : [] });
+    this.#set({ lang, ...this.#forLang(lang) });
+  }
+
+  #forLang(lang: Lang): Pick<AssistantState, 'topics' | 'examples'> {
+    return this.#kb
+      ? { topics: this.#kb.topics(lang), examples: this.#kb.examples(lang) }
+      : { topics: [], examples: [] };
   }
 
   setOfflineReady(offlineReady: boolean): void {

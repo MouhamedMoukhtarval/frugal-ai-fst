@@ -33,11 +33,18 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript | 45.7 KB (15.7 KB gzip) |
-| Everything cached for offline (app + pack) | 69.5 KB |
-| Knowledge pack (11 docs, 38 passages) | 18 KB |
+| App JavaScript | 53.2 KB (17.8 KB gzip) |
+| Everything cached for offline (app + pack) | 77.6 KB |
+| Knowledge pack (11 docs, 38 passages) | 18.8 KB |
+| Icons and images | inline SVG + CSS motif, no image files |
 | Fonts downloaded | 0 (device fonts) |
 | Answer time | ~1–4 ms on a laptop |
+
+## Design: refined Mauritanian identity
+
+- Night indigo (dyed melhfa cloth) with the flag's green, gold and red; a tent-textile triangle band under the header, drawn in pure CSS.
+- AI interaction patterns from [The Shape of AI](https://www.shapeof.ai/) and Vercel AI Elements: example questions (wayfinders), an identified assistant with a match-strength badge, a citation chip and a "quoted, not generated" trust line on every answer.
+- Light and dark mode follow the device setting; Arabic switches the layout to right-to-left.
 
 ## Architecture: hexagonal (ports & adapters)
 
@@ -59,7 +66,7 @@ src/
     browser-connectivity.ts   online/offline events
   ui/
     dalil-assistant.ts  <dalil-assistant> Web Component (render only)
-    tokens.css          Design tokens: the only place colors/type/spacing live
+    tokens.css          Design tokens: palette primitives + semantic roles (light/dark)
     assistant.css       Component styles (tokens only, RTL-safe logical properties)
     i18n.ts             fr / ar / en strings
   main.ts           Composition root: wires adapters → store → element
@@ -88,6 +95,7 @@ lang: fr                  # fr | ar | en
 source: Citation shown with every answer
 url: https://...          # optional
 tags: comma, separated    # optional, Arabic comma "،" also accepted
+question: Example question # optional, shown as a suggestion on the start screen
 ---
 Intro paragraph.
 
