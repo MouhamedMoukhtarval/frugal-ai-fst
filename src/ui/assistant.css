@@ -109,6 +109,7 @@ button {
 
 .brand-name {
   display: flex;
+  margin: 0;
   align-items: baseline;
   gap: var(--dl-space-2);
   font-size: var(--dl-text-brand);
@@ -169,6 +170,7 @@ button {
 }
 
 .lang {
+  min-block-size: var(--dl-target-compact);
   padding: var(--dl-space-1) var(--dl-space-3);
   border: 0;
   border-radius: var(--dl-radius-pill);
@@ -225,14 +227,14 @@ button {
   margin: 0 0 var(--dl-space-5);
   padding: 0;
   list-style: none;
-  border: 1px solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-border);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-surface);
   overflow: hidden;
 }
 
 .examples li + li {
-  border-block-start: 1px solid var(--dl-border);
+  border-block-start: var(--dl-border-width) solid var(--dl-border);
 }
 
 .example {
@@ -268,8 +270,9 @@ button {
 }
 
 .chip {
+  min-block-size: var(--dl-target);
   padding: var(--dl-space-2) var(--dl-space-4);
-  border: 1px solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-border);
   border-radius: var(--dl-radius-pill);
   background: var(--dl-bg-surface);
   font-size: var(--dl-text-sm);
@@ -290,6 +293,7 @@ button {
 
 .question {
   align-self: flex-end;
+  font: inherit;
   max-inline-size: var(--dl-bubble-max);
   margin: 0;
   padding: var(--dl-space-3) var(--dl-space-4);
@@ -341,7 +345,7 @@ button {
 
 .card {
   padding: var(--dl-space-5);
-  border: 1px solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-border);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-surface);
 }
@@ -419,7 +423,7 @@ button {
   gap: var(--dl-space-2) var(--dl-space-3);
   margin-block-start: var(--dl-space-4);
   padding-block-start: var(--dl-space-4);
-  border-block-start: 1px solid var(--dl-border);
+  border-block-start: var(--dl-border-width) solid var(--dl-border);
 }
 
 .cite-chip {
@@ -428,7 +432,7 @@ button {
   gap: var(--dl-space-2);
   max-inline-size: 100%;
   padding: var(--dl-space-1) var(--dl-space-3);
-  border: 1px solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-border);
   border-radius: var(--dl-radius-small);
   background: var(--dl-bg-canvas);
   color: var(--dl-text);
@@ -543,7 +547,7 @@ a.cite-chip:hover {
   gap: var(--dl-space-2);
   padding: var(--dl-space-1);
   padding-inline-start: var(--dl-space-4);
-  border: 1px solid var(--dl-border);
+  border: var(--dl-border-width) solid var(--dl-border);
   border-radius: var(--dl-radius-prompt);
   background: var(--dl-bg-input);
   box-shadow: var(--dl-shadow-prompt);
@@ -565,6 +569,11 @@ a.cite-chip:hover {
 }
 
 /* The whole prompt box shows focus; the input itself needs no ring. */
+.prompt input::placeholder {
+  color: var(--dl-text-muted);
+  opacity: 1;
+}
+
 .prompt input:focus-visible {
   outline: none;
 }
@@ -670,7 +679,7 @@ a.cite-chip:hover {
 }
 
 /* ---------- "What Dalil saved": paper ticket in a modal ---------- */
-.savings {
+.sheet {
   inline-size: min(var(--dl-ticket-width), 100% - 2 * var(--dl-space-4));
   max-block-size: calc(100dvh - 2 * var(--dl-space-4));
   padding: 0;
@@ -681,11 +690,11 @@ a.cite-chip:hover {
   filter: drop-shadow(var(--dl-shadow-ticket));
 }
 
-.savings::backdrop {
+.sheet::backdrop {
   background: var(--dl-backdrop);
 }
 
-.savings[open] {
+.sheet[open] {
   animation: print var(--dl-duration) ease-out;
 }
 
@@ -716,8 +725,8 @@ a.cite-chip:hover {
   z-index: 1;
   display: inline-grid;
   place-items: center;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
+  inline-size: var(--dl-target);
+  block-size: var(--dl-target);
   padding: 0;
   border: 0;
   border-radius: var(--dl-radius-pill);
@@ -778,7 +787,7 @@ a.cite-chip:hover {
 .ticket-total {
   margin-block-start: var(--dl-space-3);
   padding-block-start: var(--dl-space-3);
-  border-block-start: 1px dashed var(--dl-leader);
+  border-block-start: var(--dl-border-width) dashed var(--dl-leader);
 }
 
 .ticket-row {
@@ -869,6 +878,155 @@ a.cite-chip:hover {
   .status {
     order: 3;
     margin-inline-start: 0;
+  }
+}
+
+/* ---------- Header tools and "Affichage" panel ---------- */
+.tools {
+  display: inline-flex;
+  gap: var(--dl-space-2);
+}
+
+.panel {
+  padding: var(--dl-space-5);
+  border-radius: var(--dl-radius-card);
+  background: var(--dl-bg-ticket);
+}
+
+.panel h2 {
+  margin: 0 0 var(--dl-space-4);
+  font-size: var(--dl-text-lg);
+}
+
+.choice {
+  margin: 0 0 var(--dl-space-5);
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  margin-block-end: var(--dl-space-2);
+  padding: 0;
+  font-size: var(--dl-text-sm);
+  font-weight: var(--dl-weight-medium);
+  color: var(--dl-text-muted);
+}
+
+.choice-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dl-space-2);
+}
+
+.choice-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dl-space-1);
+  min-block-size: var(--dl-target);
+  padding: var(--dl-space-3) var(--dl-space-2);
+  border: var(--dl-border-width) solid var(--dl-border);
+  border-radius: var(--dl-radius-control);
+  font-size: var(--dl-text-sm);
+  text-align: center;
+  cursor: pointer;
+}
+
+.choice-option:has(input:checked) {
+  border-color: var(--dl-action-bg);
+  box-shadow: inset 0 0 0 1px var(--dl-action-bg);
+  background: var(--dl-ok-bg);
+}
+
+.choice-option:has(input:focus-visible) {
+  outline: var(--dl-focus-width) solid var(--dl-focus);
+  outline-offset: 2px;
+}
+
+.choice-option input {
+  margin: 0;
+  accent-color: var(--dl-action-bg);
+}
+
+.choice-sample {
+  font-weight: var(--dl-weight-bold);
+  line-height: 1;
+}
+
+.choice-sample[data-size='normal'] {
+  font-size: var(--dl-sample-normal);
+}
+
+.choice-sample[data-size='large'] {
+  font-size: var(--dl-sample-large);
+}
+
+.choice-sample[data-size='xlarge'] {
+  font-size: var(--dl-sample-xlarge);
+}
+
+.choice-swatch {
+  inline-size: var(--dl-sample-xlarge);
+  block-size: var(--dl-sample-xlarge);
+  border: var(--dl-border-width) solid var(--dl-border);
+  border-radius: var(--dl-radius-pill);
+  background: linear-gradient(90deg, var(--dl-swatch-a) 50%, var(--dl-swatch-b) 50%);
+}
+
+.choice-swatch[data-contrast='system'] {
+  --dl-swatch-a: var(--dl-p-indigo-100);
+  --dl-swatch-b: var(--dl-p-indigo-950);
+}
+
+.choice-swatch[data-contrast='standard'] {
+  --dl-swatch-a: var(--dl-p-indigo-50);
+  --dl-swatch-b: var(--dl-p-indigo-600);
+}
+
+.choice-swatch[data-contrast='high'] {
+  --dl-swatch-a: var(--dl-p-white);
+  --dl-swatch-b: var(--dl-p-indigo-950);
+}
+
+.panel-note {
+  margin: 0 0 var(--dl-space-1);
+  font-size: var(--dl-text-xs);
+  color: var(--dl-text-muted);
+}
+
+:host([data-contrast='high']) .receipt {
+  border-inline: var(--dl-border-width) solid var(--dl-border);
+}
+
+/* Windows high-contrast / forced colors: keep structure visible, drop decoration. */
+@media (forced-colors: active) {
+  .bar::after,
+  .ticket-head::after {
+    display: none;
+  }
+
+  .card,
+  .chip,
+  .badge,
+  .cite-chip,
+  .receipt,
+  .prompt,
+  .question {
+    border: 1px solid CanvasText;
+  }
+
+  .receipt,
+  .ticket {
+    mask: none;
+    -webkit-mask: none;
+  }
+
+  .dot {
+    forced-color-adjust: none;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
   }
 }
 

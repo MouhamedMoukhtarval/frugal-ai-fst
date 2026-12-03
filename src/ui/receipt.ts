@@ -71,7 +71,7 @@ export function savingsTicket(
     'div',
     { class: 'ticket' },
     h(
-      'header',
+      'div',
       { class: 'ticket-head' },
       logo('ticket-logo'),
       h('h2', { id: 'dl-savings-title' }, t.savingsTitle),
@@ -97,7 +97,7 @@ export function savingsTicket(
     h(
       'div',
       { class: 'ticket-total' },
-      row(t.totalSaved, `≈\u00A0${formatEnergy(s.savedWh, lang)}`, 'ticket-row--total', true),
+      h('ul', { class: 'ticket-rows' }, row(t.totalSaved, `≈\u00A0${formatEnergy(s.savedWh, lang)}`, 'ticket-row--total', true)),
       h('p', { class: 'ticket-equivalent' }, t.phoneEquivalent(formatShare(s.phoneCharges, lang))),
     ),
     h('p', { class: 'ticket-motto' }, t.motto),

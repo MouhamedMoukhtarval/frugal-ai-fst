@@ -94,13 +94,15 @@
   --dl-font-arabic: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Segoe UI', 'Geeza Pro', 'Arabic Typesetting',
     Tahoma, sans-serif;
   --dl-font-body: var(--dl-font-latin);
-  --dl-text-xs: 0.8125rem;
-  --dl-text-sm: 0.875rem;
-  --dl-text-base: 1rem;
-  --dl-text-read: 1.0625rem;
-  --dl-text-lg: 1.25rem;
-  --dl-text-xl: 1.875rem;
-  --dl-text-brand: 1.375rem;
+  /* One scale drives every text size (Affichage > Taille du texte). */
+  --dl-text-scale: 1;
+  --dl-text-xs: calc(0.8125rem * var(--dl-text-scale));
+  --dl-text-sm: calc(0.875rem * var(--dl-text-scale));
+  --dl-text-base: calc(1rem * var(--dl-text-scale));
+  --dl-text-read: calc(1.0625rem * var(--dl-text-scale));
+  --dl-text-lg: calc(1.25rem * var(--dl-text-scale));
+  --dl-text-xl: calc(1.875rem * var(--dl-text-scale));
+  --dl-text-brand: calc(1.375rem * var(--dl-text-scale));
   --dl-leading-tight: 1.2;
   --dl-leading-body: 1.55;
   --dl-leading-arabic: 1.8;
@@ -133,10 +135,26 @@
   --dl-motif-size: 14px;
   --dl-dot: 0.5rem;
   --dl-focus-width: 3px;
+  --dl-border-width: 1px;
+  /* Minimum touch targets: 44px for main controls, 40px for compact ones. */
+  --dl-target: 2.75rem;
+  --dl-target-compact: 2.5rem;
+  /* Fixed previews in the text-size picker (not scaled on purpose). */
+  --dl-sample-normal: 1rem;
+  --dl-sample-large: 1.25rem;
+  --dl-sample-xlarge: 1.5rem;
   --dl-bubble-max: 85%;
 
   /* Motion */
   --dl-duration: 180ms;
+}
+
+:host([data-text-size='large']) {
+  --dl-text-scale: 1.15;
+}
+
+:host([data-text-size='xlarge']) {
+  --dl-text-scale: 1.3;
 }
 
 :host([dir='rtl']) {
@@ -172,5 +190,48 @@
     --dl-bg-receipt: #222a57;
     --dl-bg-ticket: #1f2752;
     --dl-backdrop: rgb(4 6 18 / 0.72);
+  }
+}
+
+/* High contrast (Affichage > Contraste élevé, or the device setting). */
+:host([data-contrast='high']) {
+  --dl-bg-canvas: var(--dl-p-white);
+  --dl-bg-surface: var(--dl-p-white);
+  --dl-bg-input: var(--dl-p-white);
+  --dl-bg-question: var(--dl-p-indigo-100);
+  --dl-bg-receipt: var(--dl-p-white);
+  --dl-bg-ticket: var(--dl-p-white);
+  --dl-text: var(--dl-p-indigo-950);
+  --dl-text-muted: var(--dl-p-indigo-900);
+  --dl-text-on-header-muted: var(--dl-p-white);
+  --dl-link: var(--dl-p-indigo-900);
+  --dl-border: var(--dl-p-indigo-900);
+  --dl-border-strong: var(--dl-p-indigo-950);
+  --dl-border-on-header: var(--dl-p-white);
+  --dl-leader: var(--dl-p-indigo-900);
+  --dl-ok-text: #04402a;
+  --dl-warn-text: #3d2c00;
+  --dl-neutral-text: var(--dl-p-indigo-950);
+  --dl-border-width: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host([data-contrast='high']) {
+    --dl-bg-canvas: #05081a;
+    --dl-bg-surface: var(--dl-p-indigo-950);
+    --dl-bg-input: var(--dl-p-indigo-950);
+    --dl-bg-header: #05081a;
+    --dl-bg-question: #2a3466;
+    --dl-bg-receipt: var(--dl-p-indigo-950);
+    --dl-bg-ticket: var(--dl-p-indigo-950);
+    --dl-text: var(--dl-p-white);
+    --dl-text-muted: var(--dl-p-indigo-100);
+    --dl-link: var(--dl-p-white);
+    --dl-border: var(--dl-p-indigo-200);
+    --dl-border-strong: var(--dl-p-white);
+    --dl-leader: var(--dl-p-indigo-200);
+    --dl-ok-text: #8ff0c4;
+    --dl-warn-text: #ffe58a;
+    --dl-neutral-text: var(--dl-p-white);
   }
 }

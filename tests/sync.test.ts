@@ -4,6 +4,7 @@ import { AssistantStore } from '../src/application/assistant-store.ts';
 import { SyncKnowledge } from '../src/application/sync-knowledge.ts';
 import { planSync } from '../src/domain/sync-plan.ts';
 import { IndexedDbKnowledgeCache } from '../src/infrastructure/indexeddb-knowledge-cache.ts';
+import { LocalStoragePreferences } from '../src/infrastructure/local-storage-preferences.ts';
 import { LocalStorageStats } from '../src/infrastructure/local-storage-stats.ts';
 import { createMiniSearchRetriever } from '../src/infrastructure/minisearch-retriever.ts';
 import { FakeConnectivity, FakeRemote, MemoryCache, release } from './fakes.ts';
@@ -119,7 +120,7 @@ describe('AssistantStore with sync', () => {
     const connectivity = new FakeConnectivity(online);
     remote.online = online;
     const store = new AssistantStore(
-      { remote, cache, connectivity, createRetriever: createMiniSearchRetriever, stats: new LocalStorageStats(null) },
+      { remote, cache, connectivity, createRetriever: createMiniSearchRetriever, stats: new LocalStorageStats(null), preferences: new LocalStoragePreferences(null) },
       'fr',
     );
     return { store, connectivity, remote, cache };

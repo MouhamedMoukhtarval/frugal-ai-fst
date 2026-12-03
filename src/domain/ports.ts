@@ -1,4 +1,5 @@
 import type { FootprintTotals } from './footprint.ts';
+import type { Preferences } from './preferences.ts';
 import type {
   DocBundle,
   ExampleQuestion,
@@ -49,6 +50,12 @@ export type RetrieverFactory = (pack: KnowledgePack) => Retriever;
 export interface StatsRepository {
   load(): FootprintTotals | null;
   save(totals: FootprintTotals): void;
+}
+
+/** Display preferences kept between visits. */
+export interface PreferencesRepository {
+  load(): Preferences;
+  save(preferences: Preferences): void;
 }
 
 export interface ConnectivityMonitor {

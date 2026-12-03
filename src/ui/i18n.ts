@@ -63,6 +63,17 @@ export interface Strings {
   howBody: string;
   refs: Record<'cloudPromptWh' | 'mobileWhPerMB' | 'phoneCpuWatts' | 'phoneBatteryWh', string>;
   close: string;
+  displayOpen: string;
+  displayTitle: string;
+  textSizeLabel: string;
+  textSizes: Record<'normal' | 'large' | 'xlarge', string>;
+  contrastLabel: string;
+  contrastOptions: Record<'system' | 'standard' | 'high', string>;
+  displayNote: string;
+  shortcutHint: string;
+  announceAnswer: (title: string) => string;
+  announcePartial: (title: string) => string;
+  announceUnknown: string;
 }
 
 const fr: Strings = {
@@ -137,6 +148,17 @@ const fr: Strings = {
     phoneBatteryWh: 'Hypothèse : batterie de 4 000 mAh à 3,85 V',
   },
   close: 'Fermer',
+  displayOpen: 'Affichage',
+  displayTitle: 'Affichage',
+  textSizeLabel: 'Taille du texte',
+  textSizes: { normal: 'Normale', large: 'Grande', xlarge: 'Très grande' },
+  contrastLabel: 'Contraste',
+  contrastOptions: { system: "Comme l'appareil", standard: 'Standard', high: 'Élevé' },
+  displayNote: 'Vos choix restent sur cet appareil.',
+  shortcutHint: 'Au clavier, la touche « / » place le curseur dans la question.',
+  announceAnswer: (title) => `Réponse trouvée : ${title}. Correspondance forte.`,
+  announcePartial: (title) => `Réponse proche : ${title}. À vérifier.`,
+  announceUnknown: 'Pas de réponse fiable. Des sujets proches sont proposés.',
 };
 
 const en: Strings = {
@@ -211,6 +233,17 @@ const en: Strings = {
     phoneBatteryWh: 'Assumption: 4,000 mAh battery at 3.85 V',
   },
   close: 'Close',
+  displayOpen: 'Display',
+  displayTitle: 'Display',
+  textSizeLabel: 'Text size',
+  textSizes: { normal: 'Normal', large: 'Large', xlarge: 'Extra large' },
+  contrastLabel: 'Contrast',
+  contrastOptions: { system: 'Like the device', standard: 'Standard', high: 'High' },
+  displayNote: 'Your choices stay on this device.',
+  shortcutHint: 'On a keyboard, the "/" key moves the cursor to the question.',
+  announceAnswer: (title) => `Answer found: ${title}. Strong match.`,
+  announcePartial: (title) => `Close answer: ${title}. Please check it.`,
+  announceUnknown: 'No reliable answer. Related topics are suggested.',
 };
 
 const ar: Strings = {
@@ -281,6 +314,17 @@ const ar: Strings = {
     phoneBatteryWh: 'افتراض: بطارية 4000 ملي أمبير ساعة بجهد 3.85 فولت',
   },
   close: 'إغلاق',
+  displayOpen: 'العرض',
+  displayTitle: 'العرض',
+  textSizeLabel: 'حجم النص',
+  textSizes: { normal: 'عادي', large: 'كبير', xlarge: 'كبير جداً' },
+  contrastLabel: 'التباين',
+  contrastOptions: { system: 'مثل الجهاز', standard: 'عادي', high: 'مرتفع' },
+  displayNote: 'اختياراتك تبقى على هذا الجهاز.',
+  shortcutHint: 'من لوحة المفاتيح، يضع مفتاح "/" المؤشر في خانة السؤال.',
+  announceAnswer: (title) => `وُجدت إجابة: ${title}. تطابق قوي.`,
+  announcePartial: (title) => `إجابة قريبة: ${title}. يُرجى التحقق.`,
+  announceUnknown: 'لا توجد إجابة موثوقة. تم اقتراح مواضيع قريبة.',
 };
 
 export const STRINGS: Record<Lang, Strings> = { fr, en, ar };

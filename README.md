@@ -34,8 +34,8 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 73 KB (24 KB gzip) |
-| App shell cached by the service worker | 78.4 KB |
+| App JavaScript (incl. CSS, 3 languages) | 83 KB (26.5 KB gzip) |
+| App shell cached by the service worker | 87.8 KB |
 | Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
@@ -64,6 +64,16 @@ All figures are estimates, shown with their sources in the app ("Comment c'est c
 
 Formulas live in `src/domain/footprint.ts` and are unit-tested.
 
+## Accessibility
+
+- **Affichage panel** (header button): text size normal / large / extra large (one scale token), contrast like the device / standard / high. Choices and language are remembered on the device.
+- **High contrast**: follows the device setting (`prefers-contrast: more`) unless the user chooses; Windows forced-colors mode keeps borders and focus visible.
+- **Screen readers**: one short spoken message per answer ("Réponse trouvée : …, correspondance forte"); questions are `h2`, answer titles `h3`; landmarks for header, conversation and question box; native `<dialog>` for panels (focus trap, Esc, focus return).
+- **Keyboard**: logical Tab order; `/` jumps to the question box; after choosing a suggestion with the keyboard, focus returns to the question box (touch users do not get the keyboard popping up).
+- **Touch**: every control is at least 40 px, main ones 44 px. Reduced motion is respected.
+
+Verified with axe-core 4.14 (WCAG 2.0/2.1/2.2 A and AA + best practices) in Chrome: **0 violations** across light, dark, high contrast, dark high contrast and Arabic, on the start screen, answers, the Affichage panel and the savings ticket. All 18 text/background token pairs are **≥ 5.3:1** in every theme (AA requires 4.5:1).
+
 ## Architecture: hexagonal (ports & adapters)
 
 ```
@@ -75,6 +85,7 @@ src/
     sync-plan.ts      Which documents to fetch / remove; assemble the searchable pack
     knowledge-base.ts Topics and document lookup
     answer-policy.ts  Confidence → answer | partial | unknown
+    preferences.ts    Text size / contrast / language choices (validated)
     footprint.ts      Eco-receipt formulas and cited constants
     ports.ts          Interfaces: KnowledgeRemote, KnowledgeCache, Retriever, ConnectivityMonitor
   application/
@@ -87,12 +98,14 @@ src/
     minisearch-retriever.ts   Keyword search, fuzzy + prefix (Strategy)
     browser-connectivity.ts   online/offline events
     local-storage-stats.ts    Footprint totals kept between visits
+    local-storage-preferences.ts  Display choices kept between visits
   ui/
     dalil-assistant.ts  <dalil-assistant> Web Component (render only)
     tokens.css          Design tokens: palette primitives + semantic roles (light/dark)
     assistant.css       Component styles (tokens only, RTL-safe logical properties)
     i18n.ts             fr / ar / en strings and number formatting
     receipt.ts          Eco-receipt strip and savings ticket
+    display-panel.ts    Affichage panel (text size, contrast)
   main.ts           Composition root: wires adapters → store → element
 ```
 

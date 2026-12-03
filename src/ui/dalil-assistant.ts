@@ -3,6 +3,7 @@ import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.t
 import styles from './assistant.css?inline';
 import { h, icon, keepTogether, logo } from './dom.ts';
 import { dirOf, formatSize, STRINGS, type Strings } from './i18n.ts';
+import { displayPanel } from './display-panel.ts';
 import { answerReceipt, closeButton, savingsTicket } from './receipt.ts';
 import tokens from './tokens.css?inline';
 
@@ -40,7 +41,10 @@ export class DalilAssistant extends HTMLElement {
   readonly #status = h('p', { class: 'status', role: 'status' });
   readonly #langs = h('div', { class: 'langs', role: 'group' });
   readonly #log = h('main', { class: 'log' });
-  readonly #column = h('div', { class: 'column', 'aria-live': 'polite' });
+  readonly #column = h('div', { class: 'column' });
+  /** One short spoken message per answer, instead of re-reading the whole log. */
+  readonly #announcer = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
+  readonly #contrastQuery = matchMedia('(prefers-contrast: more)');
   readonly #label = h('label', { class: 'visually-hidden', for: 'dl-question' });
   readonly #input = h('input', {
     id: 'dl-question',
@@ -58,7 +62,13 @@ export class DalilAssistant extends HTMLElement {
     { class: 'icon-button', type: 'button', onclick: () => void this.#openSavings() },
     icon('receipt'),
   );
-  readonly #dialog = h('dialog', { class: 'savings', 'aria-labelledby': 'dl-savings-title' });
+  readonly #displayButton = h(
+    'button',
+    { class: 'icon-button', type: 'button', onclick: () => this.#openDisplay() },
+    icon('textSize'),
+  );
+  readonly #dialog = h('dialog', { class: 'sheet' });
+  readonly #composer = h('section', { class: 'composer' });
   #state: AssistantState | null = null;
 
   // What the log currently shows, to append turns instead of redrawing.
@@ -84,7 +94,7 @@ export class DalilAssistant extends HTMLElement {
               'div',
               { class: 'brand-words' },
               h(
-                'span',
+                'h1',
                 { class: 'brand-name' },
                 h('span', { class: 'brand-latin', lang: 'fr' }, 'Dalil'),
                 h('span', { class: 'brand-ar', lang: 'ar', dir: 'rtl' }, 'دليل'),
@@ -94,25 +104,24 @@ export class DalilAssistant extends HTMLElement {
           ),
           this.#status,
           this.#langs,
-          this.#savingsButton,
+          h('div', { class: 'tools' }, this.#displayButton, this.#savingsButton),
         ),
         this.#log,
+        this.#composer,
+      ),
+    );
+    this.#composer.append(
+      h(
+        'div',
+        { class: 'column' },
         h(
-          'div',
-          { class: 'composer' },
-          h(
-            'div',
-            { class: 'column' },
-            h(
-              'form',
-              { class: 'prompt', onsubmit: (e: Event) => this.#onSubmit(e) },
-              this.#label,
-              this.#input,
-              this.#submit,
-            ),
-            this.#hint,
-          ),
+          'form',
+          { class: 'prompt', onsubmit: (e: Event) => this.#onSubmit(e) },
+          this.#label,
+          this.#input,
+          this.#submit,
         ),
+        this.#hint,
       ),
     );
     this.#setupDialog();
@@ -123,7 +132,26 @@ export class DalilAssistant extends HTMLElement {
     this.#dialog.addEventListener('click', (e) => {
       if (e.target === this.#dialog) this.#dialog.close();
     });
+    this.#log.append(this.#announcer);
     this.#root.append(this.#dialog);
+  }
+
+  /** "/" puts the cursor in the question box, unless the user is typing elsewhere. */
+  readonly #onKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || this.#dialog.open) return;
+    const target = event.composedPath()[0] as HTMLElement | undefined;
+    if (target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    event.preventDefault();
+    this.#input.focus();
+  };
+
+  readonly #onContrastChange = (): void => {
+    if (this.#state) this.#render(this.#state);
+  };
+
+  /** Keyboard users keep working in the question box; touch users do not get the keyboard popping up. */
+  #refocusAfter(event: Event): void {
+    if ((event as MouseEvent).detail === 0) this.#input.focus();
   }
 
   set store(store: AssistantStore) {
@@ -136,11 +164,15 @@ export class DalilAssistant extends HTMLElement {
     if (this.#store && !this.#unsubscribe) {
       this.#unsubscribe = this.#store.subscribe((s) => this.#render(s));
     }
+    document.addEventListener('keydown', this.#onKeydown);
+    this.#contrastQuery.addEventListener('change', this.#onContrastChange);
   }
 
   disconnectedCallback(): void {
     this.#unsubscribe?.();
     this.#unsubscribe = null;
+    document.removeEventListener('keydown', this.#onKeydown);
+    this.#contrastQuery.removeEventListener('change', this.#onContrastChange);
   }
 
   #onSubmit(event: Event): void {
@@ -156,6 +188,8 @@ export class DalilAssistant extends HTMLElement {
     const t = STRINGS[state.lang];
     this.lang = state.lang;
     this.dir = dirOf(state.lang);
+    this.dataset.textSize = state.prefs.textSize;
+    this.dataset.contrast = state.prefs.contrast ?? (this.#contrastQuery.matches ? 'high' : 'standard');
 
     this.#tagline.textContent = t.tagline;
     const key = statusKey(state);
@@ -167,8 +201,11 @@ export class DalilAssistant extends HTMLElement {
     this.#renderLangs(state.lang, t);
     this.#savingsButton.setAttribute('aria-label', t.savingsOpen);
     this.#savingsButton.title = t.savingsOpen;
+    this.#displayButton.setAttribute('aria-label', t.displayOpen);
+    this.#displayButton.title = t.displayOpen;
 
     this.#label.textContent = t.askLabel;
+    this.#composer.setAttribute('aria-label', t.askLabel);
     this.#input.placeholder = t.askPlaceholder;
     this.#input.disabled = state.status !== 'ready';
     this.#submit.setAttribute('aria-label', state.busy ? t.searching : t.askButton);
@@ -239,7 +276,21 @@ export class DalilAssistant extends HTMLElement {
     } else if (!sameView || kind === 'empty') {
       this.#column.replaceChildren(...this.#renderView(kind, state, t));
     }
+    const latest = state.turns.at(-1);
+    if (kind === 'turns' && latest && state.turns.length > this.#view.turns) this.#announce(latest, t);
     this.#view = { kind, lang: state.lang, turns: state.turns.length };
+  }
+
+  #announce({ answer }: Turn, t: Strings): void {
+    const message =
+      answer.kind === 'answer' && answer.best
+        ? t.announceAnswer(answer.best.title)
+        : answer.kind === 'partial' && answer.best
+          ? t.announcePartial(answer.best.title)
+          : t.announceUnknown;
+    // Clear first so the same message is announced again for a repeated question.
+    this.#announcer.textContent = '';
+    setTimeout(() => (this.#announcer.textContent = message), 50);
   }
 
   #renderView(kind: string, state: AssistantState, t: Strings): Node[] {
@@ -289,7 +340,10 @@ export class DalilAssistant extends HTMLElement {
                     type: 'button',
                     lang: example.lang,
                     dir: dirOf(example.lang),
-                    onclick: () => void this.#store?.ask(example.question),
+                    onclick: (e: Event) => {
+                      void this.#store?.ask(example.question);
+                      this.#refocusAfter(e);
+                    },
                   },
                   h('span', {}, keepTogether(example.question)),
                   icon('arrow', 'icon-directional'),
@@ -318,7 +372,10 @@ export class DalilAssistant extends HTMLElement {
               type: 'button',
               lang: item.lang,
               dir: dirOf(item.lang),
-              onclick: () => this.#store?.openDoc(item.docId),
+              onclick: (e: Event) => {
+                this.#store?.openDoc(item.docId);
+                this.#refocusAfter(e);
+              },
             },
             keepTogether(item.title),
           ),
@@ -333,7 +390,7 @@ export class DalilAssistant extends HTMLElement {
       'article',
       { class: 'turn' },
       h(
-        'p',
+        'h2',
         { class: 'question', dir: 'auto' },
         h('span', { class: 'visually-hidden' }, `${t.youAsked}: `),
         keepTogether(turn.question),
@@ -410,22 +467,42 @@ export class DalilAssistant extends HTMLElement {
     );
   }
 
-  /** "What Dalil saved": a paper ticket in a native modal dialog. */
-  async #openSavings(): Promise<void> {
+  /** Show one panel in the shared native modal (focus trap, Esc and focus return are built in). */
+  #showDialog(variant: 'ticket' | 'display', titleId: string, content: Node[]): void {
     const state = this.#state;
     if (!state) return;
     const t = STRINGS[state.lang];
-    const close = () => this.#dialog.close();
-    const fill = (stored: number | null) =>
-      this.#dialog.replaceChildren(closeButton(t, close), savingsTicket(state.footprint, state.lang, t, stored));
-
-    fill(null);
+    this.#dialog.className = `sheet sheet--${variant}`;
+    this.#dialog.setAttribute('aria-labelledby', titleId);
     this.#dialog.lang = state.lang;
     this.#dialog.dir = dirOf(state.lang);
+    this.#dialog.replaceChildren(closeButton(t, () => this.#dialog.close()), ...content);
     if (!this.#dialog.open) this.#dialog.showModal();
+  }
+
+  /** "What Dalil saved": a paper ticket. */
+  async #openSavings(): Promise<void> {
+    const state = this.#state;
+    if (!state) return;
     // Real measurement of what this origin stores (app cache + documents).
     const estimate = await navigator.storage?.estimate?.().catch(() => null);
-    if (estimate?.usage && this.#dialog.open) fill(estimate.usage);
+    const t = STRINGS[state.lang];
+    this.#showDialog('ticket', 'dl-savings-title', [
+      savingsTicket(state.footprint, state.lang, t, estimate?.usage ?? null),
+    ]);
+  }
+
+  /** "Affichage": text size and contrast, applied live. */
+  #openDisplay(): void {
+    const state = this.#state;
+    const store = this.#store;
+    if (!state || !store) return;
+    this.#showDialog('display', 'dl-display-title', [
+      displayPanel(state.prefs, STRINGS[state.lang], {
+        setTextSize: (size) => store.setTextSize(size),
+        setContrast: (contrast) => store.setContrast(contrast),
+      }),
+    ]);
   }
 
   /** Weak or no match: say so, then point to the closest documents or all topics. */

@@ -7,10 +7,12 @@ import {
   type FootprintTotals,
 } from '../domain/footprint.ts';
 import { KnowledgeBase, type Topic } from '../domain/knowledge-base.ts';
+import type { Contrast, Preferences, TextSize } from '../domain/preferences.ts';
 import type {
   ConnectivityMonitor,
   KnowledgeCache,
   KnowledgeRemote,
+  PreferencesRepository,
   RetrieverFactory,
   StatsRepository,
 } from '../domain/ports.ts';
@@ -53,6 +55,8 @@ export interface AssistantState {
   sync: SyncInfo;
   /** Running totals for the savings panel. */
   footprint: FootprintTotals;
+  /** Display choices (text size, contrast, language). */
+  prefs: Preferences;
 }
 
 export interface AssistantDeps {
@@ -61,6 +65,7 @@ export interface AssistantDeps {
   createRetriever: RetrieverFactory;
   connectivity: ConnectivityMonitor;
   stats: StatsRepository;
+  preferences: PreferencesRepository;
 }
 
 type Listener = (state: AssistantState) => void;
@@ -77,8 +82,11 @@ export class AssistantStore {
   #appCached = false;
   #syncing: Promise<void> | null = null;
 
-  constructor(deps: AssistantDeps, lang: Lang) {
+  /** `detectedLang` is used unless the user picked a language before. */
+  constructor(deps: AssistantDeps, detectedLang: Lang) {
     this.#deps = deps;
+    const prefs = deps.preferences.load();
+    const lang = prefs.lang ?? detectedLang;
     this.#sync = new SyncKnowledge(deps.remote, deps.cache);
     this.#state = {
       status: 'loading',
@@ -92,6 +100,7 @@ export class AssistantStore {
       busy: false,
       sync: { phase: 'idle', report: null, docCount: 0 },
       footprint: deps.stats.load() ?? emptyTotals(new Date()),
+      prefs,
     };
     deps.connectivity.subscribe((online) => {
       this.#set({ online });
@@ -186,7 +195,23 @@ export class AssistantStore {
   }
 
   setLang(lang: Lang): void {
+    this.#savePrefs({ lang });
     this.#set({ lang, ...this.#forLang(lang) });
+  }
+
+  setTextSize(textSize: TextSize): void {
+    this.#savePrefs({ textSize });
+  }
+
+  /** `null` follows the device's contrast setting. */
+  setContrast(contrast: Contrast | null): void {
+    this.#savePrefs({ contrast });
+  }
+
+  #savePrefs(patch: Partial<Preferences>): void {
+    const prefs = { ...this.#state.prefs, ...patch };
+    this.#deps.preferences.save(prefs);
+    this.#set({ prefs });
   }
 
   /** Called when the service worker has cached the app shell. */
