@@ -14,7 +14,7 @@ npm run preview:embed    # optional: http://localhost:4174/demo.html
 
 | File | What it is |
 |---|---|
-| `dalil.js` | Classic script (IIFE, 80 KB, 25 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
+| `dalil.js` | Classic script (IIFE, 85 KB, 27 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
 | `dalil.mjs` | Same code as an ES module, for bundlers. |
 | `knowledge/` | `manifest.json` + one file per document. **Must stay next to `dalil.js`.** |
 | `demo.html` | A working host page example. |

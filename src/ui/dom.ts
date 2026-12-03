@@ -53,6 +53,7 @@ const ICONS = {
     'M9 16h3',
   ],
   close: ['M6 6l12 12', 'M18 6L6 18'],
+  speaker: ['M11 5L6 9H3v6h3l5 4z', 'M15.5 8.5a5 5 0 0 1 0 7', 'M18.5 5.5a9 9 0 0 1 0 13'],
   textSize: ['M3 7V5h11v2', 'M8.5 5v14', 'M6.5 19h4', 'M14 12v-1h7v1', 'M17.5 11v8', 'M16 19h3'],
 } as const;
 

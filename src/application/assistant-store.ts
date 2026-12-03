@@ -8,12 +8,14 @@ import {
 } from '../domain/footprint.ts';
 import { KnowledgeBase, type Topic } from '../domain/knowledge-base.ts';
 import type { Contrast, Preferences, TextSize } from '../domain/preferences.ts';
+import { canSpeak, speechText, splitForSpeech, type VoiceMap } from '../domain/speech.ts';
 import type {
   ConnectivityMonitor,
   KnowledgeCache,
   KnowledgeRemote,
   PreferencesRepository,
   RetrieverFactory,
+  SpeechSynthesizer,
   StatsRepository,
 } from '../domain/ports.ts';
 import type { Answer, ExampleQuestion, KnowledgePack, Lang } from '../domain/types.ts';
@@ -57,6 +59,13 @@ export interface AssistantState {
   footprint: FootprintTotals;
   /** Display choices (text size, contrast, language). */
   prefs: Preferences;
+  /** Read-aloud: voices on this device and the turn being read. */
+  speech: SpeechState;
+}
+
+export interface SpeechState {
+  voices: VoiceMap;
+  speakingTurn: number | null;
 }
 
 export interface AssistantDeps {
@@ -66,6 +75,8 @@ export interface AssistantDeps {
   connectivity: ConnectivityMonitor;
   stats: StatsRepository;
   preferences: PreferencesRepository;
+  /** Absent when the browser cannot speak: the listen button is then never shown. */
+  speech?: SpeechSynthesizer | null;
 }
 
 type Listener = (state: AssistantState) => void;
@@ -101,7 +112,9 @@ export class AssistantStore {
       sync: { phase: 'idle', report: null, docCount: 0 },
       footprint: deps.stats.load() ?? emptyTotals(new Date()),
       prefs,
+      speech: { voices: deps.speech?.voices() ?? {}, speakingTurn: null },
     };
+    deps.speech?.onVoicesChanged(() => this.#setSpeech({ voices: deps.speech?.voices() ?? {} }));
     deps.connectivity.subscribe((online) => {
       this.#set({ online });
       // Connection is back: fetch whatever changed meanwhile.
@@ -170,6 +183,7 @@ export class AssistantStore {
   async ask(question: string): Promise<void> {
     const text = question.trim();
     if (!text || !this.#ask || this.#state.busy) return;
+    this.stopListening(); // a new question interrupts the reading
     this.#set({ busy: true });
     try {
       const answer = await this.#ask.execute(text, this.#state.lang);
@@ -192,6 +206,23 @@ export class AssistantStore {
       confidence: 1,
       elapsedMs: 0,
     }, null);
+  }
+
+  /** Read a turn's answer aloud with a device voice. */
+  listen(turnId: number): void {
+    const speech = this.#deps.speech;
+    const best = this.#state.turns.find((turn) => turn.id === turnId)?.answer.best;
+    if (!speech || !best || !canSpeak(this.#state.speech.voices, best.lang, this.#state.online)) return;
+    this.#setSpeech({ speakingTurn: turnId });
+    speech.speak(splitForSpeech(speechText(best)), best.lang, () => {
+      if (this.#state.speech.speakingTurn === turnId) this.#setSpeech({ speakingTurn: null });
+    });
+  }
+
+  stopListening(): void {
+    if (this.#state.speech.speakingTurn === null) return;
+    this.#deps.speech?.stop();
+    this.#setSpeech({ speakingTurn: null });
   }
 
   setLang(lang: Lang): void {
@@ -237,6 +268,10 @@ export class AssistantStore {
     return this.#kb
       ? { topics: this.#kb.topics(lang), examples: this.#kb.examples(lang) }
       : { topics: [], examples: [] };
+  }
+
+  #setSpeech(patch: Partial<SpeechState>): void {
+    this.#set({ speech: { ...this.#state.speech, ...patch } });
   }
 
   #setSync(patch: Partial<SyncInfo>): void {

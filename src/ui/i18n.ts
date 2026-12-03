@@ -33,6 +33,11 @@ export interface Strings {
   trustQuoted: string;
   privacyHint: string;
   openSource: string;
+  listen: string;
+  listenStop: string;
+  /** Accessible name while reading: names what is being read. */
+  listenStopLabel: (title: string) => string;
+  listenLabel: (title: string) => string;
   syncChecking: string;
   syncFirst: (docs: number, size: string) => string;
   syncUpToDate: (docs: number) => string;
@@ -111,6 +116,10 @@ const fr: Strings = {
   trustQuoted: 'Texte cité du document, non généré.',
   privacyHint: 'Vos questions restent sur cet appareil.',
   openSource: 'Ouvrir la source',
+  listen: 'Écouter',
+  listenStop: 'Arrêter',
+  listenLabel: (title) => `Écouter la réponse : ${title}`,
+  listenStopLabel: (title) => `Arrêter la lecture : ${title}`,
   syncChecking: 'Recherche de mises à jour…',
   syncFirst: (n, size) => `${n} documents enregistrés pour l'usage hors ligne (${size}).`,
   syncUpToDate: (n) => `Documents à jour (${n}).`,
@@ -196,6 +205,10 @@ const en: Strings = {
   trustQuoted: 'Quoted from the document, not generated.',
   privacyHint: 'Your questions stay on this device.',
   openSource: 'Open the source',
+  listen: 'Listen',
+  listenStop: 'Stop',
+  listenLabel: (title) => `Listen to the answer: ${title}`,
+  listenStopLabel: (title) => `Stop reading: ${title}`,
   syncChecking: 'Checking for updates…',
   syncFirst: (n, size) => `${n} documents saved for offline use (${size}).`,
   syncUpToDate: (n) => `Documents up to date (${n}).`,
@@ -279,6 +292,10 @@ const ar: Strings = {
   trustQuoted: 'نص مقتبس من الوثيقة، وليس مولَّداً.',
   privacyHint: 'أسئلتك تبقى على هذا الجهاز.',
   openSource: 'فتح المصدر',
+  listen: 'استمع',
+  listenStop: 'إيقاف',
+  listenLabel: (title) => `استمع إلى الإجابة: ${title}`,
+  listenStopLabel: (title) => `إيقاف القراءة: ${title}`,
   syncChecking: 'جارٍ البحث عن تحديثات…',
   syncFirst: (n, size) => `حُفظت ${n} وثيقة للاستعمال بدون إنترنت (${size}).`,
   syncUpToDate: (n) => `الوثائق محدّثة (${n}).`,

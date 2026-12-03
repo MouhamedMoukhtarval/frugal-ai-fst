@@ -34,9 +34,9 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 84 KB (26.9 KB gzip) |
-| App shell cached by the service worker | 89 KB |
-| Embed script for the host app (`dalil.js`) | 80.5 KB (25.4 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 88.7 KB (28.4 KB gzip) |
+| App shell cached by the service worker | 93.5 KB |
+| Embed script for the host app (`dalil.js`) | 85 KB (27 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
@@ -64,6 +64,10 @@ All figures are estimates, shown with their sources in the app ("Comment c'est c
 | Phone battery | 15 Wh | Assumption (4,000 mAh at 3.85 V) |
 
 Formulas live in `src/domain/footprint.ts` and are unit-tested.
+
+## Listen (read aloud)
+
+Each answer has a **Listen / Écouter / استمع** button that reads it with the phone's own voice (Web Speech API): no download, no server. Device voices work offline; a network voice is used only online and only if the device has none. With no usable voice for the answer's language, the button is not shown. Long answers are read sentence by sentence (some engines stop after ~15 s), a new question stops the reading.
 
 ## Accessibility
 

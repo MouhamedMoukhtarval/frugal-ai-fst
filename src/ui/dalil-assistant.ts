@@ -1,4 +1,5 @@
 import type { AssistantState, AssistantStore, Turn } from '../application/assistant-store.ts';
+import { canSpeak } from '../domain/speech.ts';
 import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
 import styles from './assistant.css?inline';
 import { h, icon, keepTogether, logo } from './dom.ts';
@@ -76,6 +77,8 @@ export class DalilAssistant extends HTMLElement {
     h('span', { class: 'brand-ar', lang: 'ar', dir: 'rtl' }, 'دليل'),
   );
   #readyAnnounced = false;
+  /** Listen buttons by turn id, updated in place (turns are appended, not redrawn). */
+  readonly #listenButtons = new Map<number, { button: HTMLButtonElement; chunk: Chunk }>();
 
   /**
    * Set by the embed build: creates a store for any <dalil-assistant> that
@@ -197,6 +200,7 @@ export class DalilAssistant extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    this.#store?.stopListening();
     this.#unsubscribe?.();
     this.#unsubscribe = null;
     document.removeEventListener('keydown', this.#onKeydown);
@@ -249,6 +253,51 @@ export class DalilAssistant extends HTMLElement {
     this.#syncLine.dataset.phase = state.sync.phase;
 
     this.#renderLog(state, t);
+    this.#syncListenButtons(state, t);
+  }
+
+  /** Show a listen button only when a voice can read that answer now; reflect what is playing. */
+  #syncListenButtons(state: AssistantState, t: Strings): void {
+    for (const [turnId, { button, chunk }] of this.#listenButtons) {
+      if (!button.isConnected) {
+        this.#listenButtons.delete(turnId);
+        continue;
+      }
+      const speaking = state.speech.speakingTurn === turnId;
+      button.hidden = !canSpeak(state.speech.voices, chunk.lang, state.online);
+      if (button.dataset.speaking === String(speaking) && button.dataset.lang === state.lang) continue;
+      button.dataset.speaking = String(speaking);
+      button.dataset.lang = state.lang;
+      button.setAttribute('aria-label', speaking ? t.listenStopLabel(chunk.title) : t.listenLabel(chunk.title));
+      button.replaceChildren(
+        speaking
+          ? h(
+              'span',
+              { class: 'sound-bars', 'aria-hidden': 'true' },
+              h('span', {}),
+              h('span', {}),
+              h('span', {}),
+            )
+          : icon('speaker'),
+        h('span', {}, speaking ? t.listenStop : t.listen),
+      );
+    }
+  }
+
+  #listenButton(turnId: number, chunk: Chunk): HTMLButtonElement {
+    const button = h('button', {
+      class: 'listen',
+      type: 'button',
+      hidden: '',
+      onclick: () => {
+        const store = this.#store;
+        if (!store) return;
+        if (store.state.speech.speakingTurn === turnId) store.stopListening();
+        else store.listen(turnId);
+      },
+    });
+    this.#listenButtons.set(turnId, { button, chunk });
+    return button;
   }
 
   /** One line on content freshness: what was checked and what it cost. */
@@ -441,7 +490,7 @@ export class DalilAssistant extends HTMLElement {
         { class: 'reply' },
         this.#replyHead(answer.kind, t),
         answer.best
-          ? this.#renderAnswer(answer.kind, answer.best, t)
+          ? this.#renderAnswer(answer.kind, answer.best, t, turn.id)
           : this.#renderUnknown(answer.related, state, t),
         turn.footprint
           ? answerReceipt(turn.footprint, state.lang, t, () => void this.#openSavings())
@@ -470,7 +519,7 @@ export class DalilAssistant extends HTMLElement {
     );
   }
 
-  #renderAnswer(kind: AnswerKind, best: Chunk, t: Strings): HTMLElement {
+  #renderAnswer(kind: AnswerKind, best: Chunk, t: Strings, turnId: number): HTMLElement {
     const sourceChip = best.url
       ? h(
           'a',
@@ -498,6 +547,7 @@ export class DalilAssistant extends HTMLElement {
         best.heading ? h('p', { class: 'reply-heading' }, best.heading) : null,
       ),
       this.#renderPassage(best),
+      this.#listenButton(turnId, best),
       h(
         'footer',
         { class: 'cite' },

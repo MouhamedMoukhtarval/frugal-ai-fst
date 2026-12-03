@@ -1,5 +1,6 @@
 import type { FootprintTotals } from './footprint.ts';
 import type { Preferences } from './preferences.ts';
+import type { VoiceMap } from './speech.ts';
 import type {
   DocBundle,
   ExampleQuestion,
@@ -62,4 +63,15 @@ export interface ConnectivityMonitor {
   isOnline(): boolean;
   /** Returns an unsubscribe function. */
   subscribe(listener: (online: boolean) => void): () => void;
+}
+
+/** Read-aloud with the device's own voices (no download, no server). */
+export interface SpeechSynthesizer {
+  /** Best voice per language right now. */
+  voices(): VoiceMap;
+  /** Voices often load after start-up; returns an unsubscribe function. */
+  onVoicesChanged(listener: () => void): () => void;
+  /** Read the parts in order; stops anything already playing. `onDone` runs once at the end. */
+  speak(parts: string[], lang: Lang, onDone: () => void): void;
+  stop(): void;
 }

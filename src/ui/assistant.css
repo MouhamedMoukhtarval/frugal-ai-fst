@@ -461,6 +461,82 @@ a.cite-chip:hover {
   color: var(--dl-text-muted);
 }
 
+/* Listen: read the answer aloud with the device's voice */
+.listen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dl-space-2);
+  min-block-size: var(--dl-target);
+  padding: 0 var(--dl-space-4);
+  border: var(--dl-border-width) solid var(--dl-border-strong);
+  border-radius: var(--dl-radius-pill);
+  background: var(--dl-bg-surface);
+  color: var(--dl-text);
+  font: inherit;
+  font-size: var(--dl-text-sm);
+  font-weight: var(--dl-weight-medium);
+  cursor: pointer;
+  transition: background var(--dl-duration), color var(--dl-duration);
+}
+
+.listen[hidden] {
+  display: none;
+}
+
+.listen:hover {
+  background: var(--dl-bg-hover);
+}
+
+.listen[data-speaking='true'] {
+  border-color: var(--dl-action-bg);
+  background: var(--dl-action-bg);
+  color: var(--dl-action-text);
+}
+
+/* Three bars that move while the voice speaks (still when motion is reduced). */
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  block-size: 1rem;
+  inline-size: 1.25rem;
+  justify-content: center;
+}
+
+.sound-bars span {
+  inline-size: 3px;
+  block-size: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: dl-sound 900ms ease-in-out infinite;
+}
+
+.sound-bars span:nth-child(1) {
+  transform: scaleY(0.5);
+  animation-delay: -300ms;
+}
+
+.sound-bars span:nth-child(2) {
+  transform: scaleY(0.9);
+}
+
+.sound-bars span:nth-child(3) {
+  transform: scaleY(0.65);
+  animation-delay: -600ms;
+}
+
+@keyframes dl-sound {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .elapsed {
   white-space: nowrap;
 }
