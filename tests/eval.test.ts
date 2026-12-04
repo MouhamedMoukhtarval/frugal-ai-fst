@@ -7,11 +7,12 @@ import { evaluate } from '../scripts/evaluate.ts';
 describe('answer quality (content/eval)', () => {
   it('finds, refuses and never gets worse than the recorded floor', async () => {
     const engine = await loadEngine();
-    const { summary } = await evaluate(await loadEvalSet(), (q, lang) => engine.execute(q, lang));
-    expect(summary.found).toBeGreaterThanOrEqual(51);
-    expect(summary.refused).toBeGreaterThanOrEqual(13);
+    const { summary } = await evaluate(await loadEvalSet(), (q, lang) => engine.execute(q, lang), engine.docs);
+    expect(summary.found).toBeGreaterThanOrEqual(53);
+    expect(summary.refused).toBeGreaterThanOrEqual(17);
     expect(summary.wrong).toBeLessThanOrEqual(1);
-    expect(summary.overreach).toBeLessThanOrEqual(2);
+    // 3 of 20 traps since the phase 1 traps were added (official numbers, fees).
+    expect(summary.overreach).toBeLessThanOrEqual(3);
   });
 });
 
@@ -35,6 +36,16 @@ describe('evaluate', () => {
     const { rows, summary } = await evaluate(set, async (q) => ({ ...replies[q as keyof typeof replies], confidence: 0 }));
     expect(rows.map((r) => r.outcome)).toEqual(['found', 'missed', 'wrong', 'refused', 'overreach']);
     expect(summary).toMatchObject({ total: 5, found: 1, strong: 1, missed: 1, wrong: 1, refused: 1, overreach: 1, score: 0.4 });
+  });
+
+  it('does not score a question whose topic has no document yet', async () => {
+    const { rows, summary } = await evaluate(
+      set,
+      async (q) => ({ ...replies[q as keyof typeof replies], confidence: 0 }),
+      new Set(['doc-b']),
+    );
+    expect(rows.slice(0, 3).map((r) => r.outcome)).toEqual(['pending', 'pending', 'pending']);
+    expect(summary).toMatchObject({ total: 2, pending: 3, refused: 1, overreach: 1, score: 0.5 });
   });
 
   it('rejects an unknown topic', async () => {

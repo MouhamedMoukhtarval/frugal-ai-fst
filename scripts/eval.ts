@@ -12,9 +12,11 @@ import { MiniSearchRetriever } from '../src/infrastructure/minisearch-retriever.
 import { loadDocs, loadVocabularies, root } from './content.ts';
 import { evaluate, type EvalSet } from './evaluate.ts';
 
-/** The same engine as the app: documents, vocabularies, search. */
-export async function loadEngine(): Promise<AskQuestion> {
-  return new AskQuestion(new MiniSearchRetriever(buildPack(await loadDocs())), await loadVocabularies());
+/** The same engine as the app: documents, vocabularies, search; plus the ids of the documents. */
+export async function loadEngine(): Promise<AskQuestion & { docs: ReadonlySet<string> }> {
+  const docs = await loadDocs();
+  const engine = new AskQuestion(new MiniSearchRetriever(buildPack(docs)), await loadVocabularies());
+  return Object.assign(engine, { docs: new Set(docs.map((d) => d.id)) });
 }
 
 export async function loadEvalSet(): Promise<EvalSet> {
@@ -23,12 +25,13 @@ export async function loadEvalSet(): Promise<EvalSet> {
 
 async function main(): Promise<void> {
   const engine = await loadEngine();
-  const { rows, summary: s } = await evaluate(await loadEvalSet(), (q, lang) => engine.execute(q, lang));
+  const { rows, summary: s } = await evaluate(await loadEvalSet(), (q, lang) => engine.execute(q, lang), engine.docs);
   const pct = (n: number, of: number) => `${n}/${of} (${Math.round((100 * n) / of)} %)`;
   console.log(`score ${pct(s.found + s.refused, s.total)}`);
   console.log(`  in scope:     found ${pct(s.found, s.inScope)} (${s.strong} strong), missed ${s.missed}, wrong ${s.wrong}`);
   console.log(`  out of scope: refused ${pct(s.refused, s.outOfScope)}, overreach ${s.overreach}`);
-  for (const r of rows.filter((x) => x.outcome !== 'found' && x.outcome !== 'refused')) {
+  if (s.pending) console.log(`  pending:      ${s.pending} questions wait for their documents (not scored)`);
+  for (const r of rows.filter((x) => !['found', 'refused', 'pending'].includes(x.outcome))) {
     console.log(
       `  ✗ ${r.outcome.padEnd(9)} [${r.lang}, ${r.style}] ${r.q}  →  ${r.docId ?? '—'} (${r.kind}, ${r.confidence.toFixed(2)})`,
     );

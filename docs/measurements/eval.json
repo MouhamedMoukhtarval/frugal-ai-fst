@@ -1,15 +1,16 @@
 {
   "summary": {
-    "total": 69,
-    "inScope": 54,
-    "outOfScope": 15,
-    "found": 51,
+    "total": 78,
+    "inScope": 58,
+    "outOfScope": 20,
+    "found": 53,
     "strong": 37,
-    "missed": 2,
+    "missed": 4,
     "wrong": 1,
-    "refused": 13,
-    "overreach": 2,
-    "score": 0.927536231884058
+    "refused": 17,
+    "overreach": 3,
+    "pending": 40,
+    "score": 0.8974358974358975
   },
   "rows": [
     {
@@ -41,7 +42,9 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
-        "password"
+        "password",
+        "hacked",
+        "two-step"
       ],
       "outcome": "found",
       "kind": "partial",
@@ -53,6 +56,7 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
+        "hacked",
         "password"
       ],
       "outcome": "found",
@@ -90,7 +94,8 @@
       "style": "paraphrase",
       "expect": [
         "password",
-        "scam"
+        "scam",
+        "whatsapp-stolen"
       ],
       "outcome": "found",
       "kind": "answer",
@@ -114,7 +119,9 @@
       "lang": "ar",
       "style": "paraphrase",
       "expect": [
-        "password"
+        "password",
+        "hacked",
+        "two-step"
       ],
       "outcome": "found",
       "kind": "partial",
@@ -162,6 +169,7 @@
       "lang": "en",
       "style": "cross-language",
       "expect": [
+        "hacked",
         "password"
       ],
       "outcome": "found",
@@ -186,7 +194,8 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
-        "scam"
+        "scam",
+        "phishing"
       ],
       "outcome": "found",
       "kind": "partial",
@@ -198,7 +207,9 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
-        "scam"
+        "scam",
+        "mobile-money",
+        "whatsapp-stolen"
       ],
       "outcome": "found",
       "kind": "answer",
@@ -222,7 +233,8 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
-        "scam"
+        "scam",
+        "mobile-money"
       ],
       "outcome": "found",
       "kind": "answer",
@@ -234,7 +246,8 @@
       "lang": "fr",
       "style": "local",
       "expect": [
-        "scam"
+        "scam",
+        "mobile-money"
       ],
       "outcome": "missed",
       "kind": "unknown",
@@ -306,7 +319,8 @@
       "lang": "ar",
       "style": "local",
       "expect": [
-        "scam"
+        "scam",
+        "mobile-money"
       ],
       "outcome": "missed",
       "kind": "unknown",
@@ -342,7 +356,8 @@
       "lang": "en",
       "style": "direct",
       "expect": [
-        "scam"
+        "scam",
+        "mobile-money"
       ],
       "outcome": "found",
       "kind": "answer",
@@ -810,6 +825,589 @@
       "kind": "unknown",
       "docId": null,
       "confidence": 0.3333333333333333
+    },
+    {
+      "q": "comment activer la validation en deux étapes",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "two-step"
+      ],
+      "outcome": "pending",
+      "kind": "answer",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.875
+    },
+    {
+      "q": "c'est quoi l'authentification à deux facteurs",
+      "lang": "fr",
+      "style": "synonym",
+      "expect": [
+        "two-step"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "كيف أفعل التحقق بخطوتين",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "two-step"
+      ],
+      "outcome": "pending",
+      "kind": "answer",
+      "docId": "kalimat-sir-ar",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "Facebook me dit que quelqu'un s'est connecté à mon compte, je fais quoi ?",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "hacked",
+        "two-step"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "je n'arrive plus à me connecter, mon mot de passe a été changé",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "hacked"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "حسابي في فيسبوك تمت سرقته كيف أسترجعه",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "hacked"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2
+    },
+    {
+      "q": "j'ai reçu un lien bizarre, est-ce que je clique ?",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "phishing"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "comment savoir si un site est faux",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "phishing"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "وصلني رابط غريب في رسالة هل أفتحه",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "phishing"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2
+    },
+    {
+      "q": "on me propose un travail mais il faut payer des frais de dossier",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "jobs"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.16666666666666666
+    },
+    {
+      "q": "offre d'emploi au Canada sur WhatsApp, c'est sérieux ?",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "jobs"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2
+    },
+    {
+      "q": "عرض عمل يطلب مني دفع رسوم",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "jobs"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "un vendeur sur Facebook veut que je paie avant de voir le téléphone",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "sellers"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2857142857142857
+    },
+    {
+      "q": "comment acheter en ligne sans se faire arnaquer",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "sellers",
+        "scam"
+      ],
+      "outcome": "missed",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "بائع على فيسبوك يطلب الدفع مسبقا",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "sellers"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3
+    },
+    {
+      "q": "mon cousin m'écrit d'un nouveau numéro et demande de l'argent urgent",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "relative"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.35714285714285715
+    },
+    {
+      "q": "رسالة من رقم جديد يقول إنه أخي ويطلب مالا",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "relative"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "comment utiliser Bankily sans risque",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "mobile-money"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "est-ce que je peux donner mon code PIN à l'agent",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "mobile-money",
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "كيف أحمي حسابي في بنكيلي",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "mobile-money"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "j'ai envoyé de l'argent au mauvais numéro",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "wrong-number"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "j'ai fait une erreur de numéro en envoyant sur Masrvi",
+      "lang": "fr",
+      "style": "local",
+      "expect": [
+        "wrong-number"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "أرسلت مالا إلى رقم خطأ",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "wrong-number"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "ihtiyal-ar",
+      "confidence": 0.375
+    },
+    {
+      "q": "quelqu'un dit qu'il m'a envoyé de l'argent par erreur et veut que je le renvoie",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "wrong-number",
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.375
+    },
+    {
+      "q": "on m'a volé mon WhatsApp",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "whatsapp-stolen"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "un ami me demande le code à 6 chiffres que j'ai reçu",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "whatsapp-stolen"
+      ],
+      "outcome": "pending",
+      "kind": "answer",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.6
+    },
+    {
+      "q": "سرق مني حساب واتساب",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "whatsapp-stolen"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "comment savoir si une information sur WhatsApp est vraie",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "fake-news"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "un audio circule qui dit qu'il faut le partager à tous",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "fake-news"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.16666666666666666
+    },
+    {
+      "q": "كيف أعرف أن الخبر كاذب",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "fake-news"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "j'ai perdu mon téléphone",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "lost-phone"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "donnees-personnelles-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "on m'a volé mon portable, comment bloquer la puce",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "lost-phone"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.125
+    },
+    {
+      "q": "ضاع هاتفي ماذا أفعل",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "lost-phone"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.16666666666666666
+    },
+    {
+      "q": "mon téléphone dit mémoire pleine",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "storage"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "comment libérer de l'espace sur mon téléphone",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "storage"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "الهاتف ممتلئ ولا يوجد مساحة",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "storage"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2
+    },
+    {
+      "q": "est-ce dangereux d'utiliser le wifi gratuit du café",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "wifi"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2
+    },
+    {
+      "q": "هل الواي فاي العام آمن",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "wifi"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "tawfir-baqa-ar",
+      "confidence": 0.5
+    },
+    {
+      "q": "ma mère a 70 ans, comment la protéger des arnaques",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "elderly"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2
+    },
+    {
+      "q": "mon père âgé a donné son code au téléphone",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "elderly",
+        "scam"
+      ],
+      "outcome": "missed",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3
+    },
+    {
+      "q": "كيف أحمي والدي الكبير في السن من الاحتيال",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "elderly"
+      ],
+      "outcome": "pending",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.2
+    },
+    {
+      "q": "à quel âge donner un téléphone à mon enfant",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "children"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "economiser-donnees-fr",
+      "confidence": 0.375
+    },
+    {
+      "q": "mon fils passe trop de temps sur le téléphone",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "children"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.4
+    },
+    {
+      "q": "كيف أراقب استعمال طفلي للهاتف",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "children"
+      ],
+      "outcome": "pending",
+      "kind": "partial",
+      "docId": "tawfir-baqa-ar",
+      "confidence": 0.375
+    },
+    {
+      "q": "comment ouvrir un compte bancaire",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "combien coûte un transfert Bankily",
+      "lang": "fr",
+      "style": "out of scope (official fee)",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "quel est le numéro du service client Mauritel",
+      "lang": "fr",
+      "style": "out of scope (official number)",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "comment réparer mon téléphone tombé dans l'eau",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "ما هي أفضل وظيفة في موريتانيا",
+      "lang": "ar",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
     }
   ]
 }

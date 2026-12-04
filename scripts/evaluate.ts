@@ -7,6 +7,8 @@
  *   wrong    in scope, answered from an unrelated document (the worst case)
  *   refused  out of scope, Dalil said "I don't know" (correct)
  *   overreach out of scope, Dalil showed a document anyway
+ *   pending  its topic has no document yet (questions are written before the
+ *            documents); not scored until the documents exist
  */
 import type { AnswerKind, Lang } from '../src/domain/types.ts';
 
@@ -22,7 +24,7 @@ export interface EvalSet {
   questions: EvalQuestion[];
 }
 
-export type Outcome = 'found' | 'missed' | 'wrong' | 'refused' | 'overreach';
+export type Outcome = 'found' | 'missed' | 'wrong' | 'refused' | 'overreach' | 'pending';
 
 export interface EvalRow {
   q: string;
@@ -45,14 +47,22 @@ export interface EvalSummary {
   wrong: number;
   refused: number;
   overreach: number;
-  /** (found + refused) / total */
+  /** Not scored yet: no document for the expected topic. */
+  pending: number;
+  /** (found + refused) / total, pending questions excluded */
   score: number;
 }
 
 type Ask = (q: string, lang: Lang) => Promise<{ kind: AnswerKind; best: { docId: string } | null; confidence: number }>;
 
-export async function evaluate(set: EvalSet, ask: Ask): Promise<{ rows: EvalRow[]; summary: EvalSummary }> {
+/** `docs`: the documents that exist; a topic none of whose documents exist is pending. */
+export async function evaluate(
+  set: EvalSet,
+  ask: Ask,
+  docs?: ReadonlySet<string>,
+): Promise<{ rows: EvalRow[]; summary: EvalSummary }> {
   const rows: EvalRow[] = [];
+  const written = (topic: string) => !docs || set.topics[topic].some((id) => docs.has(id));
   for (const item of set.questions) {
     const expect = item.expect === null ? null : [item.expect].flat();
     for (const topic of expect ?? []) {
@@ -62,7 +72,8 @@ export async function evaluate(set: EvalSet, ask: Ask): Promise<{ rows: EvalRow[
     const docId = answer.best?.docId ?? null;
     const shown = answer.kind !== 'unknown';
     let outcome: Outcome;
-    if (expect === null) outcome = shown ? 'overreach' : 'refused';
+    if (expect !== null && !expect.some(written)) outcome = 'pending';
+    else if (expect === null) outcome = shown ? 'overreach' : 'refused';
     else if (!shown) outcome = 'missed';
     else outcome = expect.some((t) => set.topics[t].includes(docId ?? '')) ? 'found' : 'wrong';
     rows.push({ q: item.q, lang: item.lang, style: item.style, expect, outcome, kind: answer.kind, docId, confidence: answer.confidence });
@@ -70,11 +81,13 @@ export async function evaluate(set: EvalSet, ask: Ask): Promise<{ rows: EvalRow[
   const count = (o: Outcome) => rows.filter((r) => r.outcome === o).length;
   const found = count('found');
   const refused = count('refused');
+  const pending = count('pending');
+  const scored = rows.length - pending;
   return {
     rows,
     summary: {
-      total: rows.length,
-      inScope: rows.filter((r) => r.expect).length,
+      total: scored,
+      inScope: rows.filter((r) => r.expect && r.outcome !== 'pending').length,
       outOfScope: rows.filter((r) => !r.expect).length,
       found,
       strong: rows.filter((r) => r.outcome === 'found' && r.kind === 'answer').length,
@@ -82,7 +95,8 @@ export async function evaluate(set: EvalSet, ask: Ask): Promise<{ rows: EvalRow[
       wrong: count('wrong'),
       refused,
       overreach: count('overreach'),
-      score: rows.length ? (found + refused) / rows.length : 0,
+      pending,
+      score: scored ? (found + refused) / scored : 0,
     },
   };
 }
