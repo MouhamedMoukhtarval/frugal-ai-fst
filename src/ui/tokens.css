@@ -3,55 +3,57 @@
  * A host app restyles the assistant by overriding these custom properties
  * on <dalil-assistant>.
  *
- * Direction "Nuit étoilée": "dalil" means guide, and desert travellers find
- * their way by the stars. Dark-first night sky drawn with CSS gradients (a
- * tiled star field, a horizon glow), solid surfaces (no blur: no GPU cost on
- * cheap phones), starlight text and one gold accent. Each answer lights a
- * star of the home-screen constellation. Light mode is "Aube" (dawn), for
- * reading in full sun. The horizon glow follows the device's clock
- * (data-sky = dawn | day | dusk | night). Fonts are the device's own.
+ * Direction "Mémoire 2046": Dalil is the guide of the national-subject
+ * museum, so it wears the museum's look: near-black galleries, warm
+ * off-white text, a single amber accent, pill-shaped controls, hairline
+ * borders, and two soft glows (amber and blue) behind the conversation.
+ * Fonts: the museum's Inter / Cairo / JetBrains Mono when the host page
+ * provides them (--font-inter, --font-cairo, --font-jb inherit into the
+ * Shadow DOM); otherwise the device's own fonts (0 bytes downloaded).
+ * Surfaces are solid (no blur: no GPU cost on cheap phones). Light mode
+ * ("Aube") is for standalone use in full sun; a host sets theme="dark"
+ * to keep its dark galleries.
  *
- * Layers: palette primitives (--dl-p-*), sky (--dl-sky-*, --dl-star*,
- * --dl-horizon), then semantic roles (--dl-*). Components use roles only.
+ * Layers: palette primitives (--dl-p-*), backdrop (--dl-sky-*, --dl-horizon*),
+ * then semantic roles (--dl-*). Components use roles only.
  */
 :host {
   /* Palette primitives */
-  --dl-p-night-950: #0b1026;
-  --dl-p-night-900: #10163a;
-  --dl-p-night-850: #151b3d;
-  --dl-p-night-700: #2a3263;
-  --dl-p-night-300: #8d93b8;
-  --dl-p-night-200: #b4b6cc;
-  --dl-p-starlight: #ece8dc;
+  --dl-p-night-950: #07090d;
+  --dl-p-night-900: #0e1218;
+  --dl-p-night-850: #11161e;
+  --dl-p-night-700: #151b24;
+  --dl-p-night-300: #7d8490;
+  --dl-p-night-200: #9aa1ac;
+  --dl-p-starlight: #f1eee7;
   --dl-p-white: #ffffff;
-  --dl-p-dawn-50: #f4f5fb;
-  --dl-p-dawn-100: #e6e9f5;
-  --dl-p-ink-900: #141a3a;
-  --dl-p-ink-700: #3f4566;
-  --dl-p-gold-400: #f1c35b;
-  --dl-p-gold-500: #d9a234;
-  --dl-p-gold-800: #6e4a00;
+  --dl-p-dawn-50: #f6f3ec;
+  --dl-p-dawn-100: #ece6da;
+  --dl-p-ink-900: #15110a;
+  --dl-p-ink-700: #4a4540;
+  --dl-p-gold-400: #f0b35a;
+  --dl-p-gold-500: #c98a2e;
+  --dl-p-gold-800: #6b4300;
   --dl-p-green-300: #7fe0b2;
   --dl-p-green-700: #0b6b45;
   --dl-p-amber-300: #f7d774;
   --dl-p-red-300: #ff9b9b;
   --dl-p-red-700: #a3161f;
 
-  /* Sky (dark, default) */
+  /* Backdrop (dark, default): the museum's galleries, no stars, two soft glows */
   --dl-sky-top: var(--dl-p-night-950);
-  --dl-sky-bottom: #131a45;
-  --dl-star: rgb(236 232 220 / 0.7);
-  --dl-star-dim: rgb(236 232 220 / 0.32);
-  --dl-horizon: rgb(90 120 220 / 0.22);
+  --dl-sky-bottom: var(--dl-p-night-950);
+  --dl-horizon: rgb(194 117 31 / 0.16);
+  --dl-horizon-low: rgb(61 95 208 / 0.14);
 
   /* Semantic roles: surfaces */
   --dl-bg-canvas: var(--dl-p-night-950);
   /* Opaque: with no blur, any transparency lets scrolled text ghost under the bars. */
-  --dl-bg-float: rgb(16 22 58);
+  --dl-bg-float: var(--dl-p-night-900);
   --dl-bg-surface: var(--dl-p-night-850);
   --dl-bg-input: var(--dl-p-night-900);
-  --dl-bg-hover: rgb(236 232 220 / 0.08);
-  --dl-bg-selected: rgb(241 195 91 / 0.16);
+  --dl-bg-hover: rgb(255 255 255 / 0.06);
+  --dl-bg-selected: rgb(240 179 90 / 0.16);
   --dl-question-text: var(--dl-p-starlight);
 
   /* Text */
@@ -59,18 +61,18 @@
   --dl-text-muted: var(--dl-p-night-200);
   --dl-text-on-header: var(--dl-text);
   --dl-text-on-header-muted: var(--dl-text-muted);
-  --dl-link: #a9c8ff;
+  --dl-link: #8fb2ff;
 
   /* Lines */
-  --dl-edge: rgb(236 232 220 / 0.14);
-  --dl-border: rgb(236 232 220 / 0.16);
+  --dl-edge: rgb(255 255 255 / 0.09);
+  --dl-border: rgb(255 255 255 / 0.14);
   --dl-border-strong: var(--dl-p-night-200);
   --dl-border-on-header: var(--dl-edge);
 
   /* Actions and states */
   --dl-gold: var(--dl-p-gold-400);
   --dl-action-bg: var(--dl-p-gold-400);
-  --dl-action-bg-hover: #f6d17f;
+  --dl-action-bg-hover: #ffc673;
   --dl-action-text: var(--dl-p-night-950);
   --dl-ok: var(--dl-p-green-300);
   --dl-ok-bg: #12392b;
@@ -80,12 +82,12 @@
   --dl-warn-text: var(--dl-p-amber-300);
   --dl-danger: var(--dl-p-red-300);
   --dl-danger-bg: #3d1a22;
-  --dl-neutral-bg: rgb(236 232 220 / 0.1);
-  --dl-neutral-text: #dfe0ec;
-  /* Imagined exhibits ("souvenirs du futur"): a dreamy violet, with a dashed edge so it reads without colour. */
-  --dl-fiction-bg: rgb(176 160 255 / 0.12);
-  --dl-fiction-text: #cdc2ff;
-  --dl-fiction-edge: rgb(205 194 255 / 0.55);
+  --dl-neutral-bg: rgb(255 255 255 / 0.08);
+  --dl-neutral-text: #e2e4e9;
+  /* Imagined exhibits ("souvenirs du futur"): the museum's future blue, with a dashed edge so it reads without colour. */
+  --dl-fiction-bg: rgb(143 178 255 / 0.1);
+  --dl-fiction-text: #8fb2ff;
+  --dl-fiction-edge: rgb(143 178 255 / 0.5);
   --dl-focus: var(--dl-p-gold-400);
   --dl-focus-on-header: var(--dl-focus);
 
@@ -96,30 +98,30 @@
 
   /* Constellation (home screen) */
   --dl-const-star: var(--dl-p-gold-400);
-  --dl-const-off: rgb(236 232 220 / 0.28);
-  --dl-const-line: rgb(241 195 91 / 0.55);
-  --dl-const-glow: rgb(241 195 91 / 0.35);
+  --dl-const-off: rgb(241 238 231 / 0.28);
+  --dl-const-line: rgb(240 179 90 / 0.55);
+  --dl-const-glow: rgb(240 179 90 / 0.35);
 
   /* Eco-receipt and sheets */
-  --dl-bg-receipt: rgb(236 232 220 / 0.06);
+  --dl-bg-receipt: rgb(255 255 255 / 0.04);
   --dl-bg-ticket: var(--dl-p-night-850);
-  --dl-bg-header-hover: rgb(236 232 220 / 0.1);
-  --dl-backdrop: rgb(4 6 18 / 0.7);
-  --dl-leader: rgb(236 232 220 / 0.25);
+  --dl-bg-header-hover: rgb(255 255 255 / 0.06);
+  --dl-backdrop: rgb(0 0 0 / 0.6);
+  --dl-leader: rgb(255 255 255 / 0.2);
   --dl-tear: 6px;
   --dl-ticket-width: 26rem;
 
-  /* Elevation: night has no glossy shadows, only depth */
-  --dl-shadow: 0 10px 30px -16px rgb(0 0 0 / 0.8);
-  --dl-shadow-ticket: 0 24px 48px -16px rgb(0 0 0 / 0.8);
+  /* Elevation: deep, soft shadows like the museum's panels */
+  --dl-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6);
+  --dl-shadow-ticket: 0 40px 100px -20px rgb(0 0 0 / 0.7);
 
-  /* Type: system stacks (0 bytes); a serif for questions and titles, Arabic gets Naskh */
-  --dl-font-latin: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial,
-    sans-serif;
-  --dl-font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', 'Book Antiqua', Georgia,
-    serif;
-  --dl-font-arabic: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Segoe UI', 'Geeza Pro', 'Arabic Typesetting',
+  /* Type: the museum's fonts when the host loads them, else system stacks (0 bytes) */
+  --dl-font-latin: var(--font-inter, system-ui), -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+    'Helvetica Neue', Arial, sans-serif;
+  --dl-font-display: var(--dl-font-latin);
+  --dl-font-arabic: var(--font-cairo, 'Noto Sans Arabic'), 'Noto Naskh Arabic', 'Segoe UI', 'Geeza Pro',
     Tahoma, sans-serif;
+  --dl-font-mono: var(--font-jb, ui-monospace), 'SFMono-Regular', Menlo, Consolas, monospace;
   --dl-font-body: var(--dl-font-latin);
   --dl-font-heading: var(--dl-font-display);
   /* One scale drives every text size (Affichage > Taille du texte). */
@@ -138,9 +140,9 @@
   --dl-leading-arabic: 1.8;
   --dl-weight-light: 300;
   --dl-weight-regular: 400;
-  --dl-weight-medium: 550;
-  --dl-weight-bold: 680;
-  --dl-tracking-tight: -0.01em;
+  --dl-weight-medium: 500;
+  --dl-weight-bold: 600;
+  --dl-tracking-tight: -0.03em;
 
   /* Space (4px base) */
   --dl-space-1: 0.25rem;
@@ -154,8 +156,8 @@
   /* Radius: by hierarchy */
   --dl-radius-small: 0.5rem;
   --dl-radius-control: 0.75rem;
-  --dl-radius-card: 1.25rem;
-  --dl-radius-float: 1.25rem;
+  --dl-radius-card: 1.375rem;
+  --dl-radius-float: 1.375rem;
   --dl-radius-prompt: 999px;
   --dl-radius-pill: 999px;
 
@@ -182,8 +184,8 @@
   --dl-swatch-dark: var(--dl-p-night-950);
 
   /* Motion */
-  --dl-duration: 180ms;
-  --dl-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dl-duration: 250ms;
+  --dl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :host([data-text-size='large']) {
@@ -200,44 +202,44 @@
   --dl-leading-body: var(--dl-leading-arabic);
 }
 
-/* ---------- The horizon follows the clock ---------- */
-:host([data-sky='dawn']) {
-  --dl-horizon: rgb(240 140 150 / 0.24);
+/* ---------- The glow follows the clock: amber by day, the museum's blue at night ---------- */
+:host([data-sky='dawn']),
+:host([data-sky='dusk']) {
+  --dl-horizon: rgb(224 121 47 / 0.18);
 }
 
 :host([data-sky='day']) {
-  --dl-horizon: rgb(110 170 240 / 0.22);
+  --dl-horizon: rgb(240 179 90 / 0.14);
 }
 
-:host([data-sky='dusk']) {
-  --dl-horizon: rgb(240 150 80 / 0.24);
+:host([data-sky='night']) {
+  --dl-horizon: rgb(61 95 208 / 0.18);
 }
 
-/* ---------- "Aube": light mode, for reading in full sun ---------- */
+/* ---------- "Aube": light mode, for reading in full sun (standalone; a host can pin theme="dark") ---------- */
 @media (prefers-color-scheme: light) {
-  :host {
+  :host(:not([theme='dark'])) {
     --dl-sky-top: var(--dl-p-dawn-100);
     --dl-sky-bottom: var(--dl-p-dawn-50);
-    --dl-star: rgb(20 26 58 / 0.32);
-    --dl-star-dim: rgb(20 26 58 / 0.16);
-    --dl-horizon: rgb(241 195 91 / 0.25);
+    --dl-horizon: rgb(240 179 90 / 0.22);
+    --dl-horizon-low: rgb(61 95 208 / 0.1);
 
     --dl-bg-canvas: var(--dl-p-dawn-50);
-    --dl-bg-float: rgb(244 245 251);
+    --dl-bg-float: var(--dl-p-dawn-50);
     --dl-bg-surface: var(--dl-p-white);
     --dl-bg-input: var(--dl-p-white);
-    --dl-bg-hover: rgb(20 26 58 / 0.06);
+    --dl-bg-hover: rgb(21 17 10 / 0.06);
     --dl-bg-selected: rgb(217 162 52 / 0.2);
     --dl-question-text: var(--dl-p-ink-900);
     --dl-text: var(--dl-p-ink-900);
     --dl-text-muted: var(--dl-p-ink-700);
     --dl-link: #1f4f8a;
-    --dl-edge: rgb(20 26 58 / 0.14);
-    --dl-border: rgb(20 26 58 / 0.14);
+    --dl-edge: rgb(21 17 10 / 0.14);
+    --dl-border: rgb(21 17 10 / 0.14);
     --dl-border-strong: var(--dl-p-ink-700);
     --dl-gold: var(--dl-p-gold-500);
     --dl-action-bg: var(--dl-p-ink-900);
-    --dl-action-bg-hover: #262e5c;
+    --dl-action-bg-hover: #2b2416;
     --dl-action-text: var(--dl-p-gold-400);
     --dl-ok: #2fbf7f;
     --dl-ok-bg: #dcf3e8;
@@ -247,26 +249,26 @@
     --dl-warn-text: var(--dl-p-gold-800);
     --dl-danger: var(--dl-p-red-700);
     --dl-danger-bg: #fdeaea;
-    --dl-neutral-bg: rgb(20 26 58 / 0.07);
+    --dl-neutral-bg: rgb(21 17 10 / 0.07);
     --dl-neutral-text: var(--dl-p-ink-700);
-    --dl-fiction-bg: #efebff;
-    --dl-fiction-text: #4a3a99;
-    --dl-fiction-edge: #8b7ad6;
+    --dl-fiction-bg: #e9efff;
+    --dl-fiction-text: #24448f;
+    --dl-fiction-edge: #6f8fd6;
     --dl-focus: var(--dl-p-ink-900);
     --dl-brand-accent: var(--dl-p-gold-800);
     --dl-avatar-bg: var(--dl-p-ink-900);
     --dl-avatar-ink: var(--dl-p-gold-400);
     --dl-const-star: var(--dl-p-gold-800);
-    --dl-const-off: rgb(20 26 58 / 0.25);
+    --dl-const-off: rgb(21 17 10 / 0.25);
     --dl-const-line: rgb(110 74 0 / 0.5);
     --dl-const-glow: rgb(217 162 52 / 0.35);
-    --dl-bg-receipt: rgb(20 26 58 / 0.04);
+    --dl-bg-receipt: rgb(21 17 10 / 0.04);
     --dl-bg-ticket: var(--dl-p-white);
-    --dl-bg-header-hover: rgb(20 26 58 / 0.06);
-    --dl-backdrop: rgb(20 26 58 / 0.45);
-    --dl-leader: rgb(20 26 58 / 0.25);
-    --dl-shadow: 0 10px 30px -18px rgb(20 26 58 / 0.35);
-    --dl-shadow-ticket: 0 24px 48px -16px rgb(20 26 58 / 0.45);
+    --dl-bg-header-hover: rgb(21 17 10 / 0.06);
+    --dl-backdrop: rgb(21 17 10 / 0.45);
+    --dl-leader: rgb(21 17 10 / 0.25);
+    --dl-shadow: 0 10px 30px -18px rgb(21 17 10 / 0.35);
+    --dl-shadow-ticket: 0 24px 48px -16px rgb(21 17 10 / 0.45);
     --dl-swatch-dark: var(--dl-p-ink-900);
   }
 }
@@ -282,9 +284,8 @@
 :host([data-contrast='high']) {
   --dl-sky-top: var(--dl-p-night-950);
   --dl-sky-bottom: var(--dl-p-night-950);
-  --dl-star: transparent;
-  --dl-star-dim: transparent;
   --dl-horizon: transparent;
+  --dl-horizon-low: transparent;
   --dl-bg-canvas: var(--dl-p-night-950);
   --dl-bg-float: var(--dl-p-night-950);
   --dl-bg-surface: var(--dl-p-night-950);
@@ -304,14 +305,14 @@
   --dl-neutral-bg: var(--dl-p-night-950);
   --dl-neutral-text: var(--dl-p-white);
   --dl-fiction-bg: var(--dl-p-night-950);
-  --dl-fiction-text: #e2dbff;
-  --dl-fiction-edge: #e2dbff;
+  --dl-fiction-text: #c9d8ff;
+  --dl-fiction-edge: #c9d8ff;
   --dl-shadow: none;
   --dl-border-width: 2px;
 }
 
 @media (prefers-color-scheme: light) {
-  :host([data-contrast='high']) {
+  :host([data-contrast='high']:not([theme='dark'])) {
     --dl-sky-top: var(--dl-p-white);
     --dl-sky-bottom: var(--dl-p-white);
     --dl-bg-canvas: var(--dl-p-white);
@@ -333,8 +334,8 @@
     --dl-neutral-bg: var(--dl-p-white);
     --dl-neutral-text: var(--dl-p-ink-900);
     --dl-fiction-bg: var(--dl-p-white);
-    --dl-fiction-text: #2e2170;
-    --dl-fiction-edge: #2e2170;
+    --dl-fiction-text: #13285c;
+    --dl-fiction-edge: #13285c;
     --dl-const-star: var(--dl-p-ink-900);
     --dl-const-line: var(--dl-p-ink-900);
   }

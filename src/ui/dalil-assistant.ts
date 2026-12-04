@@ -3,7 +3,7 @@ import { BENCHMARK_RUNS, type AssistantState, type AssistantStore, type Turn } f
 import { measurementReport, type RuntimeSnapshot } from '../domain/measures.ts';
 import { canSpeak } from '../domain/speech.ts';
 import { constellation, litStars, STARS } from './constellation.ts';
-import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
+import { isLang, LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
 import styles from './assistant.css?inline';
 import { h, icon, keepTogether, logo } from './dom.ts';
 import { dirOf, formatCount, formatSize, STRINGS, type Strings } from './i18n.ts';
@@ -215,6 +215,7 @@ export class DalilAssistant extends HTMLElement {
     this.#unsubscribe?.();
     this.#store = store;
     store.setRoom(this.getAttribute('room'));
+    this.#followHostLang();
     if (this.isConnected) this.#unsubscribe = store.subscribe((s) => this.#render(s));
   }
 
@@ -246,12 +247,23 @@ export class DalilAssistant extends HTMLElement {
 
   /** `sky` can change at any time (host app, or ?sky= in the standalone demo). */
   static get observedAttributes(): string[] {
-    return ['sky', 'room'];
+    return ['sky', 'room', 'lang'];
   }
 
   attributeChangedCallback(name: string): void {
     if (name === 'sky' && this.isConnected) this.#updateSky();
     if (name === 'room') this.#store?.setRoom(this.getAttribute('room'));
+    if (name === 'lang') this.#followHostLang();
+  }
+
+  /**
+   * A host that sets `lang` (e.g. the museum's language switch) leads; the
+   * element also writes `lang` itself when the visitor picks a language
+   * inside Dalil, which is then already the store's language (no loop).
+   */
+  #followHostLang(): void {
+    const base = this.getAttribute('lang')?.slice(0, 2).toLowerCase();
+    if (this.#store && isLang(base) && base !== this.#store.state.lang) this.#store.setLang(base);
   }
 
   connectedCallback(): void {

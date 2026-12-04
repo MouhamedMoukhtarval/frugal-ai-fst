@@ -1,13 +1,9 @@
 /* Component styles: semantic tokens only, logical properties for RTL. */
 :host {
-  /* Night sky: four tiled star layers (hundreds of stars for four gradients), a horizon glow, the sky. */
-  --dl-starfield:
-    radial-gradient(1px 1px at 23px 31px, var(--dl-star) 50%, transparent 51%) 0 0 / 97px 83px,
-    radial-gradient(1px 1px at 47px 59px, var(--dl-star-dim) 50%, transparent 51%) 0 0 / 61px 71px,
-    radial-gradient(1px 1px at 11px 17px, var(--dl-star-dim) 50%, transparent 51%) 0 0 / 43px 53px,
-    radial-gradient(1.5px 1.5px at 41px 52px, var(--dl-star) 50%, transparent 51%) 0 0 / 149px 131px;
+  /* The museum's backdrop: two soft glows (amber high, blue low) over the gallery's black. */
   --dl-scenery:
-    radial-gradient(120% 45% at 50% 100%, var(--dl-horizon), transparent 70%),
+    radial-gradient(70% 45% at 85% 0%, var(--dl-horizon), transparent 70%),
+    radial-gradient(60% 40% at 10% 100%, var(--dl-horizon-low), transparent 70%),
     linear-gradient(to bottom, var(--dl-sky-top), var(--dl-sky-bottom));
   /* Torn-paper edges for receipts: zigzag cut with a mask. */
   --dl-tear-bottom: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dl-tear)) 100% repeat-x;
@@ -20,6 +16,10 @@
   color: var(--dl-text);
   background: var(--dl-bg-canvas);
   color-scheme: light dark;
+}
+
+:host([theme='dark']) {
+  color-scheme: dark;
 }
 
 
@@ -74,19 +74,9 @@ button {
   grid-area: stack;
 }
 
-/* The stars: thickest at the top of the sky, fading out where text is read. */
+/* Anchor for the absolutely placed layers. */
 .shell {
   position: relative;
-}
-
-.shell::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--dl-starfield);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 55%);
-  mask-image: linear-gradient(to bottom, #000, transparent 55%);
 }
 
 /* ---------- Header: a flush night bar (solid: no blur, no GPU cost) ---------- */
