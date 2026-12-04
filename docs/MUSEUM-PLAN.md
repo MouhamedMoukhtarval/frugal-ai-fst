@@ -34,7 +34,7 @@ The existing 59 documents become the room **« Le téléphone qui a changé l'Af
 ## Steps
 
 1. ✅ **Content model** (done 2026-12-04): `room`, `year`, `kind` in the parser and the pack; `rooms.json`; the "imagined" label on answers; tests. The existing documents get `room: telephone-afrique`, `kind: guide`.
-2. **Exhibits** (proposal ready: [EXHIBITS-PROPOSAL.md](EXHIBITS-PROPOSAL.md)): agree on the list of rooms and exhibits with the museum team; write the real ones (2006–2026) with checked sources, and the imagined ones (2027–2046) as the team decides; eval questions first, as before.
+2. ✅ **Exhibits** (cards written 2026-12-04 for the proposed list, [EXHIBITS-PROPOSAL.md](EXHIBITS-PROPOSAL.md); the museum team can still cut or add): agree on the list of rooms and exhibits with the museum team; write the real ones (2006–2026) with checked sources, and the imagined ones (2027–2046) as the team decides; eval questions first, as before.
 3. ✅ **Host API** (done 2026-12-04): `room` attribute, `show()`, the richer event; update INTEGRATION.md and the demo page.
 4. **Integration with the museum app:** the snippet for their stack, offline caching on their side, a joint test on a low-end phone.
 

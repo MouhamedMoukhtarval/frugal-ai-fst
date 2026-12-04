@@ -1,13 +1,49 @@
 {
   "rooms": [
     {
+      "id": "sante",
+      "title": {
+        "fr": "Santé : vaincre les maladies",
+        "ar": "الصحة: الانتصار على الأمراض",
+        "en": "Health: beating diseases"
+      },
+      "order": 1
+    },
+    {
+      "id": "climat",
+      "title": {
+        "fr": "Climat et énergie : réparer la planète",
+        "ar": "المناخ والطاقة: إصلاح الكوكب",
+        "en": "Climate and energy: repairing the planet"
+      },
+      "order": 2
+    },
+    {
+      "id": "espace",
+      "title": {
+        "fr": "Espace et grandes découvertes",
+        "ar": "الفضاء والاكتشافات الكبرى",
+        "en": "Space and great discoveries"
+      },
+      "order": 3
+    },
+    {
       "id": "telephone-afrique",
       "title": {
         "fr": "Le téléphone qui a changé l'Afrique",
         "ar": "الهاتف الذي غير أفريقيا",
         "en": "The phone that changed Africa"
       },
-      "order": 1
+      "order": 4
+    },
+    {
+      "id": "ia-savoir",
+      "title": {
+        "fr": "Intelligence artificielle et savoir pour tous",
+        "ar": "الذكاء الاصطناعي والمعرفة للجميع",
+        "en": "AI and knowledge for everyone"
+      },
+      "order": 5
     }
   ]
 }

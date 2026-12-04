@@ -41,7 +41,7 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 | App JavaScript (incl. CSS, 3 languages) | 125.2 KB (39.6 KB gzip) |
 | App shell cached by the service worker | 129 KB |
 | Embed script for the host app (`dalil.js`) | 121.5 KB (38.6 KB gzip) |
-| Documents (59 docs) + manifest (49 synonyms, rooms) | 154.9 KB + 13.5 KB |
+| Documents (127: 68 museum cards + 59 guides) + manifest (49 synonyms, 5 rooms) | 287.6 KB + 25.1 KB (≈ 96 KB + 7 KB compressed, downloaded once) |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
@@ -215,7 +215,7 @@ public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fi
 
 ## Answer quality: measured, not guessed
 
-`npm run eval` asks the real engine every question of [`content/eval/questions.json`](content/eval/questions.json): 149 questions in French, Arabic and English, written the way people ask (direct, paraphrase, abbreviation, loanword, typo, another language than the documents) including 25 that Dalil must **refuse** (out of scope, some sharing words with the documents). Each one ends as *found*, *missed*, *wrong* (answered from an unrelated document), *refused* or *overreach* (showed a document for an out-of-scope question). Details go to [`docs/measurements/eval.json`](docs/measurements/eval.json); a test keeps the score from getting worse.
+`npm run eval` asks the real engine every question of [`content/eval/questions.json`](content/eval/questions.json): 206 questions in French, Arabic and English, written the way people ask (direct, paraphrase, abbreviation, loanword, typo, another language than the documents) including 30 that Dalil must **refuse** (out of scope, some sharing words with the documents). Each one ends as *found*, *missed*, *wrong* (answered from an unrelated document), *refused* or *overreach* (showed a document for an out-of-scope question). Details go to [`docs/measurements/eval.json`](docs/measurements/eval.json); a test keeps the score from getting worse.
 
 | Engine | Score | Found (in scope) | Wrong | Refused (out of scope) |
 |---|---|---|---|---|
@@ -224,7 +224,8 @@ public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fi
 | + section ranking, headings in users' words | 93 % (64/69) | 51/54 | 1 | 13/15 |
 | Phase 1 content (41 documents), 49 new questions | 86 % (102/118) | 89/98 | 5 | 13/20 |
 | + equivalents weigh half the user's own words, tags in users' words | 94 % (111/118) | 98/98 | 0 | 13/20 |
-| Phase 2 content (59 documents), 31 new questions | **93 % (138/149)** | **124/124** | **0** | 14/25 |
+| Phase 2 content (59 documents), 31 new questions | 93 % (138/149) | 124/124 | 0 | 14/25 |
+| Museum: 68 exhibit cards, 57 new questions | **93 % (191/206)** | **176/176** | **0** | 15/30 |
 
 The questions were written before tuning, and synonyms that only helped the test (associations such as "prix" → "cadeau") were removed: they would mislead on "le prix du pain". Remaining misses are listed by `npm run eval`.
 

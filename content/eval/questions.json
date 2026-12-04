@@ -117,6 +117,142 @@
     "listen-share": [
       "ecouter-partager-fr",
       "istima-musharaka-ar"
+    ],
+    "ex-vaccin-hpv": [
+      "vaccin-hpv-fr",
+      "vaccin-hpv-ar"
+    ],
+    "ex-crispr": [
+      "crispr-fr",
+      "crispr-ar"
+    ],
+    "ex-drones-sang": [
+      "drones-sang-fr",
+      "drones-sang-ar"
+    ],
+    "ex-vaccin-ebola": [
+      "vaccin-ebola-fr",
+      "vaccin-ebola-ar"
+    ],
+    "ex-vaccins-arn": [
+      "vaccins-arn-fr",
+      "vaccins-arn-ar"
+    ],
+    "ex-vaccins-paludisme": [
+      "vaccins-paludisme-fr",
+      "vaccins-paludisme-ar"
+    ],
+    "ex-injection-vih": [
+      "injection-vih-fr",
+      "injection-vih-ar"
+    ],
+    "ex-grande-muraille-verte": [
+      "grande-muraille-verte-fr",
+      "grande-muraille-verte-ar"
+    ],
+    "ex-accord-paris": [
+      "accord-paris-fr",
+      "accord-paris-ar"
+    ],
+    "ex-noor-ouarzazate": [
+      "noor-ouarzazate-fr",
+      "noor-ouarzazate-ar"
+    ],
+    "ex-amendement-kigali": [
+      "amendement-kigali-fr",
+      "amendement-kigali-ar"
+    ],
+    "ex-boson-higgs": [
+      "boson-higgs-fr",
+      "boson-higgs-ar"
+    ],
+    "ex-philae-comete": [
+      "philae-comete-fr",
+      "philae-comete-ar"
+    ],
+    "ex-ondes-gravitationnelles": [
+      "ondes-gravitationnelles-fr",
+      "ondes-gravitationnelles-ar"
+    ],
+    "ex-fusee-reutilisable": [
+      "fusee-reutilisable-fr",
+      "fusee-reutilisable-ar"
+    ],
+    "ex-trou-noir-image": [
+      "trou-noir-image-fr",
+      "trou-noir-image-ar"
+    ],
+    "ex-helicoptere-mars": [
+      "helicoptere-mars-fr",
+      "helicoptere-mars-ar"
+    ],
+    "ex-telescope-webb": [
+      "telescope-webb-fr",
+      "telescope-webb-ar"
+    ],
+    "ex-m-pesa": [
+      "m-pesa-fr",
+      "m-pesa-ar"
+    ],
+    "ex-kiwix": [
+      "kiwix-fr",
+      "kiwix-ar"
+    ],
+    "ex-android": [
+      "android-fr",
+      "android-ar"
+    ],
+    "ex-whatsapp-histoire": [
+      "whatsapp-histoire-fr",
+      "whatsapp-histoire-ar"
+    ],
+    "ex-bankily": [
+      "bankily-fr",
+      "bankily-ar"
+    ],
+    "ex-raspberry-pi": [
+      "raspberry-pi-fr",
+      "raspberry-pi-ar"
+    ],
+    "ex-alexnet": [
+      "alexnet-fr",
+      "alexnet-ar"
+    ],
+    "ex-alphago": [
+      "alphago-fr",
+      "alphago-ar"
+    ],
+    "ex-masakhane": [
+      "masakhane-fr",
+      "masakhane-ar"
+    ],
+    "ex-alphafold": [
+      "alphafold-fr",
+      "alphafold-ar"
+    ],
+    "ex-chatgpt": [
+      "chatgpt-fr",
+      "chatgpt-ar"
+    ],
+    "ex-telephone-hassaniya-2031": [
+      "telephone-hassaniya-2031-fr",
+      "telephone-hassaniya-2031-ar"
+    ],
+    "ex-carnet-sante-2034": [
+      "carnet-sante-2034-fr",
+      "carnet-sante-2034-ar"
+    ],
+    "ex-muraille-deux-mers-2038": [
+      "muraille-deux-mers-2038-fr",
+      "muraille-deux-mers-2038-ar"
+    ],
+    "ex-satellite-sahel-2041": [
+      "satellite-sahel-2041-fr",
+      "satellite-sahel-2041-ar"
+    ],
+    "ex-ia-frugale-2044": [
+      "ia-frugale-2044-fr",
+      "ia-frugale-2044-ar"
     ]
   },
   "questions": [
@@ -1078,6 +1214,348 @@
     {
       "q": "كيف أنشر صوري في إنستغرام",
       "lang": "ar",
+      "expect": null,
+      "style": "out of scope, shares words"
+    },
+    {
+      "q": "le vaccin contre le cancer du col de l'utérus",
+      "lang": "fr",
+      "expect": "ex-vaccin-hpv",
+      "style": "paraphrase"
+    },
+    {
+      "q": "متى ظهر لقاح فيروس الورم الحليمي",
+      "lang": "ar",
+      "expect": "ex-vaccin-hpv",
+      "style": "direct"
+    },
+    {
+      "q": "c'est quoi CRISPR",
+      "lang": "fr",
+      "expect": "ex-crispr",
+      "style": "direct"
+    },
+    {
+      "q": "تعديل الجينات",
+      "lang": "ar",
+      "expect": "ex-crispr",
+      "style": "paraphrase"
+    },
+    {
+      "q": "les drones qui transportent du sang",
+      "lang": "fr",
+      "expect": "ex-drones-sang",
+      "style": "direct"
+    },
+    {
+      "q": "طائرات بدون طيار في رواندا",
+      "lang": "ar",
+      "expect": "ex-drones-sang",
+      "style": "paraphrase"
+    },
+    {
+      "q": "existe-t-il un vaccin contre Ebola",
+      "lang": "fr",
+      "expect": "ex-vaccin-ebola",
+      "style": "direct"
+    },
+    {
+      "q": "لقاح إيبولا",
+      "lang": "ar",
+      "expect": "ex-vaccin-ebola",
+      "style": "direct"
+    },
+    {
+      "q": "comment marchent les vaccins à ARN messager",
+      "lang": "fr",
+      "expect": "ex-vaccins-arn",
+      "style": "direct"
+    },
+    {
+      "q": "لقاحات كورونا",
+      "lang": "ar",
+      "expect": "ex-vaccins-arn",
+      "style": "paraphrase"
+    },
+    {
+      "q": "vaccin contre le paludisme",
+      "lang": "fr",
+      "expect": "ex-vaccins-paludisme",
+      "style": "direct"
+    },
+    {
+      "q": "هل يوجد لقاح ضد الملاريا",
+      "lang": "ar",
+      "expect": "ex-vaccins-paludisme",
+      "style": "direct"
+    },
+    {
+      "q": "une piqûre deux fois par an contre le sida",
+      "lang": "fr",
+      "expect": "ex-injection-vih",
+      "style": "paraphrase"
+    },
+    {
+      "q": "la grande muraille verte en Mauritanie",
+      "lang": "fr",
+      "expect": "ex-grande-muraille-verte",
+      "style": "direct"
+    },
+    {
+      "q": "السور الأخضر العظيم",
+      "lang": "ar",
+      "expect": "ex-grande-muraille-verte",
+      "style": "direct"
+    },
+    {
+      "q": "c'est quoi l'accord de Paris sur le climat",
+      "lang": "fr",
+      "expect": "ex-accord-paris",
+      "style": "direct"
+    },
+    {
+      "q": "اتفاق باريس للمناخ",
+      "lang": "ar",
+      "expect": "ex-accord-paris",
+      "style": "direct"
+    },
+    {
+      "q": "la grande centrale solaire du Maroc",
+      "lang": "fr",
+      "expect": "ex-noor-ouarzazate",
+      "style": "paraphrase"
+    },
+    {
+      "q": "محطة نور للطاقة الشمسية",
+      "lang": "ar",
+      "expect": "ex-noor-ouarzazate",
+      "style": "direct"
+    },
+    {
+      "q": "les gaz des climatiseurs et le climat",
+      "lang": "fr",
+      "expect": "ex-amendement-kigali",
+      "style": "paraphrase"
+    },
+    {
+      "q": "qu'est-ce que le boson de Higgs",
+      "lang": "fr",
+      "expect": "ex-boson-higgs",
+      "style": "direct"
+    },
+    {
+      "q": "بوزون هيغز",
+      "lang": "ar",
+      "expect": "ex-boson-higgs",
+      "style": "direct"
+    },
+    {
+      "q": "un robot s'est posé sur une comète",
+      "lang": "fr",
+      "expect": "ex-philae-comete",
+      "style": "paraphrase"
+    },
+    {
+      "q": "les ondes gravitationnelles d'Einstein",
+      "lang": "fr",
+      "expect": "ex-ondes-gravitationnelles",
+      "style": "direct"
+    },
+    {
+      "q": "موجات الجاذبية",
+      "lang": "ar",
+      "expect": "ex-ondes-gravitationnelles",
+      "style": "direct"
+    },
+    {
+      "q": "une fusée qui revient se poser",
+      "lang": "fr",
+      "expect": "ex-fusee-reutilisable",
+      "style": "direct"
+    },
+    {
+      "q": "صاروخ قابل لإعادة الاستخدام",
+      "lang": "ar",
+      "expect": "ex-fusee-reutilisable",
+      "style": "direct"
+    },
+    {
+      "q": "la première photo d'un trou noir",
+      "lang": "fr",
+      "expect": "ex-trou-noir-image",
+      "style": "direct"
+    },
+    {
+      "q": "أول صورة لثقب أسود",
+      "lang": "ar",
+      "expect": "ex-trou-noir-image",
+      "style": "direct"
+    },
+    {
+      "q": "un hélicoptère sur Mars",
+      "lang": "fr",
+      "expect": "ex-helicoptere-mars",
+      "style": "direct"
+    },
+    {
+      "q": "le télescope James Webb",
+      "lang": "fr",
+      "expect": "ex-telescope-webb",
+      "style": "direct"
+    },
+    {
+      "q": "تلسكوب جيمس ويب",
+      "lang": "ar",
+      "expect": "ex-telescope-webb",
+      "style": "direct"
+    },
+    {
+      "q": "l'histoire du mobile money au Kenya",
+      "lang": "fr",
+      "expect": "ex-m-pesa",
+      "style": "paraphrase"
+    },
+    {
+      "q": "ما هو إم بيسا",
+      "lang": "ar",
+      "expect": "ex-m-pesa",
+      "style": "direct"
+    },
+    {
+      "q": "lire Wikipédia sans internet",
+      "lang": "fr",
+      "expect": "ex-kiwix",
+      "style": "paraphrase"
+    },
+    {
+      "q": "le premier téléphone Android",
+      "lang": "fr",
+      "expect": "ex-android",
+      "style": "direct"
+    },
+    {
+      "q": "متى ظهر واتساب",
+      "lang": "ar",
+      "expect": "ex-whatsapp-histoire",
+      "style": "direct"
+    },
+    {
+      "q": "l'histoire de WhatsApp",
+      "lang": "fr",
+      "expect": "ex-whatsapp-histoire",
+      "style": "direct"
+    },
+    {
+      "q": "quand Bankily a été lancé",
+      "lang": "fr",
+      "expect": "ex-bankily",
+      "style": "direct"
+    },
+    {
+      "q": "تاريخ بنكيلي في موريتانيا",
+      "lang": "ar",
+      "expect": "ex-bankily",
+      "style": "direct"
+    },
+    {
+      "q": "un petit ordinateur pas cher pour apprendre",
+      "lang": "fr",
+      "expect": "ex-raspberry-pi",
+      "style": "paraphrase"
+    },
+    {
+      "q": "comment les machines ont appris à reconnaître les images",
+      "lang": "fr",
+      "expect": "ex-alexnet",
+      "style": "paraphrase"
+    },
+    {
+      "q": "l'ordinateur qui a battu le champion de go",
+      "lang": "fr",
+      "expect": "ex-alphago",
+      "style": "direct"
+    },
+    {
+      "q": "الذكاء الاصطناعي للغات الأفريقية",
+      "lang": "ar",
+      "expect": "ex-masakhane",
+      "style": "paraphrase"
+    },
+    {
+      "q": "AlphaFold et les protéines",
+      "lang": "fr",
+      "expect": "ex-alphafold",
+      "style": "direct"
+    },
+    {
+      "q": "c'est quoi ChatGPT",
+      "lang": "fr",
+      "expect": "ex-chatgpt",
+      "style": "direct"
+    },
+    {
+      "q": "متى ظهر شات جي بي تي",
+      "lang": "ar",
+      "expect": "ex-chatgpt",
+      "style": "direct"
+    },
+    {
+      "q": "un téléphone qui comprend le hassaniya",
+      "lang": "fr",
+      "expect": "ex-telephone-hassaniya-2031",
+      "style": "situation"
+    },
+    {
+      "q": "le carnet de vaccination dans le téléphone en 2034",
+      "lang": "fr",
+      "expect": "ex-carnet-sante-2034",
+      "style": "direct"
+    },
+    {
+      "q": "quand la muraille verte rejoindra les deux mers",
+      "lang": "fr",
+      "expect": "ex-muraille-deux-mers-2038",
+      "style": "direct"
+    },
+    {
+      "q": "قمر صناعي بناه طلاب من الساحل",
+      "lang": "ar",
+      "expect": "ex-satellite-sahel-2041",
+      "style": "direct"
+    },
+    {
+      "q": "une IA qui consomme moins qu'une ampoule",
+      "lang": "fr",
+      "expect": "ex-ia-frugale-2044",
+      "style": "direct"
+    },
+    {
+      "q": "qui a inventé l'imprimerie",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope (before 2006)"
+    },
+    {
+      "q": "combien coûte un billet pour Mars",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope, shares words"
+    },
+    {
+      "q": "qui a gagné la coupe du monde 2022",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope"
+    },
+    {
+      "q": "ما هو أفضل دواء للحمى",
+      "lang": "ar",
+      "expect": null,
+      "style": "out of scope (medical advice)"
+    },
+    {
+      "q": "comment réparer un climatiseur",
+      "lang": "fr",
       "expect": null,
       "style": "out of scope, shares words"
     }

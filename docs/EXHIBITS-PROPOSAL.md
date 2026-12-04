@@ -2,7 +2,9 @@
 
 A starting list to react to, not a decision. Every **real** exhibit below has a source link that was opened and whose date was checked on 2026-12-04. **Imagined** exhibits are ideas for the "souvenirs du futur" and are always shown labelled as imagined.
 
-How to use it: keep, cut or add exhibits, then tell us the final list. For each kept exhibit we write a short card in French and Arabic (150–250 words), test questions first, as for the other content ([CONTENT-PLAN.md](CONTENT-PLAN.md)).
+**Status (2026-12-04):** a card in French and Arabic is written for every exhibit below (68 files `content/docs/<id>-fr.md` / `-ar.md`, ids are the exhibit slugs, e.g. `bankily-fr`), with test questions written first. Cutting an exhibit = deleting its two files; adding one = two new files with `room`, `kind`, `year` (and `url` for a real one). Every card still needs the team review below.
+
+**Review checklist per card:** the facts match the linked source; the Arabic reads naturally; nothing is stated as fact that the source does not say; imagined cards stay hopeful and name no real company or person as their author.
 
 ## Rooms
 

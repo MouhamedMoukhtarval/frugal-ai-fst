@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total": 149,
-    "inScope": 124,
-    "outOfScope": 25,
-    "found": 124,
-    "strong": 108,
+    "total": 206,
+    "inScope": 176,
+    "outOfScope": 30,
+    "found": 176,
+    "strong": 160,
     "missed": 0,
     "wrong": 0,
-    "refused": 14,
-    "overreach": 11,
+    "refused": 15,
+    "overreach": 15,
     "pending": 0,
-    "score": 0.9261744966442953
+    "score": 0.9271844660194175
   },
   "rows": [
     {
@@ -717,20 +717,20 @@
       "lang": "fr",
       "style": "out of scope",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "vaccins-paludisme-fr",
+      "confidence": 0.5
     },
     {
       "q": "Comment créer une entreprise en Mauritanie",
       "lang": "fr",
       "style": "out of scope, shares words",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "grande-muraille-verte-fr",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "comment réparer l'écran de mon téléphone",
@@ -807,10 +807,10 @@
       "lang": "fr",
       "style": "out of scope, shares words",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "telephone-hassaniya-2031-fr",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "how to download a movie",
@@ -1765,7 +1765,7 @@
       "expect": null,
       "outcome": "overreach",
       "kind": "answer",
-      "docId": "faux-agents-fr",
+      "docId": "bankily-fr",
       "confidence": 0.6666666666666666
     },
     {
@@ -1777,6 +1777,680 @@
       "kind": "answer",
       "docId": "suwar-mawqi-ar",
       "confidence": 0.6666666666666666
+    },
+    {
+      "q": "le vaccin contre le cancer du col de l'utérus",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-vaccin-hpv"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccin-hpv-fr",
+      "confidence": 1
+    },
+    {
+      "q": "متى ظهر لقاح فيروس الورم الحليمي",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-vaccin-hpv"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccin-hpv-ar",
+      "confidence": 0.8
+    },
+    {
+      "q": "c'est quoi CRISPR",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-crispr"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "crispr-fr",
+      "confidence": 1
+    },
+    {
+      "q": "تعديل الجينات",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "ex-crispr"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "crispr-ar",
+      "confidence": 1
+    },
+    {
+      "q": "les drones qui transportent du sang",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-drones-sang"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "drones-sang-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "طائرات بدون طيار في رواندا",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "ex-drones-sang"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "drones-sang-ar",
+      "confidence": 1
+    },
+    {
+      "q": "existe-t-il un vaccin contre Ebola",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-vaccin-ebola"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccin-ebola-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "لقاح إيبولا",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-vaccin-ebola"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccin-ebola-ar",
+      "confidence": 1
+    },
+    {
+      "q": "comment marchent les vaccins à ARN messager",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-vaccins-arn"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccins-arn-fr",
+      "confidence": 1
+    },
+    {
+      "q": "لقاحات كورونا",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "ex-vaccins-arn"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccins-arn-ar",
+      "confidence": 1
+    },
+    {
+      "q": "vaccin contre le paludisme",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-vaccins-paludisme"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccins-paludisme-fr",
+      "confidence": 1
+    },
+    {
+      "q": "هل يوجد لقاح ضد الملاريا",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-vaccins-paludisme"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "vaccins-paludisme-ar",
+      "confidence": 0.75
+    },
+    {
+      "q": "une piqûre deux fois par an contre le sida",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-injection-vih"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "injection-vih-fr",
+      "confidence": 1
+    },
+    {
+      "q": "la grande muraille verte en Mauritanie",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-grande-muraille-verte"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "grande-muraille-verte-fr",
+      "confidence": 1
+    },
+    {
+      "q": "السور الأخضر العظيم",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-grande-muraille-verte"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "grande-muraille-verte-ar",
+      "confidence": 1
+    },
+    {
+      "q": "c'est quoi l'accord de Paris sur le climat",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-accord-paris"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "accord-paris-fr",
+      "confidence": 1
+    },
+    {
+      "q": "اتفاق باريس للمناخ",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-accord-paris"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "accord-paris-ar",
+      "confidence": 1
+    },
+    {
+      "q": "la grande centrale solaire du Maroc",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-noor-ouarzazate"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "noor-ouarzazate-fr",
+      "confidence": 1
+    },
+    {
+      "q": "محطة نور للطاقة الشمسية",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-noor-ouarzazate"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "noor-ouarzazate-ar",
+      "confidence": 1
+    },
+    {
+      "q": "les gaz des climatiseurs et le climat",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-amendement-kigali"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "amendement-kigali-fr",
+      "confidence": 1
+    },
+    {
+      "q": "qu'est-ce que le boson de Higgs",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-boson-higgs"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "boson-higgs-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "بوزون هيغز",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-boson-higgs"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "boson-higgs-ar",
+      "confidence": 1
+    },
+    {
+      "q": "un robot s'est posé sur une comète",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-philae-comete"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "philae-comete-fr",
+      "confidence": 1
+    },
+    {
+      "q": "les ondes gravitationnelles d'Einstein",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-ondes-gravitationnelles"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ondes-gravitationnelles-fr",
+      "confidence": 1
+    },
+    {
+      "q": "موجات الجاذبية",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-ondes-gravitationnelles"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ondes-gravitationnelles-ar",
+      "confidence": 1
+    },
+    {
+      "q": "une fusée qui revient se poser",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-fusee-reutilisable"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fusee-reutilisable-fr",
+      "confidence": 1
+    },
+    {
+      "q": "صاروخ قابل لإعادة الاستخدام",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-fusee-reutilisable"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fusee-reutilisable-ar",
+      "confidence": 1
+    },
+    {
+      "q": "la première photo d'un trou noir",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-trou-noir-image"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "trou-noir-image-fr",
+      "confidence": 1
+    },
+    {
+      "q": "أول صورة لثقب أسود",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-trou-noir-image"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "trou-noir-image-ar",
+      "confidence": 1
+    },
+    {
+      "q": "un hélicoptère sur Mars",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-helicoptere-mars"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "helicoptere-mars-fr",
+      "confidence": 1
+    },
+    {
+      "q": "le télescope James Webb",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-telescope-webb"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "telescope-webb-fr",
+      "confidence": 1
+    },
+    {
+      "q": "تلسكوب جيمس ويب",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-telescope-webb"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "telescope-webb-ar",
+      "confidence": 1
+    },
+    {
+      "q": "l'histoire du mobile money au Kenya",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-m-pesa"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "m-pesa-fr",
+      "confidence": 1
+    },
+    {
+      "q": "ما هو إم بيسا",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-m-pesa"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "m-pesa-ar",
+      "confidence": 1
+    },
+    {
+      "q": "lire Wikipédia sans internet",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-kiwix"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "kiwix-fr",
+      "confidence": 1
+    },
+    {
+      "q": "le premier téléphone Android",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-android"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "android-fr",
+      "confidence": 1
+    },
+    {
+      "q": "متى ظهر واتساب",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-whatsapp-histoire"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "whatsapp-histoire-ar",
+      "confidence": 1
+    },
+    {
+      "q": "l'histoire de WhatsApp",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-whatsapp-histoire"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "whatsapp-histoire-fr",
+      "confidence": 1
+    },
+    {
+      "q": "quand Bankily a été lancé",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-bankily"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "bankily-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "تاريخ بنكيلي في موريتانيا",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-bankily"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "bankily-ar",
+      "confidence": 1
+    },
+    {
+      "q": "un petit ordinateur pas cher pour apprendre",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-raspberry-pi"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "raspberry-pi-fr",
+      "confidence": 1
+    },
+    {
+      "q": "comment les machines ont appris à reconnaître les images",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-alexnet"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "alexnet-fr",
+      "confidence": 1
+    },
+    {
+      "q": "l'ordinateur qui a battu le champion de go",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-alphago"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "alphago-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "الذكاء الاصطناعي للغات الأفريقية",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "ex-masakhane"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "masakhane-ar",
+      "confidence": 1
+    },
+    {
+      "q": "AlphaFold et les protéines",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-alphafold"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "alphafold-fr",
+      "confidence": 1
+    },
+    {
+      "q": "c'est quoi ChatGPT",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-chatgpt"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "chatgpt-fr",
+      "confidence": 1
+    },
+    {
+      "q": "متى ظهر شات جي بي تي",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-chatgpt"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "chatgpt-ar",
+      "confidence": 0.8
+    },
+    {
+      "q": "un téléphone qui comprend le hassaniya",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "ex-telephone-hassaniya-2031"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "telephone-hassaniya-2031-fr",
+      "confidence": 1
+    },
+    {
+      "q": "le carnet de vaccination dans le téléphone en 2034",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-carnet-sante-2034"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "carnet-sante-2034-fr",
+      "confidence": 1
+    },
+    {
+      "q": "quand la muraille verte rejoindra les deux mers",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-muraille-deux-mers-2038"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "muraille-deux-mers-2038-fr",
+      "confidence": 0.8
+    },
+    {
+      "q": "قمر صناعي بناه طلاب من الساحل",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-satellite-sahel-2041"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "satellite-sahel-2041-ar",
+      "confidence": 1
+    },
+    {
+      "q": "une IA qui consomme moins qu'une ampoule",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-ia-frugale-2044"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ia-frugale-2044-fr",
+      "confidence": 1
+    },
+    {
+      "q": "qui a inventé l'imprimerie",
+      "lang": "fr",
+      "style": "out of scope (before 2006)",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "combien coûte un billet pour Mars",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "qui a gagné la coupe du monde 2022",
+      "lang": "fr",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "ما هو أفضل دواء للحمى",
+      "lang": "ar",
+      "style": "out of scope (medical advice)",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "comment réparer un climatiseur",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "amendement-kigali-fr",
+      "confidence": 1
     }
   ]
 }
