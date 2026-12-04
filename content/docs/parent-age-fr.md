@@ -3,6 +3,8 @@ id: parent-age-fr
 title: Protéger un parent âgé des arnaques
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: parent âgé, personne âgée, mère, père, grand-parent, arnaque, téléphone, protéger
 ---
 Les personnes âgées sont souvent visées par les escrocs : faux appels de banque ou d'opérateur, faux proches, faux gains. Quelques habitudes simples, prises ensemble, les protègent.

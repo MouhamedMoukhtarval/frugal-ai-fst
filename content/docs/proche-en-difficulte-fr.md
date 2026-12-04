@@ -3,6 +3,8 @@ id: proche-en-difficulte-fr
 title: « Un proche en difficulté » qui demande de l'argent
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: proche, famille, nouveau numéro, demande d'argent, urgence, arnaque
 ---
 Un message arrive d'un nouveau numéro : « C'est moi, ton cousin. Mon téléphone est cassé, envoie-moi de l'argent, c'est urgent. » C'est une arnaque fréquente : l'escroc se fait passer pour un membre de votre famille.

@@ -3,6 +3,8 @@ id: ecouter-partager-fr
 title: Écouter et partager une réponse de Dalil
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: écouter, lire à voix haute, voix, audio, partager, envoyer, sms, whatsapp, copier, taille du texte, réglages, dalil
 ---
 Dalil peut lire ses réponses à voix haute et vous aider à les envoyer à un proche, même sans forfait internet.

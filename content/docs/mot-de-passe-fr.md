@@ -3,6 +3,8 @@ id: mot-de-passe-fr
 title: Créer un mot de passe solide
 lang: fr
 source: Fiche pratique Dalil (contenu de démonstration)
+room: telephone-afrique
+kind: guide
 tags: sécurité, compte, mot de passe, piratage
 question: Comment créer un mot de passe solide ?
 ---

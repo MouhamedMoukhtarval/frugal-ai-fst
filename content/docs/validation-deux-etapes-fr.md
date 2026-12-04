@@ -3,6 +3,8 @@ id: validation-deux-etapes-fr
 title: Activer la validation en deux étapes
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: validation en deux étapes, authentification à deux facteurs, double authentification, sécurité, compte, code
 ---
 La validation en deux étapes ajoute un deuxième verrou à votre compte : en plus du mot de passe, il faut un code reçu sur votre téléphone. Même si quelqu'un vole votre mot de passe, il ne peut pas entrer.

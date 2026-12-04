@@ -3,6 +3,8 @@ id: telephone-perdu-fr
 title: Téléphone perdu ou volé
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: téléphone perdu, téléphone volé, portable, carte SIM, puce, bloquer, localiser, IMEI
 ---
 Un téléphone perdu, c'est aussi vos comptes, vos photos et votre argent mobile en danger. Agissez dans l'ordre.

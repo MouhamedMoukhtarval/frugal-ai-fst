@@ -81,7 +81,7 @@ describe('AskQuestion (feature 3: honest "I don\'t know")', () => {
 
 describe('MiniSearchRetriever (vocabulary equivalents)', () => {
   const doc = (id: string, title: string, text: string) =>
-    parseDoc(`---\nid: ${id}\ntitle: ${title}\nlang: fr\nsource: test\n---\n\n## ${title}\n\n${text}\n`, `${id}.md`);
+    parseDoc(`---\nid: ${id}\ntitle: ${title}\nlang: fr\nsource: test\nroom: hall\nkind: guide\n---\n\n## ${title}\n\n${text}\n`, `${id}.md`);
   const pack = buildPack([
     doc('scam', 'Un SMS suspect', 'Un message de Bankily demande votre code.'),
     doc('pay', 'Paiement mobile', 'Le paiement mobile sert à payer.'),

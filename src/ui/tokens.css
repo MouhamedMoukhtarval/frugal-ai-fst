@@ -81,6 +81,10 @@
   --dl-danger-bg: #3d1a22;
   --dl-neutral-bg: rgb(236 232 220 / 0.1);
   --dl-neutral-text: #dfe0ec;
+  /* Imagined exhibits ("souvenirs du futur"): a dreamy violet, with a dashed edge so it reads without colour. */
+  --dl-fiction-bg: rgb(176 160 255 / 0.12);
+  --dl-fiction-text: #cdc2ff;
+  --dl-fiction-edge: rgb(205 194 255 / 0.55);
   --dl-focus: var(--dl-p-gold-400);
   --dl-focus-on-header: var(--dl-focus);
 
@@ -244,6 +248,9 @@
     --dl-danger-bg: #fdeaea;
     --dl-neutral-bg: rgb(20 26 58 / 0.07);
     --dl-neutral-text: var(--dl-p-ink-700);
+    --dl-fiction-bg: #efebff;
+    --dl-fiction-text: #4a3a99;
+    --dl-fiction-edge: #8b7ad6;
     --dl-focus: var(--dl-p-ink-900);
     --dl-brand-accent: var(--dl-p-gold-800);
     --dl-avatar-bg: var(--dl-p-ink-900);
@@ -295,6 +302,9 @@
   --dl-warn-text: #ffe58a;
   --dl-neutral-bg: var(--dl-p-night-950);
   --dl-neutral-text: var(--dl-p-white);
+  --dl-fiction-bg: var(--dl-p-night-950);
+  --dl-fiction-text: #e2dbff;
+  --dl-fiction-edge: #e2dbff;
   --dl-shadow: none;
   --dl-border-width: 2px;
 }
@@ -321,6 +331,9 @@
     --dl-warn-text: #3d2c00;
     --dl-neutral-bg: var(--dl-p-white);
     --dl-neutral-text: var(--dl-p-ink-900);
+    --dl-fiction-bg: var(--dl-p-white);
+    --dl-fiction-text: #2e2170;
+    --dl-fiction-edge: #2e2170;
     --dl-const-star: var(--dl-p-ink-900);
     --dl-const-line: var(--dl-p-ink-900);
   }

@@ -3,6 +3,8 @@ id: tawfir-baqa-ar
 title: كيف توفّر باقة الإنترنت
 lang: ar
 source: بطاقة دليل العملية (محتوى تجريبي)
+room: telephone-afrique
+kind: guide
 tags: إنترنت، باقة، بيانات الهاتف، اتصال، رصيد
 question: كيف أوفر باقة الإنترنت؟
 ---

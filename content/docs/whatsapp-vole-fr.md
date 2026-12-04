@@ -3,6 +3,8 @@ id: whatsapp-vole-fr
 title: Compte WhatsApp volé : le code à 6 chiffres
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: whatsapp, compte volé, code à 6 chiffres, code de vérification, piratage, sms
 ---
 Le vol de compte WhatsApp commence presque toujours par un message : « Je t'ai envoyé un code par erreur, tu peux me le donner ? » Ce code permet d'installer votre WhatsApp sur un autre téléphone.

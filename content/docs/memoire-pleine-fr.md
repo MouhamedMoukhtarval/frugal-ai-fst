@@ -3,6 +3,8 @@ id: memoire-pleine-fr
 title: Mémoire pleine : libérer de l'espace
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: mémoire pleine, stockage, espace, libérer, photos, vidéos, whatsapp, applications
 ---
 « Espace de stockage insuffisant » : le téléphone devient lent et ne peut plus installer ni prendre de photos. Voici comment libérer de l'espace sans rien perdre d'important.

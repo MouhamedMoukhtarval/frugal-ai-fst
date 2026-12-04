@@ -38,10 +38,10 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 122.7 KB (39.3 KB gzip) |
-| App shell cached by the service worker | 127 KB |
-| Embed script for the host app (`dalil.js`) | 119.1 KB (37.8 KB gzip) |
-| Documents (59 docs) + manifest (with 49 synonyms) | 145.2 KB + 13.3 KB |
+| App JavaScript (incl. CSS, 3 languages) | 123.8 KB (39.1 KB gzip) |
+| App shell cached by the service worker | 128 KB |
+| Embed script for the host app (`dalil.js`) | 120.3 KB (38.1 KB gzip) |
+| Documents (59 docs) + manifest (49 synonyms, rooms) | 154.9 KB + 13.5 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
@@ -175,9 +175,15 @@ To add semantic search or a local model later, write another `Retriever` and cha
 3. **Confidence** = share of meaningful question words found in the best passage (exact = 1, fuzzy/prefix = 0.5).
 4. `≥ 0.6` → answer; `≥ 0.34` → partial (shown with a warning); below → "no reliable answer" + closest topics.
 
-## Content: replacing the demo documents
+## Content: museum exhibits and guides
 
-Demo documents live in `content/docs/*.md` and are **sample content** (digital safety tips), to be replaced by documents for the national subject.
+Dalil is the offline guide of the national-subject museum (*le musée des réussites de l'Humanité, 2006–2046*, see [docs/MUSEUM-PLAN.md](docs/MUSEUM-PLAN.md)). Documents live in `content/docs/*.md`; each belongs to a room of `content/rooms.json` and says what it is:
+
+| `kind` | Rule (checked by `npm run knowledge`) | Shown as |
+|---|---|---|
+| `real` | `year` from 2006 to 2026 and a `url` to a verifiable source | the exhibit and its source |
+| `imagined` | `year` from 2027 to 2046 | always labelled « Souvenir du futur, imaginé (year) »: on screen, in what is read aloud, and in a shared SMS even when shortened |
+| `guide` | no year needed | practical advice (the 59 digital-life documents, room « Le téléphone qui a changé l'Afrique ») |
 
 ```markdown
 ---
@@ -188,6 +194,9 @@ source: Citation shown with every answer
 url: https://...          # optional
 tags: comma, separated    # optional, Arabic comma "،" also accepted
 question: Example question # optional, shown as a suggestion on the start screen
+room: telephone-afrique   # a room id from content/rooms.json
+kind: real                # real | imagined | guide
+year: 2007                # 2006–2046; required for real and imagined
 ---
 Intro paragraph.
 
@@ -200,7 +209,7 @@ not "Les bonnes règles"): sections are ranked on their own heading and text.
 `npm run knowledge` validates every file and writes the release (also run by `dev` and `build`):
 
 ```
-public/knowledge/manifest.json            id, title, lang, fingerprint and size of every document
+public/knowledge/manifest.json            id, title, lang, fingerprint and size of every document; the rooms
 public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fingerprint
 ```
 
@@ -274,7 +283,7 @@ IndexedDB database `dalil` (version 1):
 
 ## Embedding in the national challenge app
 
-`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 119.1 KB / 37.8 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
+`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 120.3 KB / 38.1 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
 
 ```html
 <script src="/dalil/dalil.js" defer></script>

@@ -3,6 +3,8 @@ id: whatsapp-confidentialite-fr
 title: Confidentialité WhatsApp : photo, statut, groupes
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: whatsapp, confidentialité, photo de profil, statut, groupes, vu à, en ligne, bloquer, cacher, masquer, ajouter
 ---
 WhatsApp montre par défaut beaucoup de choses à des inconnus : votre photo, votre statut, l'heure de votre dernière connexion. Quelques réglages suffisent pour choisir qui voit quoi.

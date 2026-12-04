@@ -3,6 +3,8 @@ id: enfants-telephone-fr
 title: Enfants et téléphone : règles simples
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: enfant, enfants, fils, fille, téléphone, écran, temps d'écran, contrôle parental, âge
 ---
 Le téléphone peut aider un enfant à apprendre, mais trop d'écran nuit au sommeil, à l'école et aux relations. Quelques règles claires, expliquées calmement, valent mieux que des interdictions soudaines.

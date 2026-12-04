@@ -3,6 +3,8 @@ id: mises-a-jour-fr
 title: Mises à jour : pourquoi et comment
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: mise à jour, mettre à jour, actualiser, système, android, applications, sécurité, failles, wi-fi
 ---
 Votre téléphone et vos applications proposent souvent des mises à jour. Elles ne servent pas seulement à changer l'apparence : elles corrigent des failles que des pirates utilisent.

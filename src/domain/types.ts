@@ -5,6 +5,16 @@ export function isLang(value: unknown): value is Lang {
   return typeof value === 'string' && (LANGS as readonly string[]).includes(value);
 }
 
+/** What a document is in the museum (see museum.ts). */
+export type ExhibitKind = 'real' | 'imagined' | 'guide';
+
+/** A museum room (content/rooms.json). */
+export interface Room {
+  id: string;
+  title: Record<Lang, string>;
+  order: number;
+}
+
 /** One authored document (content/docs/*.md). */
 export interface KnowledgeDoc {
   id: string;
@@ -18,6 +28,11 @@ export interface KnowledgeDoc {
   question?: string;
   tags: string[];
   body: string;
+  /** Museum room id (content/rooms.json). */
+  room: string;
+  kind: ExhibitKind;
+  /** Year of the exhibit, 2006–2046; required for real and imagined exhibits. */
+  year?: number;
 }
 
 /** A suggested question shown before the user types anything. */
@@ -41,6 +56,10 @@ export interface Chunk {
   tags: string[];
   /** Plain text; paragraphs separated by a blank line, list items start with "- ". */
   text: string;
+  /** Museum fields; absent in content stored before the museum (treated as guide). */
+  room?: string;
+  kind?: ExhibitKind;
+  year?: number;
 }
 
 /** A word or phrase people use (Hassaniya, abbreviation, synonym) and the words the documents use. */
@@ -90,6 +109,8 @@ export interface KnowledgeManifest {
   examples: ExampleQuestion[];
   dialect?: VocabularyEntry[];
   synonyms?: VocabularyEntry[];
+  /** Museum rooms, for the host app (not stored on the device yet). */
+  rooms?: Room[];
 }
 
 /** The content of one document file. */

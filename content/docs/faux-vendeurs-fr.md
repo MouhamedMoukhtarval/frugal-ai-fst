@@ -3,6 +3,8 @@ id: faux-vendeurs-fr
 title: Faux vendeurs sur Facebook et WhatsApp
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: vendeur, acheter, achat en ligne, payer d'avance, facebook, whatsapp, arnaque
 ---
 Sur Facebook et WhatsApp, de faux vendeurs proposent téléphones, voitures, moutons ou terrains à bas prix, encaissent l'argent et disparaissent.

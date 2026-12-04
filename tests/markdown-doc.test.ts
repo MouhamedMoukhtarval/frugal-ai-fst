@@ -7,6 +7,8 @@ title: Sample doc
 lang: fr
 source: Test source
 url: https://example.org/sample
+room: hall
+kind: guide
 tags: a, b،c
 ---
 Intro with **bold** and a [link](https://x.y).
@@ -30,6 +32,8 @@ describe('parseDoc', () => {
       source: 'Test source',
       url: 'https://example.org/sample',
       tags: ['a', 'b', 'c'],
+      room: 'hall',
+      kind: 'guide',
     });
     expect(doc.body.startsWith('Intro')).toBe(true);
   });

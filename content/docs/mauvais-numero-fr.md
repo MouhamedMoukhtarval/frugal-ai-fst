@@ -3,6 +3,8 @@ id: mauvais-numero-fr
 title: Argent envoyé au mauvais numéro
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: mauvais numéro, erreur de numéro, transfert, paiement mobile, bankily, masrvi, sedad, rembourser
 ---
 Une erreur de chiffre et l'argent part chez quelqu'un d'autre. Il faut agir vite et passer par le service officiel.

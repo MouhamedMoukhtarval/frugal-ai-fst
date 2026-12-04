@@ -3,6 +3,8 @@ id: faux-liens-fr
 title: Faux liens et faux sites
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: lien, faux site, hameçonnage, phishing, cliquer, site web, arnaque
 ---
 Un faux lien mène à une page qui imite une banque, un opérateur, WhatsApp ou une administration, pour voler vos codes ou votre argent. C'est l'arnaque la plus répandue sur Internet.

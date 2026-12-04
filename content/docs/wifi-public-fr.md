@@ -3,6 +3,8 @@ id: wifi-public-fr
 title: Wi-Fi public : les précautions
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: wifi, wi-fi public, wifi gratuit, café, hôtel, réseau, connexion, sécurité
 ---
 Le Wi-Fi gratuit d'un café, d'un hôtel ou d'une gare est pratique et économise votre forfait. Mais d'autres personnes sont sur le même réseau, et certains réseaux sont des pièges.

@@ -2,6 +2,7 @@
  * Read-aloud rules (pure): what to say, how to cut it, and when it is possible.
  * The voice itself comes from the device (SpeechSynthesizer port).
  */
+import { imaginedLabel } from './museum.ts';
 import type { Chunk, Lang } from './types.ts';
 
 /** Where a voice runs: on the device (works offline) or a network voice. */
@@ -16,17 +17,21 @@ export function canSpeak(voices: VoiceMap, lang: Lang, online: boolean): boolean
   return source === 'device' || (source === 'network' && online);
 }
 
-/** The answer as one text to read: title, section, then the passage. */
-export function speechText(chunk: Pick<Chunk, 'title' | 'heading' | 'text'>): string {
+/**
+ * The answer as one text to read: title, section, then the passage. An
+ * imagined exhibit is announced as such right after its title.
+ */
+export function speechText(chunk: Pick<Chunk, 'title' | 'heading' | 'text' | 'lang' | 'kind' | 'year'>): string {
   const body = chunk.text
     .split('\n')
     .map((line) => line.replace(/^- /, '').trim())
     .filter(Boolean)
     // A list item without final punctuation still needs a pause.
-    .map((line) => (/[.!?؟:;،]$/.test(line) ? line : `${line}.`));
-  return [chunk.title, chunk.heading, ...body]
+    .map((line) => (/[.!?؟:;،…]$/.test(line) ? line : `${line}.`));
+  const fiction = chunk.title && chunk.kind === 'imagined' ? imaginedLabel(chunk.lang, chunk.year) : '';
+  return [chunk.title, fiction, chunk.heading, ...body]
     .filter(Boolean)
-    .map((part) => (/[.!?؟:;،]$/.test(part) ? part : `${part}.`))
+    .map((part) => (/[.!?؟:;،…]$/.test(part) ? part : `${part}.`))
     .join(' ');
 }
 

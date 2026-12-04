@@ -1,3 +1,4 @@
+import { imaginedLabel } from '../domain/museum.ts';
 import { BENCHMARK_RUNS, type AssistantState, type AssistantStore, type Turn } from '../application/assistant-store.ts';
 import { measurementReport, type RuntimeSnapshot } from '../domain/measures.ts';
 import { canSpeak } from '../domain/speech.ts';
@@ -654,6 +655,8 @@ export class DalilAssistant extends HTMLElement {
         'div',
         { lang: best.lang, dir: dirOf(best.lang) },
         h('p', { class: 'reply-title', role: 'heading', 'aria-level': this.#level(2) }, keepTogether(best.title)),
+        // Fiction is never shown as fact: the label sits under the title, in the answer's language.
+        best.kind === 'imagined' ? h('p', { class: 'fiction' }, imaginedLabel(best.lang, best.year)) : null,
         best.heading ? h('p', { class: 'reply-heading' }, best.heading) : null,
       ),
       this.#renderPassage(best),

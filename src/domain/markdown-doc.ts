@@ -1,3 +1,4 @@
+import { exhibitError, isExhibitKind } from './museum.ts';
 import {
   isLang,
   type Chunk,
@@ -8,6 +9,7 @@ import {
   type KnowledgeManifest,
   type KnowledgePack,
   type ManifestEntry,
+  type Room,
 } from './types.ts';
 
 /** Max characters per chunk before a section is split at a paragraph boundary. */
@@ -26,6 +28,9 @@ export class DocFormatError extends Error {}
  * url: https://... (optional)
  * tags: comma, separated (optional)
  * question: Example question this document answers (optional, shown as a suggestion)
+ * room: museum room id (content/rooms.json)
+ * kind: real | imagined | guide (see museum.ts)
+ * year: 2006–2046 (required for real and imagined exhibits)
  * ---
  * Body in Markdown (## headings split sections).
  */
@@ -42,7 +47,7 @@ export function parseDoc(raw: string, fileName: string): KnowledgeDoc {
     meta[line.slice(0, sep).trim()] = line.slice(sep + 1).trim();
   }
 
-  for (const key of ['id', 'title', 'lang', 'source']) {
+  for (const key of ['id', 'title', 'lang', 'source', 'room', 'kind']) {
     if (!meta[key]) throw new DocFormatError(`${fileName}: missing required field "${key}"`);
   }
   if (!/^[a-z0-9-]+$/.test(meta.id)) {
@@ -50,6 +55,11 @@ export function parseDoc(raw: string, fileName: string): KnowledgeDoc {
   }
   if (!isLang(meta.lang)) throw new DocFormatError(`${fileName}: lang must be fr, ar or en`);
   if (!body.trim()) throw new DocFormatError(`${fileName}: empty body`);
+  if (!/^[a-z0-9-]+$/.test(meta.room)) throw new DocFormatError(`${fileName}: room must use a-z, 0-9 and "-" only`);
+  if (!isExhibitKind(meta.kind)) throw new DocFormatError(`${fileName}: kind must be real, imagined or guide`);
+  const year = meta.year === undefined ? undefined : /^\d{4}$/.test(meta.year) ? Number(meta.year) : NaN;
+  const museumError = exhibitError(meta.kind, year, meta.url);
+  if (museumError) throw new DocFormatError(`${fileName}: ${museumError}`);
 
   const tags = (meta.tags ?? '')
     .replace(/^\[|\]$/g, '')
@@ -66,6 +76,9 @@ export function parseDoc(raw: string, fileName: string): KnowledgeDoc {
     ...(meta.question ? { question: meta.question } : {}),
     tags,
     body: body.trim(),
+    room: meta.room,
+    kind: meta.kind,
+    ...(year !== undefined ? { year } : {}),
   };
 }
 
@@ -115,6 +128,9 @@ export function chunkDoc(doc: KnowledgeDoc): Chunk[] {
         ...(doc.url ? { url: doc.url } : {}),
         tags: doc.tags,
         text: current.join('\n\n'),
+        room: doc.room,
+        kind: doc.kind,
+        ...(doc.year !== undefined ? { year: doc.year } : {}),
       });
       current = [];
     };
@@ -163,6 +179,7 @@ export function buildRelease(
   docs: KnowledgeDoc[],
   now = new Date(),
   { dialect = [], synonyms = [] }: Vocabularies = {},
+  rooms: Room[] = [],
 ): { manifest: KnowledgeManifest; files: ReleaseFile[] } {
   assertUniqueIds(docs);
   const encoder = new TextEncoder();
@@ -180,12 +197,13 @@ export function buildRelease(
   return {
     manifest: {
       // The vocabulary is part of the version: editing it reaches phones like a content update.
-      version: fnv1a(JSON.stringify({ hashes: entries.map((e) => `${e.id}:${e.hash}`), examples, dialect, synonyms })),
+      version: fnv1a(JSON.stringify({ hashes: entries.map((e) => `${e.id}:${e.hash}`), examples, dialect, synonyms, rooms })),
       generatedAt: now.toISOString(),
       docs: entries,
       examples,
       dialect,
       synonyms,
+      rooms,
     },
     files,
   };

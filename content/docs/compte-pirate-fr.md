@@ -3,6 +3,8 @@ id: compte-pirate-fr
 title: Compte piraté : récupérer son compte
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: compte piraté, piratage, compte volé, récupérer, facebook, e-mail, connexion, mot de passe changé, impossible de se connecter
 ---
 Si quelqu'un a pris le contrôle de votre compte (Facebook, e-mail, Instagram…), agissez vite : plus tôt vous réagissez, plus il est facile de le récupérer.

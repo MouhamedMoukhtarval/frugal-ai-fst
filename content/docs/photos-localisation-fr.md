@@ -3,6 +3,8 @@ id: photos-localisation-fr
 title: Photos et localisation : ce qu'on partage sans le savoir
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: photo, photos, localisation, position, gps, où je suis, adresse, partager, publier, arrière-plan, enfants
 ---
 Une photo publiée en dit souvent plus qu'on ne le pense : l'endroit où vous vivez, vos habitudes, l'école de vos enfants.

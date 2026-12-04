@@ -14,7 +14,7 @@ npm run preview:embed    # optional: http://localhost:4174/demo.html
 
 | File | What it is |
 |---|---|
-| `dalil.js` | Classic script (IIFE, 114 KB, 35.8 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
+| `dalil.js` | Classic script (IIFE, 120.3 KB, 38.1 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
 | `dalil.mjs` | Same code as an ES module, for bundlers. |
 | `knowledge/` | `manifest.json` + one file per document. **Must stay next to `dalil.js`.** |
 | `demo.html` | A working host page example. |
@@ -109,7 +109,7 @@ Dalil does **not** register a service worker, so it never conflicts with the app
 
 ## 7. Replacing the content
 
-Write Markdown files in `content/docs/` (format in the README, "Content" section), then run `npm run build:embed` and copy `dist-embed/` again. Users online download only the changed documents on their next visit.
+Write Markdown files in `content/docs/` (format in the README, "Content" section: each exhibit has a `room`, a `kind` and a `year`; rooms are listed in `content/rooms.json`, and `manifest.json` publishes them for the host), then run `npm run build:embed` and copy `dist-embed/` again. Users online download only the changed documents on their next visit.
 
 ## 8. Content Security Policy
 

@@ -3,6 +3,8 @@ id: fausses-infos-fr
 title: Fausses informations : vérifier avant de transférer
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: fausses informations, fake news, rumeur, vrai ou faux, transférer, partager, audio, whatsapp
 ---
 Sur WhatsApp et Facebook, de fausses informations circulent vite : remèdes miracles, fausses annonces, vieilles photos, audios inquiétants. Les transférer peut faire du mal à des gens.

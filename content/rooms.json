@@ -1,0 +1,13 @@
+{
+  "rooms": [
+    {
+      "id": "telephone-afrique",
+      "title": {
+        "fr": "Le téléphone qui a changé l'Afrique",
+        "ar": "الهاتف الذي غير أفريقيا",
+        "en": "The phone that changed Africa"
+      },
+      "order": 1
+    }
+  ]
+}

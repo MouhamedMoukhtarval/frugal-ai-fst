@@ -17,7 +17,7 @@ import type { DocBundle, KnowledgeManifest, Lang, ManifestEntry, StoredKnowledge
 export function release(docs: { id: string; body: string; question?: string }[], vocabularies: Vocabularies = {}) {
   const parsed = docs.map((d) =>
     parseDoc(
-      `---\nid: ${d.id}\ntitle: Title ${d.id}\nlang: fr\nsource: Src ${d.id}\n${
+      `---\nid: ${d.id}\ntitle: Title ${d.id}\nlang: fr\nsource: Src ${d.id}\nroom: hall\nkind: guide\n${
         d.question ? `question: ${d.question}\n` : ''
       }---\n${d.body}`,
       `${d.id}.md`,

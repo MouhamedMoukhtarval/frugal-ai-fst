@@ -3,6 +3,8 @@ id: batterie-fr
 title: Économiser la batterie
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: batterie, charge, se vide, autonomie, économie d'énergie, luminosité, chargeur, chauffe
 ---
 Une batterie qui se vide vite n'est pas toujours usée. Souvent, quelques réglages suffisent pour tenir la journée.

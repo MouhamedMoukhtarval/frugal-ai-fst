@@ -7,6 +7,7 @@
  * typographic punctuation always becomes plain ASCII, and for French/English
  * accents outside GSM-7 are simplified only when that saves at least one SMS.
  */
+import { imaginedLabel } from './museum.ts';
 import type { Chunk, Lang } from './types.ts';
 
 const GSM_BASIC = new Set(
@@ -145,11 +146,12 @@ function assemble(head: string, body: { text: string; line: boolean }[], foot: s
  * on its own is cut between words.
  */
 export function composeShare(
-  chunk: Pick<Chunk, 'title' | 'text' | 'source' | 'url' | 'lang'>,
+  chunk: Pick<Chunk, 'title' | 'text' | 'source' | 'url' | 'lang' | 'kind' | 'year'>,
   maxSms = MAX_SMS,
 ): ShareDraft {
   const labels = LABELS[chunk.lang];
-  const head = chunk.title;
+  // An imagined exhibit keeps its label even when the answer is shortened.
+  const head = chunk.kind === 'imagined' ? `${chunk.title}\n${imaginedLabel(chunk.lang, chunk.year)}` : chunk.title;
   const foot = [`${labels.source}: ${chunk.source}`, chunk.url ?? '', labels.signature].filter(Boolean).join('\n');
   const body = units(chunk.text);
   const fits = (b: typeof body): CheapestText | null => {

@@ -431,6 +431,20 @@ button {
   color: var(--dl-neutral-text);
 }
 
+.fiction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dl-space-1);
+  margin-block-start: var(--dl-space-2);
+  padding: 0.125rem var(--dl-space-2);
+  border: var(--dl-border-width) dashed var(--dl-fiction-edge);
+  border-radius: var(--dl-radius-pill);
+  background: var(--dl-fiction-bg);
+  color: var(--dl-fiction-text);
+  font-size: var(--dl-text-xs);
+  font-weight: var(--dl-weight-medium);
+}
+
 /* Answer card: a solid night surface that reads like a page (no shadow, room to breathe). */
 .card {
   padding: var(--dl-space-5) clamp(var(--dl-space-5), 5vw, var(--dl-space-7));

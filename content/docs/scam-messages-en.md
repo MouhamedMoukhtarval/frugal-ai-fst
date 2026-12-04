@@ -3,6 +3,8 @@ id: scam-messages-en
 title: Spotting scam text messages and calls
 lang: en
 source: Dalil practical sheet (demo content)
+room: telephone-afrique
+kind: guide
 tags: scam, fraud, sms, call, mobile money, code
 question: Someone asks for my PIN by text, is it a scam?
 ---

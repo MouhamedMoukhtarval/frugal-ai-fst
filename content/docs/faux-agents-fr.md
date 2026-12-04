@@ -3,6 +3,8 @@ id: faux-agents-fr
 title: Faux agents et faux remboursements
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: agent, faux agent, remboursement, rembourser, erreur, envoyé par erreur, renvoyer, service client, bankily, masrvi, sedad
 ---
 Des escrocs se présentent comme agents d'un service de paiement mobile ou d'un opérateur. D'autres prétendent vous avoir envoyé de l'argent par erreur. Le but est toujours le même : obtenir votre code ou votre argent.

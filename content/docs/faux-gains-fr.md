@@ -3,6 +3,8 @@ id: faux-gains-fr
 title: Faux gains, loteries et cadeaux
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: gagné, gain, loterie, tirage au sort, cadeau, prix, concours, frais, voiture, téléphone gratuit
 ---
 « Félicitations, vous avez gagné ! » Un message, un appel ou une publication Facebook annonce une voiture, un téléphone, de l'argent ou un voyage. Presque toujours, c'est une arnaque.

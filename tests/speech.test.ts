@@ -21,6 +21,7 @@ describe('speechText', () => {
   it('reads title, heading and passage, with pauses after list items', () => {
     const text = speechText({
       title: 'Mot de passe',
+      lang: 'fr',
       heading: 'Les règles',
       text: 'Choisissez une phrase.\n\n- Au moins 12 caractères\n- Jamais deux fois le même',
     });
@@ -30,7 +31,13 @@ describe('speechText', () => {
   });
 
   it('keeps Arabic punctuation and skips an empty heading', () => {
-    expect(speechText({ title: 'كلمة السر', heading: '', text: 'هل هي قوية؟' })).toBe('كلمة السر. هل هي قوية؟');
+    expect(speechText({ title: 'كلمة السر', lang: 'ar', heading: '', text: 'هل هي قوية؟' })).toBe('كلمة السر. هل هي قوية؟');
+  });
+
+  it('announces an imagined exhibit after its title, once', () => {
+    const exhibit = { title: 'La mer rendue propre', lang: 'fr' as const, kind: 'imagined' as const, year: 2041, heading: '', text: 'Des filets…' };
+    expect(speechText(exhibit)).toBe('La mer rendue propre. Souvenir du futur, imaginé (2041). Des filets…');
+    expect(speechText({ ...exhibit, title: '' })).not.toMatch(/imaginé/);
   });
 });
 

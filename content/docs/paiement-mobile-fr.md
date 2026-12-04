@@ -3,6 +3,8 @@ id: paiement-mobile-fr
 title: Utiliser le paiement mobile sans risque
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: paiement mobile, bankily, masrvi, sedad, mobile money, code PIN, transfert, argent, protéger son compte
 ---
 Bankily, Masrvi, Sedad et les autres services de paiement mobile permettent d'envoyer et de recevoir de l'argent avec son téléphone. Quelques règles simples protègent votre argent.

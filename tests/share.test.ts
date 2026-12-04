@@ -117,6 +117,12 @@ describe('composeShare', () => {
     const draft = composeShare({ ...chunk, text: 'Court.', url: 'https://cyber.gouv.fr/x' });
     expect(draft.text).toContain('Source: Fiche Dalil\nhttps://cyber.gouv.fr/x\n');
   });
+
+  it('keeps the imagined label of an exhibit, even when shortened', () => {
+    const exhibit = { ...chunk, kind: 'imagined' as const, year: 2041, text: `${'mot '.repeat(200)}fin.` };
+    expect(composeShare(exhibit, 1).text).toMatch(/\nSouvenir du futur, imaginé \(2041\)\n/);
+    expect(composeShare({ ...chunk, kind: 'real' as const, year: 2007, text: 'Court.' }).text).not.toMatch(/imaginé/);
+  });
 });
 
 describe('links', () => {

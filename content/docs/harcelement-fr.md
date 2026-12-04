@@ -3,6 +3,8 @@ id: harcelement-fr
 title: Harcèlement en ligne : que faire
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: harcèlement, harceler, insulte, menace, menacer, chantage, photos, intimidation, bloquer, signaler, preuves, captures d'écran
 ---
 Insultes répétées, menaces, rumeurs, chantage avec des photos : le harcèlement en ligne fait mal, et ce n'est jamais la faute de la personne visée.

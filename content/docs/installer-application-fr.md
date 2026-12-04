@@ -3,6 +3,8 @@ id: installer-application-fr
 title: Installer une application sans risque
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: installer, télécharger, application, appli, apk, play store, autorisations, permissions, contacts, accès, dangereuse
 ---
 Une application peut lire vos messages, vos photos ou vos contacts si vous l'y autorisez. Avant d'installer, quelques vérifications évitent bien des problèmes.

@@ -3,6 +3,8 @@ id: fausses-offres-emploi-fr
 title: Fausses offres d'emploi
 lang: fr
 source: Fiche pratique Dalil
+room: telephone-afrique
+kind: guide
 tags: emploi, travail, offre d'emploi, recrutement, frais de dossier, visa, étranger, arnaque
 ---
 De fausses offres d'emploi circulent sur WhatsApp et Facebook. Leur but : vous faire payer des « frais » ou obtenir vos documents d'identité.

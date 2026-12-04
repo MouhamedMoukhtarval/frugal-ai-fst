@@ -3,6 +3,8 @@ id: donnees-personnelles-fr
 title: Protéger ses données personnelles
 lang: fr
 source: Fiche pratique Dalil (contenu de démonstration)
+room: telephone-afrique
+kind: guide
 tags: vie privée, données personnelles, photos, carte d'identité, applications
 ---
 Vos données personnelles (nom, numéro, photos, pièce d'identité, localisation) peuvent être utilisées pour usurper votre identité.

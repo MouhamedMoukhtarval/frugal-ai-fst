@@ -3,6 +3,8 @@ id: dalil-offline-en
 title: Using Dalil without internet
 lang: en
 source: Dalil user guide
+room: telephone-afrique
+kind: guide
 tags: offline, install, app, connection, help
 question: How do I use Dalil without internet?
 ---
