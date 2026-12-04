@@ -4,7 +4,7 @@ import type { DocBundle, StoredKnowledge } from '../domain/types.ts';
 /*
  * IndexedDB database "dalil", version 1
  *   docs  keyPath "id"  → DocBundle { id, hash, chunks }
- *   meta  key "state"   → { version, order, examples, dialect, syncedAt }
+ *   meta  key "state"   → { version, order, examples, dialect, synonyms, syncedAt }
  * Plain IndexedDB with tiny promise helpers: no wrapper library.
  */
 const DB_VERSION = 1;

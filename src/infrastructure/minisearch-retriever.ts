@@ -1,6 +1,7 @@
 import MiniSearch from 'minisearch';
 import type { Retriever, SearchOptions } from '../domain/ports.ts';
 import { processTerm, queryTerms, tokenize } from '../domain/text.ts';
+import { conceptCoverage } from '../domain/vocabulary.ts';
 import type { Chunk, KnowledgePack, RetrievalHit } from '../domain/types.ts';
 
 /** Prefer passages in the interface language when scores are close. */
@@ -33,11 +34,13 @@ export class MiniSearchRetriever implements Retriever {
     for (const chunk of pack.chunks) this.#chunks.set(chunk.id, chunk);
   }
 
-  async search(query: string, { lang, limit }: SearchOptions): Promise<RetrievalHit[]> {
+  async search(query: string, { lang, limit, expansions = [] }: SearchOptions): Promise<RetrievalHit[]> {
     const terms = queryTerms(query);
     if (!terms.length) return [];
 
-    const results = this.#index.search(query, {
+    // Equivalents are searched as extra words; coverage still counts the user's words only.
+    const text = [query, ...expansions.flatMap((e) => e.means)].join(' ');
+    const results = this.#index.search(text, {
       boostDocument: (_id, _term, stored) => (stored?.lang === lang ? SAME_LANG_BOOST : 1),
     });
 
@@ -47,11 +50,8 @@ export class MiniSearchRetriever implements Retriever {
       if (!chunk) continue;
       const exact = new Set(result.terms);
       const matched = new Set(result.queryTerms);
-      const covered = terms.reduce(
-        (sum, term) => sum + (exact.has(term) ? 1 : matched.has(term) ? 0.5 : 0),
-        0,
-      );
-      hits.push({ chunk, score: result.score, confidence: covered / terms.length });
+      const score = (term: string) => (exact.has(term) ? 1 : matched.has(term) ? 0.5 : 0);
+      hits.push({ chunk, score: result.score, confidence: conceptCoverage(terms, score, expansions) });
     }
     return hits;
   }

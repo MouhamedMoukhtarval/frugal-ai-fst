@@ -1,7 +1,7 @@
 import {
   isLang,
   type Chunk,
-  type DialectEntry,
+  type Vocabularies,
   type DocBundle,
   type ExampleQuestion,
   type KnowledgeDoc,
@@ -162,7 +162,7 @@ export interface ReleaseFile {
 export function buildRelease(
   docs: KnowledgeDoc[],
   now = new Date(),
-  dialect: DialectEntry[] = [],
+  { dialect = [], synonyms = [] }: Vocabularies = {},
 ): { manifest: KnowledgeManifest; files: ReleaseFile[] } {
   assertUniqueIds(docs);
   const encoder = new TextEncoder();
@@ -180,11 +180,12 @@ export function buildRelease(
   return {
     manifest: {
       // The vocabulary is part of the version: editing it reaches phones like a content update.
-      version: fnv1a(JSON.stringify({ hashes: entries.map((e) => `${e.id}:${e.hash}`), examples, dialect })),
+      version: fnv1a(JSON.stringify({ hashes: entries.map((e) => `${e.id}:${e.hash}`), examples, dialect, synonyms })),
       generatedAt: now.toISOString(),
       docs: entries,
       examples,
       dialect,
+      synonyms,
     },
     files,
   };

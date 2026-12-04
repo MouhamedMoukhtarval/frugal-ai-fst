@@ -38,10 +38,10 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 118.6 KB (37.8 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 119 KB (37.9 KB gzip) |
 | App shell cached by the service worker | 123 KB |
 | Embed script for the host app (`dalil.js`) | 115 KB (36.4 KB gzip) |
-| Documents (11 docs, 38 passages) + manifest | 18.5 KB + 2.6 KB |
+| Documents (11 docs, 38 passages) + manifest (with 46 synonyms) | 18.5 KB + 5.0 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
@@ -200,6 +200,23 @@ public/knowledge/manifest.json            id, title, lang, fingerprint and size 
 public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fingerprint
 ```
 
+## Answer quality: measured, not guessed
+
+`npm run eval` asks the real engine every question of [`content/eval/questions.json`](content/eval/questions.json): 69 questions in French, Arabic and English, written the way people ask (direct, paraphrase, abbreviation, loanword, typo, another language than the documents) plus 15 that Dalil must **refuse** (out of scope, some sharing words with the documents). Each one ends as *found*, *missed*, *wrong* (answered from an unrelated document), *refused* or *overreach* (showed a document for an out-of-scope question). Details go to [`docs/measurements/eval.json`](docs/measurements/eval.json); a test keeps the score from getting worse.
+
+| Engine | Score | Found (in scope) | Wrong | Refused (out of scope) |
+|---|---|---|---|---|
+| Keywords only | 77 % (50/65) | 40/54 | 1 | 10/11 |
+| + synonyms (`content/synonyms.json`) | **91 % (63/69)** | **50/54** | 1 | 13/15 |
+
+The questions were written before tuning, and synonyms that only helped the test (associations such as "prix" → "cadeau") were removed: they would mislead on "le prix du pain". Remaining misses are listed by `npm run eval`.
+
+## Synonyms
+
+`content/synonyms.json` maps the words people use to the words the documents use, in the same format as the Hassaniya vocabulary below: abbreviations (*mdp*), loanwords (*باسورد*, *data*), synonyms (*escroquerie*, *كلمة المرور*), local services (*Bankily*, *Masrvi*, *Sedad* → mobile payment) and cross-language words (*password* → *mot de passe*, *كلمة السر*), so a question in English finds the French or Arabic document.
+
+An equivalent is scored as an **alternative** to the user's word: "mdp" is fully covered by a passage about "mot de passe", and adding equivalents never lowers the confidence of an answer. Synonyms are applied silently; Hassaniya terms are shown.
+
 ## Hassaniya vocabulary
 
 People often ask in Hassaniya; the documents are in standard Arabic and French. `content/dialects/hassaniya.json` maps Hassaniya words and phrases to the words the documents use:
@@ -213,7 +230,7 @@ People often ask in Hassaniya; the documents are in standard Arabic and French. 
 ```
 
 - **Written by native speakers.** The file ships empty: no vocabulary is invented. 50–100 everyday question words cover most questions.
-- **Matching** uses the same normalization as the search (tashkeel, alef/ya/ta-marbuta variants, case, accents), whole words only, multi-word phrases in order, and a glued و/ف ("and"/"so") on the first word.
+- **Matching** uses the same processing as the search (tashkeel, alef/ya/ta-marbuta variants, Arabic article, plurals, case, accents, common words ignored), whole words only, multi-word phrases in order, and a glued و/ف ("and"/"so") on the first word.
 - **Transparency:** when a term is recognized, the reply says so above the answer, e.g. *Compris en hassaniya : «term» ≈ «meaning»*.
 - **Updates** like a document: the vocabulary is part of the content version, so phones pick up an edited list on their next visit online, without downloading the documents again.
 - `npm run knowledge` rejects a malformed file (missing `term`/`means`, duplicate term) with the entry number.

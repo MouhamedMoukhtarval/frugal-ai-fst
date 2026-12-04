@@ -103,7 +103,7 @@ describe('SyncKnowledge (feature 4: download only what changed)', () => {
 
     const vocabulary = [{ term: 'zorblak', means: ['mot de passe'] }];
     remote.fetched = [];
-    remote.publish(release(V1, vocabulary));
+    remote.publish(release(V1, { dialect: vocabulary }));
     const { pack, report } = await sync.update();
     expect(remote.fetched).toEqual([]);
     expect(report.changed).toBe(true);

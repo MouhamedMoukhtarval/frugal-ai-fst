@@ -3,7 +3,7 @@ import type { RuntimeSnapshot } from './measures.ts';
 import type { Preferences } from './preferences.ts';
 import type { VoiceMap } from './speech.ts';
 import type {
-  DialectEntry,
+  VocabularyEntry,
   DocBundle,
   ExampleQuestion,
   KnowledgeManifest,
@@ -13,6 +13,7 @@ import type {
   RetrievalHit,
   StoredKnowledge,
 } from './types.ts';
+import type { VocabularyMatch } from './vocabulary.ts';
 
 /** Where published content comes from (HTTP today; could be the national app's API). */
 export interface KnowledgeRemote {
@@ -23,7 +24,7 @@ export interface KnowledgeRemote {
 export interface CacheChange {
   put: DocBundle[];
   remove: string[];
-  meta: { version: string; order: string[]; examples: ExampleQuestion[]; dialect?: DialectEntry[]; syncedAt: string };
+  meta: { version: string; order: string[]; examples: ExampleQuestion[]; dialect?: VocabularyEntry[]; synonyms?: VocabularyEntry[]; syncedAt: string };
 }
 
 /** Content kept on the device between visits. `save` must be all-or-nothing. */
@@ -36,6 +37,8 @@ export interface SearchOptions {
   /** Interface language: passages in it are preferred on ties. */
   lang: Lang;
   limit: number;
+  /** Vocabulary equivalents found in the query: searched too, scored as alternatives. */
+  expansions?: VocabularyMatch[];
 }
 
 /**

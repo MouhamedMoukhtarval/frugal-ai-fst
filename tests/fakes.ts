@@ -1,4 +1,4 @@
-import type { DialectEntry } from '../src/domain/types.ts';
+import type { Vocabularies } from '../src/domain/types.ts';
 import { buildRelease, parseDoc } from '../src/domain/markdown-doc.ts';
 import type {
   CacheChange,
@@ -14,7 +14,7 @@ import type { VoiceMap } from '../src/domain/speech.ts';
 import type { DocBundle, KnowledgeManifest, Lang, ManifestEntry, StoredKnowledge } from '../src/domain/types.ts';
 
 /** Make a small published release from (id, body) pairs. */
-export function release(docs: { id: string; body: string; question?: string }[], dialect: DialectEntry[] = []) {
+export function release(docs: { id: string; body: string; question?: string }[], vocabularies: Vocabularies = {}) {
   const parsed = docs.map((d) =>
     parseDoc(
       `---\nid: ${d.id}\ntitle: Title ${d.id}\nlang: fr\nsource: Src ${d.id}\n${
@@ -23,7 +23,7 @@ export function release(docs: { id: string; body: string; question?: string }[],
       `${d.id}.md`,
     ),
   );
-  return buildRelease(parsed, new Date('2026-12-01T00:00:00Z'), dialect);
+  return buildRelease(parsed, new Date('2026-12-01T00:00:00Z'), vocabularies);
 }
 
 /** Serves a release from memory and records which documents were fetched. */

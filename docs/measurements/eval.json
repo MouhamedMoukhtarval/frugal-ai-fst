@@ -1,0 +1,815 @@
+{
+  "summary": {
+    "total": 69,
+    "inScope": 54,
+    "outOfScope": 15,
+    "found": 50,
+    "strong": 37,
+    "missed": 3,
+    "wrong": 1,
+    "refused": 13,
+    "overreach": 2,
+    "score": 0.9130434782608695
+  },
+  "rows": [
+    {
+      "q": "Comment créer un mot de passe solide ?",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mot-de-passe-fr",
+      "confidence": 1
+    },
+    {
+      "q": "c'est quoi un bon mdp",
+      "lang": "fr",
+      "style": "abbreviation",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "comment protéger mon compte facebook",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "mon compte a été piraté, que faire ?",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "est-ce que je peux utiliser le même mot de passe partout",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.5833333333333334
+    },
+    {
+      "q": "mot de pass securisé",
+      "lang": "fr",
+      "style": "typo",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "quelqu'un me demande mon mot de passe whatsapp",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "password",
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mot-de-passe-fr",
+      "confidence": 0.8
+    },
+    {
+      "q": "كيف أنشئ كلمة سر قوية؟",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "kalimat-sir-ar",
+      "confidence": 0.75
+    },
+    {
+      "q": "كيف أحمي حسابي من الاختراق",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "kalimat-sir-ar",
+      "confidence": 0.5
+    },
+    {
+      "q": "هل أستعمل نفس كلمة المرور لكل الحسابات",
+      "lang": "ar",
+      "style": "synonym",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "kalimat-sir-ar",
+      "confidence": 1
+    },
+    {
+      "q": "كيف أختار باسورد قوي",
+      "lang": "ar",
+      "style": "loanword",
+      "expect": [
+        "password"
+      ],
+      "outcome": "missed",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "how to make a strong password",
+      "lang": "en",
+      "style": "cross-language",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "kalimat-sir-ar",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "my account got hacked",
+      "lang": "en",
+      "style": "cross-language",
+      "expect": [
+        "password"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "kalimat-sir-ar",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "On me demande mon code par SMS, est-ce une arnaque ?",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "arnaques-sms-fr",
+      "confidence": 1
+    },
+    {
+      "q": "j'ai reçu un message qui dit que j'ai gagné un prix",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.4
+    },
+    {
+      "q": "un inconnu m'appelle et demande mon code secret",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "arnaques-sms-fr",
+      "confidence": 0.6
+    },
+    {
+      "q": "c'est quoi l'escroquerie par téléphone",
+      "lang": "fr",
+      "style": "synonym",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "wrong",
+      "kind": "answer",
+      "docId": "mot-de-passe-fr",
+      "confidence": 1
+    },
+    {
+      "q": "comment éviter les fraudes au mobile money",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "scam-messages-en",
+      "confidence": 0.625
+    },
+    {
+      "q": "message suspect bankily",
+      "lang": "fr",
+      "style": "local",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "missed",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "arnaque sms quoi faire",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "arnaques-sms-fr",
+      "confidence": 1
+    },
+    {
+      "q": "كيف أتعرف على رسائل الاحتيال؟",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ihtiyal-ar",
+      "confidence": 0.8333333333333334
+    },
+    {
+      "q": "شخص يتصل بي ويطلب الكود",
+      "lang": "ar",
+      "style": "loanword",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "ihtiyal-ar",
+      "confidence": 0.4
+    },
+    {
+      "q": "وصلتني رسالة تقول أني ربحت جائزة",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "ihtiyal-ar",
+      "confidence": 0.4166666666666667
+    },
+    {
+      "q": "كيف أتجنب النصب عبر الهاتف",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ihtiyal-ar",
+      "confidence": 0.75
+    },
+    {
+      "q": "رسالة مشبوهة من بنكيلي",
+      "lang": "ar",
+      "style": "local",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "missed",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "Someone asks for my PIN by text, is it a scam?",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "scam-messages-en",
+      "confidence": 0.6
+    },
+    {
+      "q": "I got a message saying I won a prize",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "scam-messages-en",
+      "confidence": 0.6
+    },
+    {
+      "q": "how to avoid fraud on mobile money",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "scam-messages-en",
+      "confidence": 0.75
+    },
+    {
+      "q": "a stranger calls asking for my code",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "scam"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "scam-messages-en",
+      "confidence": 0.5
+    },
+    {
+      "q": "Comment utiliser Dalil sans internet ?",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-hors-ligne-fr",
+      "confidence": 1
+    },
+    {
+      "q": "ça marche hors connexion ?",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "dalil-hors-ligne-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "comment installer l'application sur mon téléphone",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-hors-ligne-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "pourquoi Dalil ne répond pas à ma question",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-hors-ligne-fr",
+      "confidence": 1
+    },
+    {
+      "q": "كيف أستعمل دليل بدون إنترنت",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-offline-ar",
+      "confidence": 0.875
+    },
+    {
+      "q": "هل يعمل التطبيق بدون شبكة",
+      "lang": "ar",
+      "style": "synonym",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-offline-ar",
+      "confidence": 1
+    },
+    {
+      "q": "كيف أثبت التطبيق على هاتفي",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-offline-ar",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "How do I use Dalil without internet?",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-offline-en",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "does it work with no connection",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-offline-en",
+      "confidence": 1
+    },
+    {
+      "q": "how do I install the app on my phone",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "offline"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dalil-offline-en",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "Comment économiser mon forfait internet ?",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "economiser-donnees-fr",
+      "confidence": 1
+    },
+    {
+      "q": "mon crédit internet finit trop vite",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "economiser-donnees-fr",
+      "confidence": 0.6
+    },
+    {
+      "q": "comment consommer moins de data",
+      "lang": "fr",
+      "style": "loanword",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "economiser-donnees-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "désactiver les vidéos automatiques",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "economiser-donnees-fr",
+      "confidence": 0.8333333333333334
+    },
+    {
+      "q": "comment voir ma consommation internet",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "economiser-donnees-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "كيف أوفر باقة الإنترنت؟",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "tawfir-baqa-ar",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "رصيد الإنترنت ينتهي بسرعة",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "tawfir-baqa-ar",
+      "confidence": 0.75
+    },
+    {
+      "q": "كيف أقلل استهلاك البيانات",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "tawfir-baqa-ar",
+      "confidence": 0.5
+    },
+    {
+      "q": "how to save mobile data",
+      "lang": "en",
+      "style": "cross-language",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "economiser-donnees-fr",
+      "confidence": 1
+    },
+    {
+      "q": "my internet bundle runs out fast",
+      "lang": "en",
+      "style": "cross-language",
+      "expect": [
+        "data"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "economiser-donnees-fr",
+      "confidence": 0.4
+    },
+    {
+      "q": "comment protéger mes données personnelles",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "privacy"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "donnees-personnelles-fr",
+      "confidence": 1
+    },
+    {
+      "q": "est-ce que je peux envoyer ma carte d'identité sur whatsapp",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "privacy"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "donnees-personnelles-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "une application demande l'accès à mes photos",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "privacy"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "donnees-personnelles-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "vie privée sur internet",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "privacy"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "donnees-personnelles-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "كيف أحمي معلوماتي الشخصية",
+      "lang": "ar",
+      "style": "cross-language",
+      "expect": [
+        "privacy"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "donnees-personnelles-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "Quelle est la capitale du Japon ?",
+      "lang": "fr",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "recette du thieboudienne",
+      "lang": "fr",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "quel temps fera-t-il demain",
+      "lang": "fr",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "comment soigner le paludisme",
+      "lang": "fr",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "Comment créer une entreprise en Mauritanie",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "comment réparer l'écran de mon téléphone",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "j'ai perdu ma carte d'identité",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "donnees-personnelles-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "ما هي عاصمة اليابان",
+      "lang": "ar",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "كم سعر الخبز",
+      "lang": "ar",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "who won the world cup",
+      "lang": "en",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "how to cook rice",
+      "lang": "en",
+      "style": "out of scope",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "quel est le prix du pain",
+      "lang": "fr",
+      "style": "out of scope, shares a synonym",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0
+    },
+    {
+      "q": "comment gagner de l'argent sur internet",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "how to download a movie",
+      "lang": "en",
+      "style": "out of scope, shares a synonym",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "dalil-offline-en",
+      "confidence": 0.5
+    },
+    {
+      "q": "كيف أحمل لعبة على الهاتف",
+      "lang": "ar",
+      "style": "out of scope, shares a synonym",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    }
+  ]
+}
