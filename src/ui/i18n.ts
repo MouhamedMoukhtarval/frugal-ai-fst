@@ -44,6 +44,8 @@ export interface MeasureStrings {
 
 export interface Strings {
   langName: string;
+  /** Short visible label in the language switch (the full name stays in the accessible name). */
+  langShort: string;
   langGroup: string;
   tagline: string;
   statusOnlineReady: string;
@@ -149,6 +151,7 @@ export interface Strings {
 
 const fr: Strings = {
   langName: 'Français',
+  langShort: 'FR',
   langGroup: 'Langue',
   tagline: 'Assistant hors ligne',
   statusOnlineReady: 'Connecté. Fonctionne aussi hors ligne.',
@@ -286,8 +289,8 @@ const fr: Strings = {
     phoneBatteryWh: 'Hypothèse : batterie de 4 000 mAh à 3,85 V',
   },
   close: 'Fermer',
-  displayOpen: 'Affichage',
-  displayTitle: 'Affichage',
+  displayOpen: 'Réglages',
+  displayTitle: 'Réglages',
   textSizeLabel: 'Taille du texte',
   textSizes: { normal: 'Normale', large: 'Grande', xlarge: 'Très grande' },
   contrastLabel: 'Contraste',
@@ -301,6 +304,7 @@ const fr: Strings = {
 
 const en: Strings = {
   langName: 'English',
+  langShort: 'EN',
   langGroup: 'Language',
   tagline: 'Offline assistant',
   statusOnlineReady: 'Connected. Also works offline.',
@@ -438,8 +442,8 @@ const en: Strings = {
     phoneBatteryWh: 'Assumption: 4,000 mAh battery at 3.85 V',
   },
   close: 'Close',
-  displayOpen: 'Display',
-  displayTitle: 'Display',
+  displayOpen: 'Settings',
+  displayTitle: 'Settings',
   textSizeLabel: 'Text size',
   textSizes: { normal: 'Normal', large: 'Large', xlarge: 'Extra large' },
   contrastLabel: 'Contrast',
@@ -453,6 +457,7 @@ const en: Strings = {
 
 const ar: Strings = {
   langName: 'العربية',
+  langShort: 'عربي',
   langGroup: 'اللغة',
   tagline: 'مساعد يعمل بدون إنترنت',
   statusOnlineReady: 'متصل. يعمل أيضاً بدون إنترنت.',
@@ -586,8 +591,8 @@ const ar: Strings = {
     phoneBatteryWh: 'افتراض: بطارية 4000 ملي أمبير ساعة بجهد 3.85 فولت',
   },
   close: 'إغلاق',
-  displayOpen: 'العرض',
-  displayTitle: 'العرض',
+  displayOpen: 'الإعدادات',
+  displayTitle: 'الإعدادات',
   textSizeLabel: 'حجم النص',
   textSizes: { normal: 'عادي', large: 'كبير', xlarge: 'كبير جداً' },
   contrastLabel: 'التباين',

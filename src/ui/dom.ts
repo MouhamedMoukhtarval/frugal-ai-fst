@@ -60,6 +60,8 @@ const ICONS = {
   apps: ['M5 5h5v5H5z', 'M14 5h5v5h-5z', 'M5 14h5v5H5z', 'M14 14h5v5h-5z'],
   speaker: ['M11 5L6 9H3v6h3l5 4z', 'M15.5 8.5a5 5 0 0 1 0 7', 'M18.5 5.5a9 9 0 0 1 0 13'],
   textSize: ['M3 7V5h11v2', 'M8.5 5v14', 'M6.5 19h4', 'M14 12v-1h7v1', 'M17.5 11v8', 'M16 19h3'],
+  settings: ['M4 7h9', 'M17 7h3', 'M15 5v4', 'M4 17h3', 'M11 17h9', 'M9 15v4'],
+  gauge: ['M4 15a8 8 0 1 1 16 0', 'M12 15l4-5', 'M4 19h16'],
 } as const;
 
 export type IconName = keyof typeof ICONS;

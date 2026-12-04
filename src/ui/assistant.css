@@ -96,8 +96,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--dl-space-3) var(--dl-space-4);
-  padding: var(--dl-space-3) var(--dl-space-4);
+  gap: var(--dl-space-2);
+  padding: var(--dl-space-2) var(--dl-space-4);
   border-block-end: var(--dl-border-width) solid var(--dl-edge);
   background: var(--dl-bg-float);
   color: var(--dl-text-on-header);
@@ -110,13 +110,13 @@ button {
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--dl-space-3);
+  gap: var(--dl-space-2);
   margin: 0;
 }
 
 .brand .logo {
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
+  inline-size: 2rem;
+  block-size: 2rem;
 }
 
 .brand-words {
@@ -141,7 +141,8 @@ button {
 
 .brand-ar {
   font-family: var(--dl-font-arabic);
-  color: var(--dl-brand-accent);
+  font-weight: var(--dl-weight-regular);
+  color: var(--dl-text-muted);
   letter-spacing: 0;
 }
 
@@ -150,16 +151,14 @@ button {
   color: var(--dl-text-on-header-muted);
 }
 
+/* Connection status: a line under the question box, next to the privacy note. */
 .status {
   display: inline-flex;
   align-items: center;
   gap: var(--dl-space-2);
   margin: 0;
-  margin-inline-start: auto;
-  padding: var(--dl-space-1) var(--dl-space-3);
-  border: 1px solid var(--dl-border-on-header);
-  border-radius: var(--dl-radius-pill);
   font-size: var(--dl-text-xs);
+  color: var(--dl-text-muted);
 }
 
 .dot {
@@ -181,6 +180,7 @@ button {
 
 .langs {
   display: inline-flex;
+  margin-inline-start: auto;
   padding: 2px;
   border: 1px solid var(--dl-border-on-header);
   border-radius: var(--dl-radius-pill);
@@ -188,7 +188,8 @@ button {
 
 .lang {
   min-block-size: var(--dl-target-compact);
-  padding: var(--dl-space-1) var(--dl-space-3);
+  min-inline-size: var(--dl-target-compact);
+  padding: var(--dl-space-1) var(--dl-space-2);
   border: 0;
   border-radius: var(--dl-radius-pill);
   background: transparent;
@@ -197,7 +198,8 @@ button {
 }
 
 .lang[aria-pressed='true'] {
-  background: var(--dl-bg-selected);
+  background: var(--dl-bg-hover);
+  box-shadow: inset 0 0 0 var(--dl-border-width) var(--dl-border);
   color: var(--dl-text);
   font-weight: var(--dl-weight-medium);
 }
@@ -374,7 +376,7 @@ button {
   margin-block-end: var(--dl-space-6);
 }
 
-/* The question, written in the night sky: large serif, no bubble, a gold star before it. */
+/* The question, written in the night sky: large serif, no bubble. */
 .question {
   align-self: flex-end;
   max-inline-size: var(--dl-bubble-max);
@@ -387,14 +389,7 @@ button {
   overflow-wrap: anywhere;
 }
 
-.question::before {
-  content: '✦';
-  margin-inline-end: var(--dl-space-2);
-  font-family: var(--dl-font-latin);
-  font-size: 0.7em;
-  vertical-align: 0.15em;
-  color: var(--dl-gold);
-}
+
 
 .reply-head {
   display: flex;
@@ -436,13 +431,12 @@ button {
   color: var(--dl-neutral-text);
 }
 
-/* Answer card: a solid night surface. */
+/* Answer card: a solid night surface that reads like a page (no shadow, room to breathe). */
 .card {
-  padding: var(--dl-space-5);
+  padding: var(--dl-space-5) clamp(var(--dl-space-5), 5vw, var(--dl-space-7));
   border: var(--dl-border-width) solid var(--dl-edge);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-surface);
-  box-shadow: var(--dl-shadow);
 }
 
 /* The one motion per answer: its star lights up, then the answer appears. */
@@ -512,6 +506,7 @@ button {
 .passage {
   margin-block-start: var(--dl-space-4);
   font-size: var(--dl-text-read);
+  line-height: var(--dl-leading-read);
 }
 
 /* Other strong sections of the same document: one card, a quiet divider, headings first. */
@@ -534,6 +529,10 @@ button {
   line-height: var(--dl-leading-arabic);
 }
 
+.passage p + p {
+  margin-block-start: var(--dl-space-4);
+}
+
 .passage[dir='ltr'] {
   font-family: var(--dl-font-latin);
 }
@@ -552,7 +551,7 @@ button {
 }
 
 .passage li::marker {
-  color: var(--dl-gold);
+  color: var(--dl-text-muted);
 }
 
 /* Citation: trust indicator */
@@ -765,14 +764,41 @@ a.cite-chip:hover {
   padding: 0 var(--dl-space-3) var(--dl-space-2);
 }
 
-/* One night bar holds the question box and the privacy line. */
+/* One night bar holds the question box once a conversation starts. */
 .composer {
   border-block-start: var(--dl-border-width) solid var(--dl-edge);
   background: var(--dl-bg-float);
 }
 
-.composer > .column {
+.composer[hidden] {
+  display: none;
+}
+
+.composer > .dock {
   padding: var(--dl-space-3) 0 var(--dl-space-1);
+}
+
+/* Home screen: the question box right under the title. */
+.dock-slot {
+  margin-block: 0 var(--dl-space-6);
+}
+
+.dock-slot .prompt {
+  box-shadow: var(--dl-shadow);
+}
+
+/* Status and privacy under the question box, on one quiet line when they fit. */
+.dock-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 var(--dl-space-3);
+  margin-block-start: var(--dl-space-2);
+}
+
+.dock-slot .dock-meta {
+  justify-content: start;
 }
 
 .prompt {
@@ -882,10 +908,8 @@ a.cite-chip:hover {
 }
 
 .hint {
-  margin: var(--dl-space-1) 0 0;
-  padding: 0 var(--dl-space-3);
+  margin: 0;
   font-size: var(--dl-text-xs);
-  text-align: center;
   color: var(--dl-text-muted);
 }
 
@@ -1148,17 +1172,13 @@ a.cite-chip:hover {
 }
 
 @media (max-width: 34rem) {
-  .bar {
-    padding-inline: var(--dl-space-4);
-  }
-
   .tagline {
     display: none;
   }
 
-  .status {
-    order: 3;
-    margin-inline-start: 0;
+  /* During a conversation on a phone, the bottom bar keeps only the status; privacy is on the home screen. */
+  .composer .hint {
+    display: none;
   }
 }
 
@@ -1329,6 +1349,11 @@ a.cite-chip:hover {
   gap: var(--dl-space-2);
 }
 
+.bar .icon-button {
+  inline-size: var(--dl-target-compact);
+  block-size: var(--dl-target-compact);
+}
+
 .panel {
   padding: var(--dl-space-5);
   border: var(--dl-border-width) solid var(--dl-edge);
@@ -1376,9 +1401,9 @@ a.cite-chip:hover {
 }
 
 .choice-option:has(input:checked) {
-  border-color: var(--dl-action-bg);
-  box-shadow: inset 0 0 0 1px var(--dl-action-bg);
-  background: var(--dl-ok-bg);
+  border-color: var(--dl-text);
+  box-shadow: inset 0 0 0 1px var(--dl-text);
+  background: var(--dl-bg-hover);
 }
 
 .choice-option:has(input:focus-visible) {
@@ -1435,6 +1460,32 @@ a.cite-chip:hover {
   margin: 0 0 var(--dl-space-1);
   font-size: var(--dl-text-xs);
   color: var(--dl-text-muted);
+}
+
+.panel-links {
+  display: grid;
+  gap: var(--dl-space-2);
+  margin-block-start: var(--dl-space-5);
+  padding-block-start: var(--dl-space-4);
+  border-block-start: var(--dl-border-width) solid var(--dl-border);
+}
+
+.panel-link {
+  display: flex;
+  align-items: center;
+  gap: var(--dl-space-3);
+  min-block-size: var(--dl-target);
+  padding: 0 var(--dl-space-4);
+  border: var(--dl-border-width) solid var(--dl-border);
+  border-radius: var(--dl-radius-control);
+  background: transparent;
+  font-size: var(--dl-text-sm);
+  font-weight: var(--dl-weight-medium);
+  text-align: start;
+}
+
+.panel-link:hover {
+  background: var(--dl-bg-hover);
 }
 
 :host([data-contrast='high']) .receipt {

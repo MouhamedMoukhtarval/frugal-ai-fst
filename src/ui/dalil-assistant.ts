@@ -86,15 +86,11 @@ export class DalilAssistant extends HTMLElement {
   readonly #privacy = h('span', {});
   readonly #syncLine = h('span', { class: 'sync' });
   readonly #hint = h('p', { class: 'hint' }, this.#privacy, ' ', this.#syncLine);
-  readonly #savingsButton = h(
-    'button',
-    { class: 'icon-button', type: 'button', onclick: () => void this.#openSavings() },
-    icon('receipt'),
-  );
+  /** One quiet header tool: settings (text size, contrast, savings and measurements). */
   readonly #displayButton = h(
     'button',
-    { class: 'icon-button', type: 'button', onclick: () => this.#openDisplay() },
-    icon('textSize'),
+    { class: 'icon-button', type: 'button', 'aria-haspopup': 'dialog', onclick: () => this.#openDisplay() },
+    icon('settings'),
   );
   readonly #dialog = h('dialog', { class: 'sheet' });
   readonly #composer = h('section', { class: 'composer' });
@@ -106,6 +102,12 @@ export class DalilAssistant extends HTMLElement {
     this.#counter,
     this.#submit,
   );
+  /**
+   * The question box with its status and privacy lines. On the home screen it
+   * sits under the title, at the center of attention; once a conversation
+   * starts it moves to the bottom bar.
+   */
+  readonly #dock = h('div', { class: 'column dock' });
   readonly #bar = h('header', { class: 'bar' });
   /** The header and question bar float over the log: keep its padding equal to their height. */
   readonly #resize = new ResizeObserver(() => {
@@ -157,18 +159,11 @@ export class DalilAssistant extends HTMLElement {
         logo('logo'),
         h('div', { class: 'brand-words' }, this.#brandHeading, this.#tagline),
       ),
-      this.#status,
       this.#langs,
-      h('div', { class: 'tools' }, this.#displayButton, this.#savingsButton),
+      h('div', { class: 'tools' }, this.#displayButton),
     );
-    this.#composer.append(
-      h(
-        'div',
-        { class: 'column' },
-        this.#prompt,
-        this.#hint,
-      ),
-    );
+    this.#dock.append(this.#prompt, h('div', { class: 'dock-meta' }, this.#status, this.#hint));
+    this.#composer.append(this.#dock);
     this.#setupDialog();
   }
 
@@ -323,8 +318,6 @@ export class DalilAssistant extends HTMLElement {
       h('span', {}, t[STATUS_TEXT[key]] as string),
     );
     this.#renderLangs(state.lang, t);
-    this.#savingsButton.setAttribute('aria-label', t.savingsOpen);
-    this.#savingsButton.title = t.savingsOpen;
     this.#displayButton.setAttribute('aria-label', t.displayOpen);
     this.#displayButton.title = t.displayOpen;
 
@@ -427,7 +420,8 @@ export class DalilAssistant extends HTMLElement {
             'aria-pressed': String(lang === current),
             onclick: () => this.#store?.setLang(lang),
           },
-          STRINGS[lang].langName,
+          h('span', {}, STRINGS[lang].langShort),
+          h('span', { class: 'visually-hidden' }, ` ${STRINGS[lang].langName}`),
         ),
       ),
     );
@@ -436,6 +430,9 @@ export class DalilAssistant extends HTMLElement {
   #renderLog(state: AssistantState, t: Strings): void {
     const kind = state.status !== 'ready' ? state.status : state.turns.length ? 'turns' : 'empty';
     const sameView = this.#view.kind === kind && this.#view.lang === state.lang;
+    // Before the log is redrawn: the home screen holds the question box, and removing it would drop focus.
+    const dockFocused = this.#dock.contains(this.#root.activeElement);
+    if (kind !== 'empty' && this.#dock.parentElement !== this.#composer) this.#composer.append(this.#dock);
 
     if (kind === 'turns' && sameView) {
       // Append only new turns so earlier answers are not re-animated.
@@ -448,9 +445,18 @@ export class DalilAssistant extends HTMLElement {
     } else if (!sameView || kind === 'empty') {
       this.#column.replaceChildren(...this.#renderView(kind, state, t));
     }
+    this.#placeDock(kind === 'empty', dockFocused);
     const latest = state.turns.at(-1);
     if (kind === 'turns' && latest && state.turns.length > this.#view.turns) this.#announce(latest, t);
     this.#view = { kind, lang: state.lang, turns: state.turns.length };
+  }
+
+  /** Home screen: the question box under the title. Conversation: in the bottom bar. Focus follows it. */
+  #placeDock(home: boolean, hadFocus: boolean): void {
+    const target = home ? this.#column.querySelector('.dock-slot') : this.#composer;
+    this.#composer.hidden = home;
+    if (target && this.#dock.parentElement !== target) target.append(this.#dock);
+    if (hadFocus && !this.#dock.contains(this.#root.activeElement)) this.#input.focus();
   }
 
   #announce({ answer, question }: Turn, t: Strings): void {
@@ -516,6 +522,7 @@ export class DalilAssistant extends HTMLElement {
       this.#sky(state, t),
       h('p', { class: 'empty-title', role: 'heading', 'aria-level': this.#level(1) }, t.emptyTitle),
       h('p', { class: 'empty-body' }, t.emptyBody),
+      h('div', { class: 'dock-slot' }),
       state.examples.length ? h('p', { class: 'group-label' }, t.examplesLabel) : null,
       state.examples.length
         ? h(
@@ -788,6 +795,7 @@ export class DalilAssistant extends HTMLElement {
       displayPanel(state.prefs, STRINGS[state.lang], {
         setTextSize: (size) => store.setTextSize(size),
         setContrast: (contrast) => store.setContrast(contrast),
+        openSavings: (view) => void this.#openSavings(view).then(() => this.#focusKey(`tab-${view}`)),
       }),
     ]);
   }

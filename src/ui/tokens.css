@@ -129,6 +129,7 @@
   --dl-text-brand: calc(1.375rem * var(--dl-text-scale));
   --dl-leading-tight: 1.2;
   --dl-leading-body: 1.55;
+  --dl-leading-read: 1.7;
   --dl-leading-arabic: 1.8;
   --dl-weight-light: 300;
   --dl-weight-regular: 400;

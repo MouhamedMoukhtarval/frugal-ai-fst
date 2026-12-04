@@ -38,9 +38,9 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 121 KB (39 KB gzip) |
-| App shell cached by the service worker | 125 KB |
-| Embed script for the host app (`dalil.js`) | 117.4 KB (37.5 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 122.7 KB (39.3 KB gzip) |
+| App shell cached by the service worker | 127 KB |
+| Embed script for the host app (`dalil.js`) | 119.1 KB (37.8 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest (with 46 synonyms) | 18.5 KB + 5.0 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
@@ -67,7 +67,7 @@ Limits: Chrome slows the CPU but not the GPU; the design uses no blur, so the GP
 
 ## Live measurements (in the app)
 
-Receipt button in the header → **Mesures**. Every value is measured in the browser that opens it, on that device; nothing is estimated, and what a browser does not expose is shown as "not available".
+**Réglages** (header) → **Mesures**, or the receipt link under any answer. Every value is measured in the browser that opens it, on that device; nothing is estimated, and what a browser does not expose is shown as "not available".
 
 | Group | Measured | How |
 |---|---|---|
@@ -84,6 +84,7 @@ Receipt button in the header → **Mesures**. Every value is measured in the bro
 *Dalil* means guide, and desert travellers find their way by the stars.
 
 - **A constellation on the home screen**: each question asked lights the next star and draws the line to it; the last is the guide star. The count is kept between visits, so the sky fills up with use. One small inline SVG; the stars light up one after another when the page opens. Mirrored in Arabic, so the path leads the reading way.
+- **Calm and spacious**: one header row (name, language, settings); on the home screen the question box sits right under the title, then moves to the bottom bar once the conversation starts (focus follows it). Answers read like a page: serif titles, 1.7 line spacing, no shadows. Gold is kept for what matters: the stars, the logo, the send button and keyboard focus.
 - **Questions are written in the night sky**, in a large serif with a gold star, not in chat bubbles; answers sit on solid night-blue cards. When an answer arrives, its star kindles, then the card appears.
 - **Frugal by construction**: no blur and no transparency effects anywhere (nothing for a cheap phone's GPU to compute), no image (the star field is four tiled CSS gradients, faded out where text is read), no web font (the serif and the Naskh are the device's own).
 - **Dark first, "Aube" (dawn) in light mode** for reading in full sun. The horizon glow follows the device's clock (`?sky=dawn|day|dusk|night` fixes it for a demo).
@@ -120,7 +121,7 @@ An SMS holds 160 characters, but only 70 as soon as one character is outside the
 
 ## Accessibility
 
-- **Affichage panel** (header button): text size normal / large / extra large (one scale token), contrast like the device / standard / high. Choices and language are remembered on the device.
+- **Réglages panel** (the only header button): text size normal / large / extra large (one scale token), contrast like the device / standard / high. Choices and language are remembered on the device.
 - **High contrast**: follows the device setting (`prefers-contrast: more`) unless the user chooses; Windows forced-colors mode keeps borders and focus visible.
 - **Screen readers**: one short spoken message per answer ("Réponse trouvée : …, correspondance forte"); questions are `h2`, answer titles `h3`; landmarks for header, conversation and question box; native `<dialog>` for panels (focus trap, Esc, focus return).
 - **Keyboard**: logical Tab order; `/` jumps to the question box; after choosing a suggestion with the keyboard, focus returns to the question box (touch users do not get the keyboard popping up).
@@ -159,7 +160,7 @@ src/
     assistant.css       Component styles (tokens only, RTL-safe logical properties)
     i18n.ts             fr / ar / en strings and number formatting
     receipt.ts          Eco-receipt strip and savings ticket
-    display-panel.ts    Affichage panel (text size, contrast)
+    display-panel.ts    Réglages panel (text size, contrast, savings and measurements)
   main.ts           Composition root: wires adapters → store → element
 ```
 
@@ -268,7 +269,7 @@ IndexedDB database `dalil` (version 1):
 
 ## Embedding in the national challenge app
 
-`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 117.4 KB / 37.5 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
+`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 119.1 KB / 37.8 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
 
 ```html
 <script src="/dalil/dalil.js" defer></script>

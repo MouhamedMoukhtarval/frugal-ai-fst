@@ -3,12 +3,14 @@
  * (keyboard and screen-reader support come from the platform).
  */
 import { TEXT_SIZES, type Contrast, type Preferences, type TextSize } from '../domain/preferences.ts';
-import { h } from './dom.ts';
+import { h, icon } from './dom.ts';
 import type { Strings } from './i18n.ts';
 
 export interface DisplayActions {
   setTextSize(size: TextSize): void;
   setContrast(contrast: Contrast | null): void;
+  /** Open the savings ticket or the live measurements (same sheet). */
+  openSavings(view: 'savings' | 'measures'): void;
 }
 
 function option(name: string, value: string, checked: boolean, label: Node[], onChange: () => void): HTMLElement {
@@ -72,5 +74,21 @@ export function displayPanel(prefs: Preferences, t: Strings, actions: DisplayAct
     ),
     h('p', { class: 'panel-note' }, t.displayNote),
     h('p', { class: 'panel-note' }, t.shortcutHint),
+    h(
+      'div',
+      { class: 'panel-links' },
+      h(
+        'button',
+        { class: 'panel-link', type: 'button', onclick: () => actions.openSavings('savings') },
+        icon('receipt'),
+        h('span', {}, t.savingsOpen),
+      ),
+      h(
+        'button',
+        { class: 'panel-link', type: 'button', onclick: () => actions.openSavings('measures') },
+        icon('gauge'),
+        h('span', {}, t.measures.tab),
+      ),
+    ),
   );
 }
