@@ -41,7 +41,7 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 | App JavaScript (incl. CSS, 3 languages) | 122.7 KB (39.3 KB gzip) |
 | App shell cached by the service worker | 127 KB |
 | Embed script for the host app (`dalil.js`) | 119.1 KB (37.8 KB gzip) |
-| Documents (41 docs) + manifest (with 49 synonyms) | 93.0 KB + 10.2 KB |
+| Documents (59 docs) + manifest (with 49 synonyms) | 145.2 KB + 13.3 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
@@ -206,7 +206,7 @@ public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fi
 
 ## Answer quality: measured, not guessed
 
-`npm run eval` asks the real engine every question of [`content/eval/questions.json`](content/eval/questions.json): 118 questions in French, Arabic and English, written the way people ask (direct, paraphrase, abbreviation, loanword, typo, another language than the documents) including 20 that Dalil must **refuse** (out of scope, some sharing words with the documents). Each one ends as *found*, *missed*, *wrong* (answered from an unrelated document), *refused* or *overreach* (showed a document for an out-of-scope question). Details go to [`docs/measurements/eval.json`](docs/measurements/eval.json); a test keeps the score from getting worse.
+`npm run eval` asks the real engine every question of [`content/eval/questions.json`](content/eval/questions.json): 149 questions in French, Arabic and English, written the way people ask (direct, paraphrase, abbreviation, loanword, typo, another language than the documents) including 25 that Dalil must **refuse** (out of scope, some sharing words with the documents). Each one ends as *found*, *missed*, *wrong* (answered from an unrelated document), *refused* or *overreach* (showed a document for an out-of-scope question). Details go to [`docs/measurements/eval.json`](docs/measurements/eval.json); a test keeps the score from getting worse.
 
 | Engine | Score | Found (in scope) | Wrong | Refused (out of scope) |
 |---|---|---|---|---|
@@ -214,11 +214,12 @@ public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fi
 | + synonyms (`content/synonyms.json`) | 91 % (63/69) | 50/54 | 1 | 13/15 |
 | + section ranking, headings in users' words | 93 % (64/69) | 51/54 | 1 | 13/15 |
 | Phase 1 content (41 documents), 49 new questions | 86 % (102/118) | 89/98 | 5 | 13/20 |
-| + equivalents weigh half the user's own words, tags in users' words | **94 % (111/118)** | **98/98** | **0** | 13/20 |
+| + equivalents weigh half the user's own words, tags in users' words | 94 % (111/118) | 98/98 | 0 | 13/20 |
+| Phase 2 content (59 documents), 31 new questions | **93 % (138/149)** | **124/124** | **0** | 14/25 |
 
 The questions were written before tuning, and synonyms that only helped the test (associations such as "prix" → "cadeau") were removed: they would mislead on "le prix du pain". Remaining misses are listed by `npm run eval`.
 
-Honest limits: the phase 1 questions were written before the documents, but a few tags were then added in the words of questions that failed (*message suspect*, *mot de passe changé*), so 98/98 is optimistic for new questions. The 7 overreaches are real shared words: *"réparer l'écran de mon téléphone"* finds the lost-phone document, which mentions the screen lock; *"prix du pain"* finds the fake-sellers document ("prix bas"). Questions about fees and official numbers (*"combien coûte un transfert Bankily"*) get the general document, which says to ask the operator, never a number.
+Honest limits: the phase 1 questions were written before the documents, but a few tags were then added in the words of questions that failed (*message suspect*, *mot de passe changé*), so 98/98 is optimistic for new questions. The 11 overreaches are real shared words: *"réparer l'écran de mon téléphone"* finds the lost-phone document, which mentions the screen lock; *"prix du pain"* finds the fake-sellers document ("prix bas"). Questions about fees and official numbers (*"combien coûte un transfert Bankily"*) get the general document, which says to ask the operator, never a number.
 
 ## Answers that show the right section, and what goes with it
 

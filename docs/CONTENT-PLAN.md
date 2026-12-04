@@ -27,37 +27,37 @@
 | 6 | ★ Fausses offres d'emploi | written, to review | |
 | 7 | ★ Faux vendeurs sur Facebook et WhatsApp | written, to review | |
 | 8 | ★ « Un proche en difficulté » qui demande de l'argent | written, to review | |
-| 9 | Faux gains, loteries et cadeaux | new | |
+| 9 | Faux gains, loteries et cadeaux | written, to review | |
 | **Mobile money (Bankily, Masrvi, Sedad…)** ||||
 | 10 | ★ Utiliser le paiement mobile sans risque | written, to review | |
 | 11 | ★ Argent envoyé au mauvais numéro | written, to review | Official procedure, if any (otherwise: "contact your service") |
-| 12 | Faux agents et faux remboursements | new | |
+| 12 | Faux agents et faux remboursements | written, to review | |
 | **WhatsApp** ||||
 | 13 | ★ Compte WhatsApp volé (le code à 6 chiffres) | written, to review | |
 | 14 | ★ Fausses informations : vérifier avant de transférer | written, to review | |
-| 15 | Confidentialité WhatsApp : photo, statut, groupes | new | |
+| 15 | Confidentialité WhatsApp : photo, statut, groupes | written, to review | |
 | **Phone basics** ||||
 | 16 | ★ Téléphone perdu ou volé | written, to review | Operator SIM-blocking procedure (or generic) |
 | 17 | ★ Mémoire pleine : libérer de l'espace | written, to review | |
-| 18 | Mises à jour : pourquoi et comment | new | |
-| 19 | Installer une application sans risque | new | |
-| 20 | Économiser la batterie | new | |
+| 18 | Mises à jour : pourquoi et comment | written, to review | |
+| 19 | Installer une application sans risque | written, to review | |
+| 20 | Économiser la batterie | written, to review | |
 | **Internet and data** ||||
 | 21 | Économiser ses données mobiles | exists | |
 | 22 | ★ Wi-Fi public : les précautions | written, to review | |
 | **Privacy** ||||
 | 23 | Protéger ses données personnelles | exists | |
-| 24 | Photos et localisation : ce qu'on partage sans le savoir | new | |
+| 24 | Photos et localisation : ce qu'on partage sans le savoir | written, to review | |
 | **Family** ||||
 | 25 | ★ Protéger un parent âgé des arnaques | written, to review | |
 | 26 | ★ Enfants et téléphone : règles simples | written, to review | |
-| 27 | Harcèlement en ligne : que faire | new | Real support contacts, if any |
+| 27 | Harcèlement en ligne : que faire | written, to review | Real support contacts, if any |
 | **Using Dalil** ||||
 | 28 | Utiliser Dalil sans Internet | exists | |
-| 29 | Écouter et partager une réponse | new | |
+| 29 | Écouter et partager une réponse | written, to review | |
 
 **Phase 1 (written 2026-12-04, 30 documents, awaiting team review):** the 15 ★ topics plus the 5 existing ones = 20 topics, 41 documents in French and Arabic (English kept for the first three).
-**Phase 2:** the other 7 topics, once phase 1 is reviewed.
+**Phase 2 (written 2026-12-04, 18 documents, awaiting team review):** the other 9 topics. Harassment gives no phone number: the team should add real support contacts if they exist.
 
 ## With each phase
 

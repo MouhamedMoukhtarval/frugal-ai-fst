@@ -81,6 +81,42 @@
     "children": [
       "enfants-telephone-fr",
       "atfal-hatif-ar"
+    ],
+    "prizes": [
+      "faux-gains-fr",
+      "jawaiz-wahmiya-ar"
+    ],
+    "fake-agents": [
+      "faux-agents-fr",
+      "wukala-muzayafun-ar"
+    ],
+    "whatsapp-privacy": [
+      "whatsapp-confidentialite-fr",
+      "whatsapp-khususiya-ar"
+    ],
+    "updates": [
+      "mises-a-jour-fr",
+      "tahdithat-ar"
+    ],
+    "install-app": [
+      "installer-application-fr",
+      "tathbit-tatbiq-ar"
+    ],
+    "battery": [
+      "batterie-fr",
+      "batariya-ar"
+    ],
+    "photos-location": [
+      "photos-localisation-fr",
+      "suwar-mawqi-ar"
+    ],
+    "harassment": [
+      "harcelement-fr",
+      "taharrush-ar"
+    ],
+    "listen-share": [
+      "ecouter-partager-fr",
+      "istima-musharaka-ar"
     ]
   },
   "questions": [
@@ -191,7 +227,8 @@
       "lang": "fr",
       "expect": [
         "scam",
-        "phishing"
+        "phishing",
+        "prizes"
       ],
       "style": "paraphrase"
     },
@@ -250,7 +287,10 @@
     {
       "q": "وصلتني رسالة تقول أني ربحت جائزة",
       "lang": "ar",
-      "expect": "scam",
+      "expect": [
+        "scam",
+        "prizes"
+      ],
       "style": "paraphrase"
     },
     {
@@ -310,7 +350,10 @@
     {
       "q": "comment installer l'application sur mon téléphone",
       "lang": "fr",
-      "expect": "offline",
+      "expect": [
+        "offline",
+        "install-app"
+      ],
       "style": "direct"
     },
     {
@@ -334,7 +377,10 @@
     {
       "q": "كيف أثبت التطبيق على هاتفي",
       "lang": "ar",
-      "expect": "offline",
+      "expect": [
+        "offline",
+        "install-app"
+      ],
       "style": "direct"
     },
     {
@@ -430,7 +476,11 @@
     {
       "q": "une application demande l'accès à mes photos",
       "lang": "fr",
-      "expect": "privacy",
+      "expect": [
+        "privacy",
+        "install-app",
+        "photos-location"
+      ],
       "style": "paraphrase"
     },
     {
@@ -686,8 +736,9 @@
       "q": "quelqu'un dit qu'il m'a envoyé de l'argent par erreur et veut que je le renvoie",
       "lang": "fr",
       "expect": [
-        "wrong-number",
-        "scam"
+        "fake-agents",
+        "scam",
+        "wrong-number"
       ],
       "style": "situation"
     },
@@ -840,6 +891,192 @@
     },
     {
       "q": "ما هي أفضل وظيفة في موريتانيا",
+      "lang": "ar",
+      "expect": null,
+      "style": "out of scope, shares words"
+    },
+    {
+      "q": "on me dit que j'ai gagné une voiture, je dois payer les frais",
+      "lang": "fr",
+      "expect": "prizes",
+      "style": "situation"
+    },
+    {
+      "q": "loterie gratuite sur facebook, c'est vrai ?",
+      "lang": "fr",
+      "expect": "prizes",
+      "style": "direct"
+    },
+    {
+      "q": "قالوا لي ربحت جائزة ويطلبون مصاريف الإرسال",
+      "lang": "ar",
+      "expect": "prizes",
+      "style": "situation"
+    },
+    {
+      "q": "un agent Bankily m'appelle pour me rembourser",
+      "lang": "fr",
+      "expect": "fake-agents",
+      "style": "situation"
+    },
+    {
+      "q": "شخص يقول إنه وكيل ويريد أن يعيد لي المال",
+      "lang": "ar",
+      "expect": "fake-agents",
+      "style": "situation"
+    },
+    {
+      "q": "cacher ma photo de profil whatsapp",
+      "lang": "fr",
+      "expect": "whatsapp-privacy",
+      "style": "direct"
+    },
+    {
+      "q": "qui peut m'ajouter aux groupes whatsapp",
+      "lang": "fr",
+      "expect": "whatsapp-privacy",
+      "style": "direct"
+    },
+    {
+      "q": "كيف أخفي حالتي في واتساب عن بعض الناس",
+      "lang": "ar",
+      "expect": "whatsapp-privacy",
+      "style": "direct"
+    },
+    {
+      "q": "pourquoi faire les mises à jour du téléphone",
+      "lang": "fr",
+      "expect": "updates",
+      "style": "direct"
+    },
+    {
+      "q": "mon téléphone demande une mise à jour, je dois accepter ?",
+      "lang": "fr",
+      "expect": "updates",
+      "style": "situation"
+    },
+    {
+      "q": "هل يجب أن أحدث التطبيقات",
+      "lang": "ar",
+      "expect": "updates",
+      "style": "direct"
+    },
+    {
+      "q": "comment savoir si une application est dangereuse",
+      "lang": "fr",
+      "expect": "install-app",
+      "style": "direct"
+    },
+    {
+      "q": "télécharger une appli en dehors du play store",
+      "lang": "fr",
+      "expect": "install-app",
+      "style": "paraphrase"
+    },
+    {
+      "q": "تطبيق يطلب الوصول إلى جهات الاتصال",
+      "lang": "ar",
+      "expect": "install-app",
+      "style": "situation"
+    },
+    {
+      "q": "ma batterie se vide trop vite",
+      "lang": "fr",
+      "expect": "battery",
+      "style": "situation"
+    },
+    {
+      "q": "comment économiser la batterie",
+      "lang": "fr",
+      "expect": "battery",
+      "style": "direct"
+    },
+    {
+      "q": "البطارية تنتهي بسرعة",
+      "lang": "ar",
+      "expect": "battery",
+      "style": "situation"
+    },
+    {
+      "q": "est-ce qu'une photo montre où je suis",
+      "lang": "fr",
+      "expect": "photos-location",
+      "style": "paraphrase"
+    },
+    {
+      "q": "désactiver la localisation",
+      "lang": "fr",
+      "expect": "photos-location",
+      "style": "direct"
+    },
+    {
+      "q": "هل الصور تكشف مكاني",
+      "lang": "ar",
+      "expect": "photos-location",
+      "style": "paraphrase"
+    },
+    {
+      "q": "quelqu'un m'insulte et me menace sur facebook",
+      "lang": "fr",
+      "expect": "harassment",
+      "style": "situation"
+    },
+    {
+      "q": "harcèlement en ligne que faire",
+      "lang": "fr",
+      "expect": "harassment",
+      "style": "direct"
+    },
+    {
+      "q": "شخص يهددني بنشر صوري",
+      "lang": "ar",
+      "expect": "harassment",
+      "style": "situation"
+    },
+    {
+      "q": "dalil peut lire la réponse à voix haute ?",
+      "lang": "fr",
+      "expect": "listen-share",
+      "style": "direct"
+    },
+    {
+      "q": "envoyer une réponse à ma mère par sms",
+      "lang": "fr",
+      "expect": "listen-share",
+      "style": "situation"
+    },
+    {
+      "q": "كيف أستمع إلى الإجابة",
+      "lang": "ar",
+      "expect": "listen-share",
+      "style": "direct"
+    },
+    {
+      "q": "quel est le meilleur téléphone pour la batterie",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope, shares words"
+    },
+    {
+      "q": "combien coûte une mise à jour",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope, shares words"
+    },
+    {
+      "q": "où acheter un billet de loterie",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope, shares words"
+    },
+    {
+      "q": "comment devenir agent Bankily",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope (official procedure)"
+    },
+    {
+      "q": "كيف أنشر صوري في إنستغرام",
       "lang": "ar",
       "expect": null,
       "style": "out of scope, shares words"

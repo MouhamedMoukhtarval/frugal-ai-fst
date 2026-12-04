@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total": 118,
-    "inScope": 98,
-    "outOfScope": 20,
-    "found": 98,
-    "strong": 80,
+    "total": 149,
+    "inScope": 124,
+    "outOfScope": 25,
+    "found": 124,
+    "strong": 108,
     "missed": 0,
     "wrong": 0,
-    "refused": 13,
-    "overreach": 7,
+    "refused": 14,
+    "overreach": 11,
     "pending": 0,
-    "score": 0.940677966101695
+    "score": 0.9261744966442953
   },
   "rows": [
     {
@@ -195,12 +195,13 @@
       "style": "paraphrase",
       "expect": [
         "scam",
-        "phishing"
+        "phishing",
+        "prizes"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.6
+      "docId": "faux-gains-fr",
+      "confidence": 1
     },
     {
       "q": "un inconnu m'appelle et demande mon code secret",
@@ -295,12 +296,13 @@
       "lang": "ar",
       "style": "paraphrase",
       "expect": [
-        "scam"
+        "scam",
+        "prizes"
       ],
       "outcome": "found",
-      "kind": "partial",
-      "docId": "ihtiyal-ar",
-      "confidence": 0.5
+      "kind": "answer",
+      "docId": "jawaiz-wahmiya-ar",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "كيف أتجنب النصب عبر الهاتف",
@@ -405,11 +407,12 @@
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "offline"
+        "offline",
+        "install-app"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "dalil-hors-ligne-fr",
+      "docId": "installer-application-fr",
       "confidence": 0.6666666666666666
     },
     {
@@ -446,18 +449,19 @@
       "outcome": "found",
       "kind": "answer",
       "docId": "dalil-offline-ar",
-      "confidence": 0.75
+      "confidence": 1
     },
     {
       "q": "كيف أثبت التطبيق على هاتفي",
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "offline"
+        "offline",
+        "install-app"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "dalil-offline-ar",
+      "docId": "tathbit-tatbiq-ar",
       "confidence": 0.6666666666666666
     },
     {
@@ -645,12 +649,14 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
-        "privacy"
+        "privacy",
+        "install-app",
+        "photos-location"
       ],
       "outcome": "found",
-      "kind": "partial",
-      "docId": "donnees-personnelles-fr",
-      "confidence": 0.5
+      "kind": "answer",
+      "docId": "installer-application-fr",
+      "confidence": 1
     },
     {
       "q": "vie privée sur internet",
@@ -793,7 +799,7 @@
       "expect": null,
       "outcome": "overreach",
       "kind": "partial",
-      "docId": "faux-vendeurs-fr",
+      "docId": "faux-gains-fr",
       "confidence": 0.5
     },
     {
@@ -1110,13 +1116,14 @@
       "lang": "fr",
       "style": "situation",
       "expect": [
-        "wrong-number",
-        "scam"
+        "fake-agents",
+        "scam",
+        "wrong-number"
       ],
       "outcome": "found",
-      "kind": "partial",
-      "docId": "mauvais-numero-fr",
-      "confidence": 0.5
+      "kind": "answer",
+      "docId": "faux-agents-fr",
+      "confidence": 0.625
     },
     {
       "q": "on m'a volé mon WhatsApp",
@@ -1386,7 +1393,7 @@
       "expect": null,
       "outcome": "overreach",
       "kind": "answer",
-      "docId": "mauvais-numero-fr",
+      "docId": "faux-agents-fr",
       "confidence": 0.75
     },
     {
@@ -1408,6 +1415,368 @@
       "kind": "unknown",
       "docId": null,
       "confidence": 0.3333333333333333
+    },
+    {
+      "q": "on me dit que j'ai gagné une voiture, je dois payer les frais",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "prizes"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "faux-gains-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "loterie gratuite sur facebook, c'est vrai ?",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "prizes"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "faux-gains-fr",
+      "confidence": 0.625
+    },
+    {
+      "q": "قالوا لي ربحت جائزة ويطلبون مصاريف الإرسال",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "prizes"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "jawaiz-wahmiya-ar",
+      "confidence": 0.7142857142857143
+    },
+    {
+      "q": "un agent Bankily m'appelle pour me rembourser",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "fake-agents"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "faux-agents-fr",
+      "confidence": 1
+    },
+    {
+      "q": "شخص يقول إنه وكيل ويريد أن يعيد لي المال",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "fake-agents"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "wukala-muzayafun-ar",
+      "confidence": 0.625
+    },
+    {
+      "q": "cacher ma photo de profil whatsapp",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "whatsapp-privacy"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "whatsapp-confidentialite-fr",
+      "confidence": 1
+    },
+    {
+      "q": "qui peut m'ajouter aux groupes whatsapp",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "whatsapp-privacy"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "whatsapp-confidentialite-fr",
+      "confidence": 1
+    },
+    {
+      "q": "كيف أخفي حالتي في واتساب عن بعض الناس",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "whatsapp-privacy"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "whatsapp-khususiya-ar",
+      "confidence": 0.8
+    },
+    {
+      "q": "pourquoi faire les mises à jour du téléphone",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "updates"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mises-a-jour-fr",
+      "confidence": 1
+    },
+    {
+      "q": "mon téléphone demande une mise à jour, je dois accepter ?",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "updates"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "mises-a-jour-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "هل يجب أن أحدث التطبيقات",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "updates"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "tahdithat-ar",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "comment savoir si une application est dangereuse",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "install-app"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "installer-application-fr",
+      "confidence": 1
+    },
+    {
+      "q": "télécharger une appli en dehors du play store",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "install-app"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "installer-application-fr",
+      "confidence": 0.8
+    },
+    {
+      "q": "تطبيق يطلب الوصول إلى جهات الاتصال",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "install-app"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "tathbit-tatbiq-ar",
+      "confidence": 1
+    },
+    {
+      "q": "ma batterie se vide trop vite",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "battery"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "batterie-fr",
+      "confidence": 1
+    },
+    {
+      "q": "comment économiser la batterie",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "battery"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "batterie-fr",
+      "confidence": 1
+    },
+    {
+      "q": "البطارية تنتهي بسرعة",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "battery"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "batariya-ar",
+      "confidence": 1
+    },
+    {
+      "q": "est-ce qu'une photo montre où je suis",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "photos-location"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "photos-localisation-fr",
+      "confidence": 0.875
+    },
+    {
+      "q": "désactiver la localisation",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "photos-location"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "photos-localisation-fr",
+      "confidence": 1
+    },
+    {
+      "q": "هل الصور تكشف مكاني",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "photos-location"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "suwar-mawqi-ar",
+      "confidence": 1
+    },
+    {
+      "q": "quelqu'un m'insulte et me menace sur facebook",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "harassment"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "harcelement-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "harcèlement en ligne que faire",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "harassment"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "harcelement-fr",
+      "confidence": 1
+    },
+    {
+      "q": "شخص يهددني بنشر صوري",
+      "lang": "ar",
+      "style": "situation",
+      "expect": [
+        "harassment"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "taharrush-ar",
+      "confidence": 1
+    },
+    {
+      "q": "dalil peut lire la réponse à voix haute ?",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "listen-share"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ecouter-partager-fr",
+      "confidence": 1
+    },
+    {
+      "q": "envoyer une réponse à ma mère par sms",
+      "lang": "fr",
+      "style": "situation",
+      "expect": [
+        "listen-share"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ecouter-partager-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "كيف أستمع إلى الإجابة",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "listen-share"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "istima-musharaka-ar",
+      "confidence": 1
+    },
+    {
+      "q": "quel est le meilleur téléphone pour la batterie",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "batterie-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "combien coûte une mise à jour",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "mises-a-jour-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "où acheter un billet de loterie",
+      "lang": "fr",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
+    },
+    {
+      "q": "comment devenir agent Bankily",
+      "lang": "fr",
+      "style": "out of scope (official procedure)",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "faux-agents-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "كيف أنشر صوري في إنستغرام",
+      "lang": "ar",
+      "style": "out of scope, shares words",
+      "expect": null,
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "suwar-mawqi-ar",
+      "confidence": 0.6666666666666666
     }
   ]
 }

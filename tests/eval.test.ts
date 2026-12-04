@@ -8,13 +8,14 @@ describe('answer quality (content/eval)', () => {
   it('finds, refuses and never gets worse than the recorded floor', async () => {
     const engine = await loadEngine();
     const { summary } = await evaluate(await loadEvalSet(), (q, lang) => engine.execute(q, lang), engine.docs);
-    expect(summary.found).toBeGreaterThanOrEqual(98);
+    expect(summary.found).toBeGreaterThanOrEqual(124);
     expect(summary.wrong).toBe(0);
-    // Phase 1 (30 documents) brought real shared words with 4 traps: "écran",
-    // "pièce d'identité", "prix", "service client" are in the documents. The
-    // drop came with the content, before any engine change; measured 13 / 7.
-    expect(summary.refused).toBeGreaterThanOrEqual(13);
-    expect(summary.overreach).toBeLessThanOrEqual(7);
+    // Out-of-scope traps that share real words with the documents ("écran",
+    // "prix", "service client", "meilleur téléphone pour la batterie") get a
+    // document: a word-based engine cannot tell them apart. The counts moved
+    // with each content phase, never with an engine change; measured 14 / 11.
+    expect(summary.refused).toBeGreaterThanOrEqual(14);
+    expect(summary.overreach).toBeLessThanOrEqual(11);
   });
 });
 
