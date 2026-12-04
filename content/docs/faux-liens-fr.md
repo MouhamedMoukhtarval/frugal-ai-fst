@@ -3,7 +3,7 @@ id: faux-liens-fr
 title: Faux liens et faux sites
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: lien, faux site, hameçonnage, phishing, cliquer, site web, arnaque
 ---

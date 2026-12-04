@@ -3,7 +3,7 @@ id: ihtiyal-ar
 title: كيف تتعرف على رسائل ومكالمات الاحتيال
 lang: ar
 source: بطاقة دليل العملية (محتوى تجريبي)
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: احتيال، نصب، رسائل، مكالمة، الدفع عبر الهاتف، رمز، الهاتف، رسالة مشبوهة، بنكيلي، الكود، شخص مجهول
 question: كيف أتعرف على رسائل الاحتيال؟

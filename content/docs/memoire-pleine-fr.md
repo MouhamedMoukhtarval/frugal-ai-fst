@@ -3,7 +3,7 @@ id: memoire-pleine-fr
 title: Mémoire pleine : libérer de l'espace
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: mémoire pleine, stockage, espace, libérer, photos, vidéos, whatsapp, applications
 ---

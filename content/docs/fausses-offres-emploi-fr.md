@@ -3,7 +3,7 @@ id: fausses-offres-emploi-fr
 title: Fausses offres d'emploi
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: emploi, travail, offre d'emploi, recrutement, frais de dossier, visa, étranger, arnaque
 ---

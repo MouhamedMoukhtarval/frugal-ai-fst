@@ -3,7 +3,7 @@ id: dalil-hors-ligne-fr
 title: Utiliser Dalil sans Internet
 lang: fr
 source: Guide d'utilisation de Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: hors ligne, installer, application, connexion, aide
 ---

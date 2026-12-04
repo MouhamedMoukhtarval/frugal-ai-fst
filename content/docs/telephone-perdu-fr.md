@@ -3,7 +3,7 @@ id: telephone-perdu-fr
 title: Téléphone perdu ou volé
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: téléphone perdu, téléphone volé, portable, carte SIM, puce, bloquer, localiser, IMEI
 ---

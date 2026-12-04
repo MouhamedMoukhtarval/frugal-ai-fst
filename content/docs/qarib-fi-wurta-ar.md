@@ -3,7 +3,7 @@ id: qarib-fi-wurta-ar
 title: «قريب في ورطة» يطلب المال
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: قريب، عائلة، رقم جديد، طلب مال، حالة طارئة، احتيال
 ---

@@ -1,49 +1,85 @@
 {
   "rooms": [
     {
-      "id": "sante",
+      "id": "living-planet",
       "title": {
-        "fr": "Santé : vaincre les maladies",
-        "ar": "الصحة: الانتصار على الأمراض",
-        "en": "Health: beating diseases"
+        "fr": "Planète vivante",
+        "ar": "الكوكب الحي",
+        "en": "Living Planet"
       },
       "order": 1
     },
     {
-      "id": "climat",
+      "id": "human-frontier",
       "title": {
-        "fr": "Climat et énergie : réparer la planète",
-        "ar": "المناخ والطاقة: إصلاح الكوكب",
-        "en": "Climate and energy: repairing the planet"
+        "fr": "Santé & vivant",
+        "ar": "الصحة والحياة",
+        "en": "Health & Life"
       },
       "order": 2
     },
     {
-      "id": "espace",
+      "id": "intelligence",
       "title": {
-        "fr": "Espace et grandes découvertes",
-        "ar": "الفضاء والاكتشافات الكبرى",
-        "en": "Space and great discoveries"
+        "fr": "Savoir & calcul",
+        "ar": "المعرفة والحوسبة",
+        "en": "Knowledge & Computation"
       },
       "order": 3
     },
     {
-      "id": "telephone-afrique",
+      "id": "cosmos",
       "title": {
-        "fr": "Le téléphone qui a changé l'Afrique",
-        "ar": "الهاتف الذي غير أفريقيا",
-        "en": "The phone that changed Africa"
+        "fr": "Cosmos",
+        "ar": "الكون",
+        "en": "Cosmos"
       },
       "order": 4
     },
     {
-      "id": "ia-savoir",
+      "id": "civilization",
       "title": {
-        "fr": "Intelligence artificielle et savoir pour tous",
-        "ar": "الذكاء الاصطناعي والمعرفة للجميع",
-        "en": "AI and knowledge for everyone"
+        "fr": "Villes & communs",
+        "ar": "المدن والمشتركات",
+        "en": "Cities & Commons"
       },
       "order": 5
+    },
+    {
+      "id": "humanity",
+      "title": {
+        "fr": "Humanité",
+        "ar": "الإنسانية",
+        "en": "Humanity"
+      },
+      "order": 6
+    },
+    {
+      "id": "matter-energy",
+      "title": {
+        "fr": "Matière & énergie",
+        "ar": "المادة والطاقة",
+        "en": "Matter & Energy"
+      },
+      "order": 7
+    },
+    {
+      "id": "curiosities",
+      "title": {
+        "fr": "Cabinet de curiosités",
+        "ar": "خزانة الطرائف",
+        "en": "Cabinet of Curiosities"
+      },
+      "order": 8
+    },
+    {
+      "id": "coin-pratique",
+      "title": {
+        "fr": "Coin pratique : la vie numérique",
+        "ar": "الركن العملي: الحياة الرقمية",
+        "en": "Practical corner: digital life"
+      },
+      "order": 9
     }
   ]
 }

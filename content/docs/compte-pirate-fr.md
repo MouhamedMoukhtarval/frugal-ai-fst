@@ -3,7 +3,7 @@ id: compte-pirate-fr
 title: Compte piraté : récupérer son compte
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: compte piraté, piratage, compte volé, récupérer, facebook, e-mail, connexion, mot de passe changé, impossible de se connecter
 ---

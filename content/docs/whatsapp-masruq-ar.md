@@ -3,7 +3,7 @@ id: whatsapp-masruq-ar
 title: سرقة حساب واتساب: رمز الستة أرقام
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: واتساب، حساب مسروق، رمز من 6 أرقام، رمز التحقق، اختراق، رسالة نصية
 ---

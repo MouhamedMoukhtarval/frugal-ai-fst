@@ -3,7 +3,7 @@ id: istima-musharaka-ar
 title: الاستماع إلى إجابة دليل ومشاركتها
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: استمع، أستمع، قراءة بصوت عال، صوت، مشاركة، أرسل، رسالة قصيرة، واتساب، نسخ، حجم النص، الإعدادات، دليل
 ---

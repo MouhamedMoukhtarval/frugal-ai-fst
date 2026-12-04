@@ -3,7 +3,7 @@ id: hatif-mafqud-ar
 title: ضاع هاتفي أو سُرق
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: هاتف ضائع، هاتف مسروق، شريحة، إيقاف الشريحة، تحديد الموقع، IMEI
 ---

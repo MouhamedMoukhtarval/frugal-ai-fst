@@ -3,7 +3,7 @@ id: kalimat-sir-ar
 title: كيف تنشئ كلمة سر قوية
 lang: ar
 source: بطاقة دليل العملية (محتوى تجريبي)
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: أمان، حساب، كلمة السر، اختراق
 question: كيف أنشئ كلمة سر قوية؟

@@ -3,7 +3,7 @@ id: whatsapp-confidentialite-fr
 title: Confidentialité WhatsApp : photo, statut, groupes
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: whatsapp, confidentialité, photo de profil, statut, groupes, vu à, en ligne, bloquer, cacher, masquer, ajouter
 ---

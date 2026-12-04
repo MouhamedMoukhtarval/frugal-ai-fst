@@ -3,7 +3,7 @@ id: akhbar-kadhiba-ar
 title: الأخبار الكاذبة: تحقّق قبل أن تعيد الإرسال
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: أخبار كاذبة، إشاعة، صحيح أو كاذب، إعادة الإرسال، مشاركة، تسجيل صوتي، واتساب
 ---

@@ -3,7 +3,7 @@ id: harcelement-fr
 title: Harcèlement en ligne : que faire
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: harcèlement, harceler, insulte, menace, menacer, chantage, photos, intimidation, bloquer, signaler, preuves, captures d'écran
 ---

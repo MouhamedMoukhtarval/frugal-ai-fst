@@ -3,7 +3,7 @@ id: baaiun-muhtal-ar
 title: البائعون المحتالون على فيسبوك وواتساب
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: بائع، شراء، شراء عبر الإنترنت، الدفع مسبقا، فيسبوك، واتساب، احتيال
 ---

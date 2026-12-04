@@ -3,7 +3,7 @@ id: taharrush-ar
 title: التحرش والمضايقة عبر الإنترنت: ماذا أفعل
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: تحرش، مضايقة، سب، شتم، تهديد، يهددني، ابتزاز، صور، تنمر، حظر، إبلاغ، أدلة، لقطة شاشة
 ---

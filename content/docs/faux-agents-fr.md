@@ -3,7 +3,7 @@ id: faux-agents-fr
 title: Faux agents et faux remboursements
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: agent, faux agent, remboursement, rembourser, erreur, envoyé par erreur, renvoyer, service client, bankily, masrvi, sedad
 ---

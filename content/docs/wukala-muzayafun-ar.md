@@ -3,7 +3,7 @@ id: wukala-muzayafun-ar
 title: الوكلاء المزيفون والاسترجاع الوهمي
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: وكيل، وكيل مزيف، استرجاع، إرجاع المال، خطأ، أرسلت بالخطأ، خدمة الزبناء، بنكيلي، مصرفي، سداد
 ---

@@ -3,7 +3,7 @@ id: atfal-hatif-ar
 title: الأطفال والهاتف: قواعد بسيطة
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: طفل، أطفال، ابن، بنت، هاتف، شاشة، وقت الشاشة، الرقابة الأبوية، مراقبة، عمر
 ---

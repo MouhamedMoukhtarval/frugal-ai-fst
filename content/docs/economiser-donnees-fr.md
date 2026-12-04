@@ -3,7 +3,7 @@ id: economiser-donnees-fr
 title: Économiser ses données mobiles
 lang: fr
 source: Fiche pratique Dalil (contenu de démonstration)
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: internet, forfait, données mobiles, connexion, crédit, vidéos automatiques, lecture automatique
 question: Comment économiser mon forfait internet ?

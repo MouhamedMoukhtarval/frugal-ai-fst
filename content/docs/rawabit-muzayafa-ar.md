@@ -3,7 +3,7 @@ id: rawabit-muzayafa-ar
 title: الروابط والمواقع المزيفة
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: رابط، موقع مزيف، تصيد، رابط غريب، احتيال، موقع
 ---

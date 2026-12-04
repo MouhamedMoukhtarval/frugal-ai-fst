@@ -3,7 +3,7 @@ id: batariya-ar
 title: توفير البطارية
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: بطارية، شحن، تنتهي بسرعة، تفرغ، توفير الطاقة، سطوع، شاحن، سخونة
 ---

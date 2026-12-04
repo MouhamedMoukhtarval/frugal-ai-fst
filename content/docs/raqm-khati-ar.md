@@ -3,7 +3,7 @@ id: raqm-khati-ar
 title: أرسلت مالاً إلى رقم خطأ
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: رقم خطأ، خطأ في الرقم، تحويل، الدفع عبر الهاتف، بنكيلي، مصرفي، سداد، استرجاع المال
 ---

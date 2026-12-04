@@ -3,7 +3,7 @@ id: jawaiz-wahmiya-ar
 title: الجوائز والقرعات والهدايا الوهمية
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: ربحت، جائزة، قرعة، يانصيب، هدية، مسابقة، مصاريف، سيارة، هاتف مجاني
 ---

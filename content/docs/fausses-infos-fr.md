@@ -3,7 +3,7 @@ id: fausses-infos-fr
 title: Fausses informations : vérifier avant de transférer
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: fausses informations, fake news, rumeur, vrai ou faux, transférer, partager, audio, whatsapp
 ---

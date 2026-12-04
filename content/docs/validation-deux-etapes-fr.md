@@ -3,7 +3,7 @@ id: validation-deux-etapes-fr
 title: Activer la validation en deux étapes
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: validation en deux étapes, authentification à deux facteurs, double authentification, sécurité, compte, code
 ---

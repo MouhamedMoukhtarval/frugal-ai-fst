@@ -3,7 +3,7 @@ id: dafa-hatif-ar
 title: استعمال الدفع عبر الهاتف بأمان
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: الدفع عبر الهاتف، بنكيلي، مصرفي، سداد، تحويل، رمز سري، مال، حماية الحساب، حساب بنكيلي
 ---

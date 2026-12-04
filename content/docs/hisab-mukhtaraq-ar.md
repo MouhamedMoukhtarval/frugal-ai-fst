@@ -3,7 +3,7 @@ id: hisab-mukhtaraq-ar
 title: تم اختراق حسابي: كيف أسترجعه
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: حساب مخترق، اختراق، حساب مسروق، استرجاع، فيسبوك، بريد إلكتروني، تغيرت كلمة المرور، لا أستطيع الدخول
 ---

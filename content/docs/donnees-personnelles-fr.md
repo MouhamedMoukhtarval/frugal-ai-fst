@@ -3,7 +3,7 @@ id: donnees-personnelles-fr
 title: Protéger ses données personnelles
 lang: fr
 source: Fiche pratique Dalil (contenu de démonstration)
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: vie privée, données personnelles, photos, carte d'identité, applications
 ---

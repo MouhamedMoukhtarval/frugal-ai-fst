@@ -3,7 +3,7 @@ id: paiement-mobile-fr
 title: Utiliser le paiement mobile sans risque
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: paiement mobile, bankily, masrvi, sedad, mobile money, code PIN, transfert, argent, protéger son compte
 ---

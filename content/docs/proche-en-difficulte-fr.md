@@ -3,7 +3,7 @@ id: proche-en-difficulte-fr
 title: « Un proche en difficulté » qui demande de l'argent
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: proche, famille, nouveau numéro, demande d'argent, urgence, arnaque
 ---

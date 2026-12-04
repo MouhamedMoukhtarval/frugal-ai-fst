@@ -3,7 +3,7 @@ id: parent-age-fr
 title: Protéger un parent âgé des arnaques
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: parent âgé, personne âgée, mère, père, grand-parent, arnaque, téléphone, protéger
 ---

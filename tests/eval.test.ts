@@ -8,15 +8,16 @@ describe('answer quality (content/eval)', () => {
   it('finds, refuses and never gets worse than the recorded floor', async () => {
     const engine = await loadEngine();
     const { summary } = await evaluate(await loadEvalSet(), (q, lang) => engine.execute(q, lang), engine.docs);
-    expect(summary.found).toBeGreaterThanOrEqual(176);
+    expect(summary.found).toBeGreaterThanOrEqual(231);
     expect(summary.wrong).toBe(0);
     // Out-of-scope traps that share real words with the documents ("écran",
-    // "prix", "service client", "réparer un climatiseur" vs the Kigali exhibit)
-    // get a document: a word-based engine cannot tell them apart. The counts
-    // moved with each content phase (guides, then 68 museum cards), never with
-    // an engine change; measured 15 / 15.
-    expect(summary.refused).toBeGreaterThanOrEqual(15);
-    expect(summary.overreach).toBeLessThanOrEqual(15);
+    // "prix", "service client", "Japon" vs the plastic-eating bacterium found in
+    // Japan, "réparer" vs the repair commons) get a document: a word-based
+    // engine cannot tell them apart. The counts moved with each content phase
+    // (guides, my 68 cards, then Mémoire 2046's 48 exhibits in 3 languages),
+    // never with an engine change; measured 16 / 17.
+    expect(summary.refused).toBeGreaterThanOrEqual(16);
+    expect(summary.overreach).toBeLessThanOrEqual(17);
   });
 });
 

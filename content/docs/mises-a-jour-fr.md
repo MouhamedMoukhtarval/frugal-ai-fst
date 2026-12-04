@@ -3,7 +3,7 @@ id: mises-a-jour-fr
 title: Mises à jour : pourquoi et comment
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: mise à jour, mettre à jour, actualiser, système, android, applications, sécurité, failles, wi-fi
 ---

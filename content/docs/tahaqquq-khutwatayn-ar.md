@@ -3,7 +3,7 @@ id: tahaqquq-khutwatayn-ar
 title: تفعيل التحقق بخطوتين
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: التحقق بخطوتين، المصادقة الثنائية، أمان، حساب، رمز
 ---

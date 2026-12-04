@@ -3,7 +3,7 @@ id: dalil-offline-ar
 title: استعمال دليل بدون إنترنت
 lang: ar
 source: دليل استخدام "دليل"
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: بدون إنترنت، تثبيت، تطبيق، اتصال، مساعدة
 ---

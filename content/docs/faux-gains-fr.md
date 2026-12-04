@@ -3,7 +3,7 @@ id: faux-gains-fr
 title: Faux gains, loteries et cadeaux
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: gagné, gain, loterie, tirage au sort, cadeau, prix, concours, frais, voiture, téléphone gratuit
 ---

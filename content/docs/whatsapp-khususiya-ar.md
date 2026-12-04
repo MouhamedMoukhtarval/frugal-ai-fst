@@ -3,7 +3,7 @@ id: whatsapp-khususiya-ar
 title: الخصوصية في واتساب: الصورة والحالة والمجموعات
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: واتساب، خصوصية، صورة الملف الشخصي، الحالة، مجموعات، آخر ظهور، متصل، حظر، إخفاء، إضافة
 ---

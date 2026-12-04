@@ -3,7 +3,7 @@ id: wifi-am-ar
 title: الواي فاي العام: احتياطات بسيطة
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: واي فاي، الواي فاي العام، واي فاي مجاني، مقهى، فندق، شبكة، اتصال، أمان
 ---

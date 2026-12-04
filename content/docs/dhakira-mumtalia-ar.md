@@ -3,7 +3,7 @@ id: dhakira-mumtalia-ar
 title: الذاكرة ممتلئة: كيف أحرر مساحة
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: الذاكرة ممتلئة، التخزين، مساحة، تحرير مساحة، صور، فيديوهات، واتساب، تطبيقات
 ---

@@ -3,7 +3,7 @@ id: walidayn-kibar-ar
 title: حماية الوالدين وكبار السن من الاحتيال
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: كبار السن، الوالدين، الأم، الأب، الجد، احتيال، هاتف، حماية
 ---

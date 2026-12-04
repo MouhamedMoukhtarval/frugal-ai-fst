@@ -3,7 +3,7 @@ id: tathbit-tatbiq-ar
 title: تثبيت تطبيق دون مخاطر
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: تثبيت، تنزيل، تطبيق، apk، متجر بلاي، أذونات، صلاحيات، جهات الاتصال، الوصول، خطير
 ---

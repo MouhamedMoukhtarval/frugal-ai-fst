@@ -3,7 +3,7 @@ id: suwar-mawqi-ar
 title: الصور والموقع: ما نشاركه دون أن ننتبه
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: صورة، صور، الموقع، المكان، مكاني، gps، العنوان، مشاركة، نشر، الخلفية، أطفال
 ---

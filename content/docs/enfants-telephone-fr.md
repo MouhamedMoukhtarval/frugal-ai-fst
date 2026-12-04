@@ -3,7 +3,7 @@ id: enfants-telephone-fr
 title: Enfants et téléphone : règles simples
 lang: fr
 source: Fiche pratique Dalil
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: enfant, enfants, fils, fille, téléphone, écran, temps d'écran, contrôle parental, âge
 ---

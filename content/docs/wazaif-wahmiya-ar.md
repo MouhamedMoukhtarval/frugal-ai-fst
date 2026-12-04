@@ -3,7 +3,7 @@ id: wazaif-wahmiya-ar
 title: عروض العمل الوهمية
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: عمل، وظيفة، عرض عمل، توظيف، رسوم، تأشيرة، الخارج، احتيال
 ---

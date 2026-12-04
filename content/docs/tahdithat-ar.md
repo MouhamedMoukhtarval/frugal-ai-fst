@@ -3,7 +3,7 @@ id: tahdithat-ar
 title: التحديثات: لماذا وكيف
 lang: ar
 source: بطاقة دليل العملية
-room: telephone-afrique
+room: coin-pratique
 kind: guide
 tags: تحديث، تحديثات، أحدث، النظام، أندرويد، التطبيقات، أمان، ثغرات، واي فاي
 ---

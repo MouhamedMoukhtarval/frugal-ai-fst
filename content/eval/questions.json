@@ -118,141 +118,245 @@
       "ecouter-partager-fr",
       "istima-musharaka-ar"
     ],
-    "ex-vaccin-hpv": [
-      "vaccin-hpv-fr",
-      "vaccin-hpv-ar"
-    ],
-    "ex-crispr": [
-      "crispr-fr",
-      "crispr-ar"
-    ],
-    "ex-drones-sang": [
-      "drones-sang-fr",
-      "drones-sang-ar"
-    ],
-    "ex-vaccin-ebola": [
-      "vaccin-ebola-fr",
-      "vaccin-ebola-ar"
-    ],
-    "ex-vaccins-arn": [
-      "vaccins-arn-fr",
-      "vaccins-arn-ar"
-    ],
-    "ex-vaccins-paludisme": [
-      "vaccins-paludisme-fr",
-      "vaccins-paludisme-ar"
-    ],
-    "ex-injection-vih": [
-      "injection-vih-fr",
-      "injection-vih-ar"
-    ],
-    "ex-grande-muraille-verte": [
-      "grande-muraille-verte-fr",
-      "grande-muraille-verte-ar"
-    ],
-    "ex-accord-paris": [
-      "accord-paris-fr",
-      "accord-paris-ar"
-    ],
-    "ex-noor-ouarzazate": [
-      "noor-ouarzazate-fr",
-      "noor-ouarzazate-ar"
-    ],
-    "ex-amendement-kigali": [
-      "amendement-kigali-fr",
-      "amendement-kigali-ar"
-    ],
-    "ex-boson-higgs": [
-      "boson-higgs-fr",
-      "boson-higgs-ar"
-    ],
-    "ex-philae-comete": [
-      "philae-comete-fr",
-      "philae-comete-ar"
-    ],
-    "ex-ondes-gravitationnelles": [
-      "ondes-gravitationnelles-fr",
-      "ondes-gravitationnelles-ar"
-    ],
-    "ex-fusee-reutilisable": [
-      "fusee-reutilisable-fr",
-      "fusee-reutilisable-ar"
-    ],
-    "ex-trou-noir-image": [
-      "trou-noir-image-fr",
-      "trou-noir-image-ar"
-    ],
-    "ex-helicoptere-mars": [
-      "helicoptere-mars-fr",
-      "helicoptere-mars-ar"
-    ],
-    "ex-telescope-webb": [
-      "telescope-webb-fr",
-      "telescope-webb-ar"
-    ],
-    "ex-m-pesa": [
-      "m-pesa-fr",
-      "m-pesa-ar"
-    ],
-    "ex-kiwix": [
-      "kiwix-fr",
-      "kiwix-ar"
-    ],
-    "ex-android": [
-      "android-fr",
-      "android-ar"
-    ],
-    "ex-whatsapp-histoire": [
-      "whatsapp-histoire-fr",
-      "whatsapp-histoire-ar"
-    ],
-    "ex-bankily": [
-      "bankily-fr",
-      "bankily-ar"
-    ],
-    "ex-raspberry-pi": [
-      "raspberry-pi-fr",
-      "raspberry-pi-ar"
-    ],
-    "ex-alexnet": [
-      "alexnet-fr",
-      "alexnet-ar"
-    ],
-    "ex-alphago": [
-      "alphago-fr",
-      "alphago-ar"
-    ],
-    "ex-masakhane": [
-      "masakhane-fr",
-      "masakhane-ar"
+    "ex-africa-polio-free": [
+      "africa-polio-free-fr",
+      "africa-polio-free-ar",
+      "africa-polio-free-en"
     ],
     "ex-alphafold": [
       "alphafold-fr",
-      "alphafold-ar"
+      "alphafold-ar",
+      "alphafold-en"
     ],
-    "ex-chatgpt": [
-      "chatgpt-fr",
-      "chatgpt-ar"
+    "ex-artemis-ii": [
+      "artemis-ii-fr",
+      "artemis-ii-ar",
+      "artemis-ii-en"
     ],
-    "ex-telephone-hassaniya-2031": [
-      "telephone-hassaniya-2031-fr",
-      "telephone-hassaniya-2031-ar"
+    "ex-blue-led": [
+      "blue-led-fr",
+      "blue-led-ar",
+      "blue-led-en"
     ],
-    "ex-carnet-sante-2034": [
-      "carnet-sante-2034-fr",
-      "carnet-sante-2034-ar"
+    "ex-canopy-grid": [
+      "canopy-grid-fr",
+      "canopy-grid-ar",
+      "canopy-grid-en"
     ],
-    "ex-muraille-deux-mers-2038": [
-      "muraille-deux-mers-2038-fr",
-      "muraille-deux-mers-2038-ar"
+    "ex-cell-atlas": [
+      "cell-atlas-fr",
+      "cell-atlas-ar",
+      "cell-atlas-en"
     ],
-    "ex-satellite-sahel-2041": [
-      "satellite-sahel-2041-fr",
-      "satellite-sahel-2041-ar"
+    "ex-chile-miners": [
+      "chile-miners-fr",
+      "chile-miners-ar",
+      "chile-miners-en"
     ],
-    "ex-ia-frugale-2044": [
-      "ia-frugale-2044-fr",
-      "ia-frugale-2044-ar"
+    "ex-citizen-science": [
+      "citizen-science-fr",
+      "citizen-science-ar",
+      "citizen-science-en"
+    ],
+    "ex-coral-nurseries": [
+      "coral-nurseries-fr",
+      "coral-nurseries-ar",
+      "coral-nurseries-en"
+    ],
+    "ex-crispr-scissors": [
+      "crispr-scissors-fr",
+      "crispr-scissors-ar",
+      "crispr-scissors-en"
+    ],
+    "ex-dark-sky-cities": [
+      "dark-sky-cities-fr",
+      "dark-sky-cities-ar",
+      "dark-sky-cities-en"
+    ],
+    "ex-fifteen-minute-city": [
+      "fifteen-minute-city-fr",
+      "fifteen-minute-city-ar",
+      "fifteen-minute-city-en"
+    ],
+    "ex-first-black-hole-image": [
+      "first-black-hole-image-fr",
+      "first-black-hole-image-ar",
+      "first-black-hole-image-en"
+    ],
+    "ex-foldscope": [
+      "foldscope-fr",
+      "foldscope-ar",
+      "foldscope-en"
+    ],
+    "ex-gravitational-waves": [
+      "gravitational-waves-fr",
+      "gravitational-waves-ar",
+      "gravitational-waves-en"
+    ],
+    "ex-great-green-wall": [
+      "great-green-wall-fr",
+      "great-green-wall-ar",
+      "great-green-wall-en"
+    ],
+    "ex-higgs-boson": [
+      "higgs-boson-fr",
+      "higgs-boson-ar",
+      "higgs-boson-en"
+    ],
+    "ex-ice-memory": [
+      "ice-memory-fr",
+      "ice-memory-ar",
+      "ice-memory-en"
+    ],
+    "ex-ips-cells": [
+      "ips-cells-fr",
+      "ips-cells-ar",
+      "ips-cells-en"
+    ],
+    "ex-iron-air-grid": [
+      "iron-air-grid-fr",
+      "iron-air-grid-ar",
+      "iron-air-grid-en"
+    ],
+    "ex-lithium-ion": [
+      "lithium-ion-fr",
+      "lithium-ion-ar",
+      "lithium-ion-en"
+    ],
+    "ex-lunar-village": [
+      "lunar-village-fr",
+      "lunar-village-ar",
+      "lunar-village-en"
+    ],
+    "ex-malaria-vaccine": [
+      "malaria-vaccine-fr",
+      "malaria-vaccine-ar",
+      "malaria-vaccine-en"
+    ],
+    "ex-marrakesh-treaty": [
+      "marrakesh-treaty-fr",
+      "marrakesh-treaty-ar",
+      "marrakesh-treaty-en"
+    ],
+    "ex-memory-archive": [
+      "memory-archive-fr",
+      "memory-archive-ar",
+      "memory-archive-en"
+    ],
+    "ex-mpesa-mobile-money": [
+      "mpesa-mobile-money-fr",
+      "mpesa-mobile-money-ar",
+      "mpesa-mobile-money-en"
+    ],
+    "ex-mrna-vaccines": [
+      "mrna-vaccines-fr",
+      "mrna-vaccines-ar",
+      "mrna-vaccines-en"
+    ],
+    "ex-museum-of-almosts": [
+      "museum-of-almosts-fr",
+      "museum-of-almosts-ar",
+      "museum-of-almosts-en"
+    ],
+    "ex-mushroom-walls": [
+      "mushroom-walls-fr",
+      "mushroom-walls-ar",
+      "mushroom-walls-en"
+    ],
+    "ex-nif-fusion-ignition": [
+      "nif-fusion-ignition-fr",
+      "nif-fusion-ignition-ar",
+      "nif-fusion-ignition-en"
+    ],
+    "ex-ocean-sanctuary": [
+      "ocean-sanctuary-fr",
+      "ocean-sanctuary-ar",
+      "ocean-sanctuary-en"
+    ],
+    "ex-offline-tutor": [
+      "offline-tutor-fr",
+      "offline-tutor-ar",
+      "offline-tutor-en"
+    ],
+    "ex-open-school": [
+      "open-school-fr",
+      "open-school-ar",
+      "open-school-en"
+    ],
+    "ex-open-translator": [
+      "open-translator-fr",
+      "open-translator-ar",
+      "open-translator-en"
+    ],
+    "ex-paris-agreement": [
+      "paris-agreement-fr",
+      "paris-agreement-ar",
+      "paris-agreement-en"
+    ],
+    "ex-philae-comet": [
+      "philae-comet-fr",
+      "philae-comet-ar",
+      "philae-comet-en"
+    ],
+    "ex-plastic-eating-bacteria": [
+      "plastic-eating-bacteria-fr",
+      "plastic-eating-bacteria-ar",
+      "plastic-eating-bacteria-en"
+    ],
+    "ex-pocket-ultrasound": [
+      "pocket-ultrasound-fr",
+      "pocket-ultrasound-ar",
+      "pocket-ultrasound-en"
+    ],
+    "ex-rain-libraries": [
+      "rain-libraries-fr",
+      "rain-libraries-ar",
+      "rain-libraries-en"
+    ],
+    "ex-repair-commons": [
+      "repair-commons-fr",
+      "repair-commons-ar",
+      "repair-commons-en"
+    ],
+    "ex-rwanda-blood-drones": [
+      "rwanda-blood-drones-fr",
+      "rwanda-blood-drones-ar",
+      "rwanda-blood-drones-en"
+    ],
+    "ex-sahel-solar-commons": [
+      "sahel-solar-commons-fr",
+      "sahel-solar-commons-ar",
+      "sahel-solar-commons-en"
+    ],
+    "ex-seine-swimming": [
+      "seine-swimming-fr",
+      "seine-swimming-ar",
+      "seine-swimming-en"
+    ],
+    "ex-sky-umbrella": [
+      "sky-umbrella-fr",
+      "sky-umbrella-ar",
+      "sky-umbrella-en"
+    ],
+    "ex-sock-machine": [
+      "sock-machine-fr",
+      "sock-machine-ar",
+      "sock-machine-en"
+    ],
+    "ex-transformer": [
+      "transformer-fr",
+      "transformer-ar",
+      "transformer-en"
+    ],
+    "ex-webb-first-light": [
+      "webb-first-light-fr",
+      "webb-first-light-ar",
+      "webb-first-light-en"
+    ],
+    "ex-yinmn-blue": [
+      "yinmn-blue-fr",
+      "yinmn-blue-ar",
+      "yinmn-blue-en"
     ]
   },
   "questions": [
@@ -1218,315 +1322,147 @@
       "style": "out of scope, shares words"
     },
     {
-      "q": "le vaccin contre le cancer du col de l'utérus",
-      "lang": "fr",
-      "expect": "ex-vaccin-hpv",
-      "style": "paraphrase"
-    },
-    {
-      "q": "متى ظهر لقاح فيروس الورم الحليمي",
-      "lang": "ar",
-      "expect": "ex-vaccin-hpv",
-      "style": "direct"
-    },
-    {
       "q": "c'est quoi CRISPR",
       "lang": "fr",
-      "expect": "ex-crispr",
+      "expect": "ex-crispr-scissors",
       "style": "direct"
     },
     {
       "q": "تعديل الجينات",
       "lang": "ar",
-      "expect": "ex-crispr",
+      "expect": "ex-crispr-scissors",
       "style": "paraphrase"
     },
     {
       "q": "les drones qui transportent du sang",
       "lang": "fr",
-      "expect": "ex-drones-sang",
+      "expect": "ex-rwanda-blood-drones",
       "style": "direct"
     },
     {
       "q": "طائرات بدون طيار في رواندا",
       "lang": "ar",
-      "expect": "ex-drones-sang",
+      "expect": "ex-rwanda-blood-drones",
       "style": "paraphrase"
-    },
-    {
-      "q": "existe-t-il un vaccin contre Ebola",
-      "lang": "fr",
-      "expect": "ex-vaccin-ebola",
-      "style": "direct"
-    },
-    {
-      "q": "لقاح إيبولا",
-      "lang": "ar",
-      "expect": "ex-vaccin-ebola",
-      "style": "direct"
     },
     {
       "q": "comment marchent les vaccins à ARN messager",
       "lang": "fr",
-      "expect": "ex-vaccins-arn",
+      "expect": "ex-mrna-vaccines",
       "style": "direct"
     },
     {
       "q": "لقاحات كورونا",
       "lang": "ar",
-      "expect": "ex-vaccins-arn",
+      "expect": "ex-mrna-vaccines",
       "style": "paraphrase"
     },
     {
       "q": "vaccin contre le paludisme",
       "lang": "fr",
-      "expect": "ex-vaccins-paludisme",
+      "expect": "ex-malaria-vaccine",
       "style": "direct"
     },
     {
       "q": "هل يوجد لقاح ضد الملاريا",
       "lang": "ar",
-      "expect": "ex-vaccins-paludisme",
+      "expect": "ex-malaria-vaccine",
       "style": "direct"
-    },
-    {
-      "q": "une piqûre deux fois par an contre le sida",
-      "lang": "fr",
-      "expect": "ex-injection-vih",
-      "style": "paraphrase"
     },
     {
       "q": "la grande muraille verte en Mauritanie",
       "lang": "fr",
-      "expect": "ex-grande-muraille-verte",
+      "expect": "ex-great-green-wall",
       "style": "direct"
     },
     {
       "q": "السور الأخضر العظيم",
       "lang": "ar",
-      "expect": "ex-grande-muraille-verte",
+      "expect": "ex-great-green-wall",
       "style": "direct"
     },
     {
       "q": "c'est quoi l'accord de Paris sur le climat",
       "lang": "fr",
-      "expect": "ex-accord-paris",
+      "expect": "ex-paris-agreement",
       "style": "direct"
     },
     {
       "q": "اتفاق باريس للمناخ",
       "lang": "ar",
-      "expect": "ex-accord-paris",
+      "expect": "ex-paris-agreement",
       "style": "direct"
-    },
-    {
-      "q": "la grande centrale solaire du Maroc",
-      "lang": "fr",
-      "expect": "ex-noor-ouarzazate",
-      "style": "paraphrase"
-    },
-    {
-      "q": "محطة نور للطاقة الشمسية",
-      "lang": "ar",
-      "expect": "ex-noor-ouarzazate",
-      "style": "direct"
-    },
-    {
-      "q": "les gaz des climatiseurs et le climat",
-      "lang": "fr",
-      "expect": "ex-amendement-kigali",
-      "style": "paraphrase"
     },
     {
       "q": "qu'est-ce que le boson de Higgs",
       "lang": "fr",
-      "expect": "ex-boson-higgs",
+      "expect": "ex-higgs-boson",
       "style": "direct"
     },
     {
       "q": "بوزون هيغز",
       "lang": "ar",
-      "expect": "ex-boson-higgs",
+      "expect": "ex-higgs-boson",
       "style": "direct"
     },
     {
       "q": "un robot s'est posé sur une comète",
       "lang": "fr",
-      "expect": "ex-philae-comete",
+      "expect": "ex-philae-comet",
       "style": "paraphrase"
     },
     {
       "q": "les ondes gravitationnelles d'Einstein",
       "lang": "fr",
-      "expect": "ex-ondes-gravitationnelles",
+      "expect": "ex-gravitational-waves",
       "style": "direct"
     },
     {
       "q": "موجات الجاذبية",
       "lang": "ar",
-      "expect": "ex-ondes-gravitationnelles",
-      "style": "direct"
-    },
-    {
-      "q": "une fusée qui revient se poser",
-      "lang": "fr",
-      "expect": "ex-fusee-reutilisable",
-      "style": "direct"
-    },
-    {
-      "q": "صاروخ قابل لإعادة الاستخدام",
-      "lang": "ar",
-      "expect": "ex-fusee-reutilisable",
+      "expect": "ex-gravitational-waves",
       "style": "direct"
     },
     {
       "q": "la première photo d'un trou noir",
       "lang": "fr",
-      "expect": "ex-trou-noir-image",
+      "expect": "ex-first-black-hole-image",
       "style": "direct"
     },
     {
       "q": "أول صورة لثقب أسود",
       "lang": "ar",
-      "expect": "ex-trou-noir-image",
-      "style": "direct"
-    },
-    {
-      "q": "un hélicoptère sur Mars",
-      "lang": "fr",
-      "expect": "ex-helicoptere-mars",
+      "expect": "ex-first-black-hole-image",
       "style": "direct"
     },
     {
       "q": "le télescope James Webb",
       "lang": "fr",
-      "expect": "ex-telescope-webb",
+      "expect": "ex-webb-first-light",
       "style": "direct"
     },
     {
       "q": "تلسكوب جيمس ويب",
       "lang": "ar",
-      "expect": "ex-telescope-webb",
+      "expect": "ex-webb-first-light",
       "style": "direct"
     },
     {
       "q": "l'histoire du mobile money au Kenya",
       "lang": "fr",
-      "expect": "ex-m-pesa",
+      "expect": "ex-mpesa-mobile-money",
       "style": "paraphrase"
     },
     {
       "q": "ما هو إم بيسا",
       "lang": "ar",
-      "expect": "ex-m-pesa",
+      "expect": "ex-mpesa-mobile-money",
       "style": "direct"
-    },
-    {
-      "q": "lire Wikipédia sans internet",
-      "lang": "fr",
-      "expect": "ex-kiwix",
-      "style": "paraphrase"
-    },
-    {
-      "q": "le premier téléphone Android",
-      "lang": "fr",
-      "expect": "ex-android",
-      "style": "direct"
-    },
-    {
-      "q": "متى ظهر واتساب",
-      "lang": "ar",
-      "expect": "ex-whatsapp-histoire",
-      "style": "direct"
-    },
-    {
-      "q": "l'histoire de WhatsApp",
-      "lang": "fr",
-      "expect": "ex-whatsapp-histoire",
-      "style": "direct"
-    },
-    {
-      "q": "quand Bankily a été lancé",
-      "lang": "fr",
-      "expect": "ex-bankily",
-      "style": "direct"
-    },
-    {
-      "q": "تاريخ بنكيلي في موريتانيا",
-      "lang": "ar",
-      "expect": "ex-bankily",
-      "style": "direct"
-    },
-    {
-      "q": "un petit ordinateur pas cher pour apprendre",
-      "lang": "fr",
-      "expect": "ex-raspberry-pi",
-      "style": "paraphrase"
-    },
-    {
-      "q": "comment les machines ont appris à reconnaître les images",
-      "lang": "fr",
-      "expect": "ex-alexnet",
-      "style": "paraphrase"
-    },
-    {
-      "q": "l'ordinateur qui a battu le champion de go",
-      "lang": "fr",
-      "expect": "ex-alphago",
-      "style": "direct"
-    },
-    {
-      "q": "الذكاء الاصطناعي للغات الأفريقية",
-      "lang": "ar",
-      "expect": "ex-masakhane",
-      "style": "paraphrase"
     },
     {
       "q": "AlphaFold et les protéines",
       "lang": "fr",
       "expect": "ex-alphafold",
-      "style": "direct"
-    },
-    {
-      "q": "c'est quoi ChatGPT",
-      "lang": "fr",
-      "expect": "ex-chatgpt",
-      "style": "direct"
-    },
-    {
-      "q": "متى ظهر شات جي بي تي",
-      "lang": "ar",
-      "expect": "ex-chatgpt",
-      "style": "direct"
-    },
-    {
-      "q": "un téléphone qui comprend le hassaniya",
-      "lang": "fr",
-      "expect": "ex-telephone-hassaniya-2031",
-      "style": "situation"
-    },
-    {
-      "q": "le carnet de vaccination dans le téléphone en 2034",
-      "lang": "fr",
-      "expect": "ex-carnet-sante-2034",
-      "style": "direct"
-    },
-    {
-      "q": "quand la muraille verte rejoindra les deux mers",
-      "lang": "fr",
-      "expect": "ex-muraille-deux-mers-2038",
-      "style": "direct"
-    },
-    {
-      "q": "قمر صناعي بناه طلاب من الساحل",
-      "lang": "ar",
-      "expect": "ex-satellite-sahel-2041",
-      "style": "direct"
-    },
-    {
-      "q": "une IA qui consomme moins qu'une ampoule",
-      "lang": "fr",
-      "expect": "ex-ia-frugale-2044",
       "style": "direct"
     },
     {
@@ -1558,6 +1494,522 @@
       "lang": "fr",
       "expect": null,
       "style": "out of scope, shares words"
+    },
+    {
+      "q": "l'Afrique a-t-elle vaincu la polio",
+      "lang": "fr",
+      "expect": "ex-africa-polio-free",
+      "style": "paraphrase"
+    },
+    {
+      "q": "شلل الأطفال في أفريقيا",
+      "lang": "ar",
+      "expect": "ex-africa-polio-free",
+      "style": "direct"
+    },
+    {
+      "q": "Artemis II mission around the Moon",
+      "lang": "en",
+      "expect": "ex-artemis-ii",
+      "style": "direct"
+    },
+    {
+      "q": "le retour des humains autour de la Lune",
+      "lang": "fr",
+      "expect": "ex-artemis-ii",
+      "style": "paraphrase"
+    },
+    {
+      "q": "qui a inventé la LED bleue",
+      "lang": "fr",
+      "expect": "ex-blue-led",
+      "style": "direct"
+    },
+    {
+      "q": "blue LED lighting",
+      "lang": "en",
+      "expect": "ex-blue-led",
+      "style": "direct"
+    },
+    {
+      "q": "la ville canopée",
+      "lang": "fr",
+      "expect": "ex-canopy-grid",
+      "style": "direct"
+    },
+    {
+      "q": "a city shaded by trees to keep it cool",
+      "lang": "en",
+      "expect": "ex-canopy-grid",
+      "style": "paraphrase"
+    },
+    {
+      "q": "a map of every cell in the human body",
+      "lang": "en",
+      "expect": "ex-cell-atlas",
+      "style": "paraphrase"
+    },
+    {
+      "q": "أطلس الخلايا البشرية",
+      "lang": "ar",
+      "expect": "ex-cell-atlas",
+      "style": "direct"
+    },
+    {
+      "q": "les mineurs bloqués au Chili",
+      "lang": "fr",
+      "expect": "ex-chile-miners",
+      "style": "paraphrase"
+    },
+    {
+      "q": "عمال المناجم في تشيلي",
+      "lang": "ar",
+      "expect": "ex-chile-miners",
+      "style": "direct"
+    },
+    {
+      "q": "what is Galaxy Zoo",
+      "lang": "en",
+      "expect": "ex-citizen-science",
+      "style": "direct"
+    },
+    {
+      "q": "des volontaires qui classent des galaxies",
+      "lang": "fr",
+      "expect": "ex-citizen-science",
+      "style": "paraphrase"
+    },
+    {
+      "q": "replanter les coraux",
+      "lang": "fr",
+      "expect": "ex-coral-nurseries",
+      "style": "paraphrase"
+    },
+    {
+      "q": "مشاتل المرجان",
+      "lang": "ar",
+      "expect": "ex-coral-nurseries",
+      "style": "direct"
+    },
+    {
+      "q": "CRISPR gene editing",
+      "lang": "en",
+      "expect": "ex-crispr-scissors",
+      "style": "direct"
+    },
+    {
+      "q": "voir la Voie lactée depuis la ville",
+      "lang": "fr",
+      "expect": "ex-dark-sky-cities",
+      "style": "paraphrase"
+    },
+    {
+      "q": "cities under the stars",
+      "lang": "en",
+      "expect": "ex-dark-sky-cities",
+      "style": "direct"
+    },
+    {
+      "q": "la ville du quart d’heure",
+      "lang": "fr",
+      "expect": "ex-fifteen-minute-city",
+      "style": "direct"
+    },
+    {
+      "q": "15 minute city",
+      "lang": "en",
+      "expect": "ex-fifteen-minute-city",
+      "style": "abbreviation"
+    },
+    {
+      "q": "un microscope en papier",
+      "lang": "fr",
+      "expect": "ex-foldscope",
+      "style": "direct"
+    },
+    {
+      "q": "مجهر من الورق",
+      "lang": "ar",
+      "expect": "ex-foldscope",
+      "style": "direct"
+    },
+    {
+      "q": "Great Green Wall in the Sahel",
+      "lang": "en",
+      "expect": "ex-great-green-wall",
+      "style": "direct"
+    },
+    {
+      "q": "discovery of the Higgs boson",
+      "lang": "en",
+      "expect": "ex-higgs-boson",
+      "style": "direct"
+    },
+    {
+      "q": "conserver la glace des glaciers pour plus tard",
+      "lang": "fr",
+      "expect": "ex-ice-memory",
+      "style": "paraphrase"
+    },
+    {
+      "q": "ice memory sanctuary",
+      "lang": "en",
+      "expect": "ex-ice-memory",
+      "style": "direct"
+    },
+    {
+      "q": "les cellules souches iPS",
+      "lang": "fr",
+      "expect": "ex-ips-cells",
+      "style": "direct"
+    },
+    {
+      "q": "turning adult cells back into stem cells",
+      "lang": "en",
+      "expect": "ex-ips-cells",
+      "style": "paraphrase"
+    },
+    {
+      "q": "batterie fer-air",
+      "lang": "fr",
+      "expect": "ex-iron-air-grid",
+      "style": "direct"
+    },
+    {
+      "q": "بطاريات الحديد والهواء",
+      "lang": "ar",
+      "expect": "ex-iron-air-grid",
+      "style": "direct"
+    },
+    {
+      "q": "qui a inventé la batterie lithium-ion",
+      "lang": "fr",
+      "expect": "ex-lithium-ion",
+      "style": "direct"
+    },
+    {
+      "q": "lithium ion battery Nobel",
+      "lang": "en",
+      "expect": "ex-lithium-ion",
+      "style": "direct"
+    },
+    {
+      "q": "a science village on the Moon",
+      "lang": "en",
+      "expect": "ex-lunar-village",
+      "style": "paraphrase"
+    },
+    {
+      "q": "une base scientifique sur la Lune",
+      "lang": "fr",
+      "expect": "ex-lunar-village",
+      "style": "paraphrase"
+    },
+    {
+      "q": "first malaria vaccine",
+      "lang": "en",
+      "expect": "ex-malaria-vaccine",
+      "style": "direct"
+    },
+    {
+      "q": "le traité de Marrakech",
+      "lang": "fr",
+      "expect": "ex-marrakesh-treaty",
+      "style": "direct"
+    },
+    {
+      "q": "books for blind people",
+      "lang": "en",
+      "expect": "ex-marrakesh-treaty",
+      "style": "paraphrase"
+    },
+    {
+      "q": "les archives des gens ordinaires",
+      "lang": "fr",
+      "expect": "ex-memory-archive",
+      "style": "direct"
+    },
+    {
+      "q": "M-Pesa mobile money in Kenya",
+      "lang": "en",
+      "expect": "ex-mpesa-mobile-money",
+      "style": "direct"
+    },
+    {
+      "q": "how were mRNA vaccines made so fast",
+      "lang": "en",
+      "expect": "ex-mrna-vaccines",
+      "style": "paraphrase"
+    },
+    {
+      "q": "le musée des presque",
+      "lang": "fr",
+      "expect": "ex-museum-of-almosts",
+      "style": "direct"
+    },
+    {
+      "q": "inventions that almost worked",
+      "lang": "en",
+      "expect": "ex-museum-of-almosts",
+      "style": "paraphrase"
+    },
+    {
+      "q": "des briques en champignon",
+      "lang": "fr",
+      "expect": "ex-mushroom-walls",
+      "style": "paraphrase"
+    },
+    {
+      "q": "mycelium walls",
+      "lang": "en",
+      "expect": "ex-mushroom-walls",
+      "style": "direct"
+    },
+    {
+      "q": "ignition de la fusion nucléaire",
+      "lang": "fr",
+      "expect": "ex-nif-fusion-ignition",
+      "style": "direct"
+    },
+    {
+      "q": "الاندماج النووي",
+      "lang": "ar",
+      "expect": "ex-nif-fusion-ignition",
+      "style": "direct"
+    },
+    {
+      "q": "protéger un tiers des océans",
+      "lang": "fr",
+      "expect": "ex-ocean-sanctuary",
+      "style": "paraphrase"
+    },
+    {
+      "q": "محمية المحيطات",
+      "lang": "ar",
+      "expect": "ex-ocean-sanctuary",
+      "style": "direct"
+    },
+    {
+      "q": "un tuteur pour enfants qui marche sans internet",
+      "lang": "fr",
+      "expect": "ex-offline-tutor",
+      "style": "paraphrase"
+    },
+    {
+      "q": "offline tutor",
+      "lang": "en",
+      "expect": "ex-offline-tutor",
+      "style": "direct"
+    },
+    {
+      "q": "l'école ouverte",
+      "lang": "fr",
+      "expect": "ex-open-school",
+      "style": "direct"
+    },
+    {
+      "q": "المدرسة المفتوحة",
+      "lang": "ar",
+      "expect": "ex-open-school",
+      "style": "direct"
+    },
+    {
+      "q": "traduire les langues menacées",
+      "lang": "fr",
+      "expect": "ex-open-translator",
+      "style": "paraphrase"
+    },
+    {
+      "q": "translator for endangered languages",
+      "lang": "en",
+      "expect": "ex-open-translator",
+      "style": "direct"
+    },
+    {
+      "q": "Paris climate agreement",
+      "lang": "en",
+      "expect": "ex-paris-agreement",
+      "style": "direct"
+    },
+    {
+      "q": "هبوط على مذنب",
+      "lang": "ar",
+      "expect": "ex-philae-comet",
+      "style": "paraphrase"
+    },
+    {
+      "q": "une bactérie qui mange le plastique",
+      "lang": "fr",
+      "expect": "ex-plastic-eating-bacteria",
+      "style": "direct"
+    },
+    {
+      "q": "بكتيريا تأكل البلاستيك",
+      "lang": "ar",
+      "expect": "ex-plastic-eating-bacteria",
+      "style": "paraphrase"
+    },
+    {
+      "q": "échographie de poche pour les sages-femmes",
+      "lang": "fr",
+      "expect": "ex-pocket-ultrasound",
+      "style": "paraphrase"
+    },
+    {
+      "q": "pocket ultrasound",
+      "lang": "en",
+      "expect": "ex-pocket-ultrasound",
+      "style": "direct"
+    },
+    {
+      "q": "les bibliothèques de pluie",
+      "lang": "fr",
+      "expect": "ex-rain-libraries",
+      "style": "direct"
+    },
+    {
+      "q": "rain libraries",
+      "lang": "en",
+      "expect": "ex-rain-libraries",
+      "style": "direct"
+    },
+    {
+      "q": "des ateliers pour réparer ses objets",
+      "lang": "fr",
+      "expect": "ex-repair-commons",
+      "style": "paraphrase"
+    },
+    {
+      "q": "ورش الإصلاح المشتركة",
+      "lang": "ar",
+      "expect": "ex-repair-commons",
+      "style": "direct"
+    },
+    {
+      "q": "drones delivering blood in Rwanda",
+      "lang": "en",
+      "expect": "ex-rwanda-blood-drones",
+      "style": "direct"
+    },
+    {
+      "q": "un mini-réseau solaire dans un village",
+      "lang": "fr",
+      "expect": "ex-sahel-solar-commons",
+      "style": "paraphrase"
+    },
+    {
+      "q": "الشبكات الشمسية في القرى",
+      "lang": "ar",
+      "expect": "ex-sahel-solar-commons",
+      "style": "paraphrase"
+    },
+    {
+      "q": "se baigner dans la Seine",
+      "lang": "fr",
+      "expect": "ex-seine-swimming",
+      "style": "direct"
+    },
+    {
+      "q": "swimming in the Seine",
+      "lang": "en",
+      "expect": "ex-seine-swimming",
+      "style": "direct"
+    },
+    {
+      "q": "un parapluie qui s’ouvre tout seul",
+      "lang": "fr",
+      "expect": "ex-sky-umbrella",
+      "style": "paraphrase"
+    },
+    {
+      "q": "umbrella that reads the sky",
+      "lang": "en",
+      "expect": "ex-sky-umbrella",
+      "style": "direct"
+    },
+    {
+      "q": "les chaussettes orphelines",
+      "lang": "fr",
+      "expect": "ex-sock-machine",
+      "style": "paraphrase"
+    },
+    {
+      "q": "odd sock machine",
+      "lang": "en",
+      "expect": "ex-sock-machine",
+      "style": "direct"
+    },
+    {
+      "q": "l'architecture Transformer",
+      "lang": "fr",
+      "expect": "ex-transformer",
+      "style": "direct"
+    },
+    {
+      "q": "what is the Transformer in AI",
+      "lang": "en",
+      "expect": "ex-transformer",
+      "style": "direct"
+    },
+    {
+      "q": "first images of the James Webb telescope",
+      "lang": "en",
+      "expect": "ex-webb-first-light",
+      "style": "direct"
+    },
+    {
+      "q": "le bleu YInMn",
+      "lang": "fr",
+      "expect": "ex-yinmn-blue",
+      "style": "direct"
+    },
+    {
+      "q": "a blue pigment found by accident",
+      "lang": "en",
+      "expect": "ex-yinmn-blue",
+      "style": "paraphrase"
+    },
+    {
+      "q": "AlphaFold protein structures",
+      "lang": "en",
+      "expect": "ex-alphafold",
+      "style": "direct"
+    },
+    {
+      "q": "ألفافولد والبروتينات",
+      "lang": "ar",
+      "expect": "ex-alphafold",
+      "style": "direct"
+    },
+    {
+      "q": "LIGO gravitational waves",
+      "lang": "en",
+      "expect": "ex-gravitational-waves",
+      "style": "direct"
+    },
+    {
+      "q": "first photo of a black hole",
+      "lang": "en",
+      "expect": "ex-first-black-hole-image",
+      "style": "direct"
+    },
+    {
+      "q": "prix du billet d'entrée du musée",
+      "lang": "fr",
+      "expect": null,
+      "style": "out of scope, museum visitor"
+    },
+    {
+      "q": "who won the 2026 World Cup",
+      "lang": "en",
+      "expect": null,
+      "style": "out of scope, museum visitor"
+    },
+    {
+      "q": "كم سعر تذكرة المتحف",
+      "lang": "ar",
+      "expect": null,
+      "style": "out of scope, museum visitor"
     }
   ]
 }
