@@ -159,4 +159,9 @@ export interface Answer {
   more?: Chunk[];
   /** Dialect words recognized in the question, shown with the answer. */
   understood?: { term: string; means: string[] }[];
+  /**
+   * The visitor is in a room (`room` attribute) but the answer comes from
+   * another one: its room id, so the host can show the way.
+   */
+  otherRoom?: string;
 }

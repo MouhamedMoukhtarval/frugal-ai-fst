@@ -14,10 +14,10 @@ import type { VoiceMap } from '../src/domain/speech.ts';
 import type { DocBundle, KnowledgeManifest, Lang, ManifestEntry, StoredKnowledge } from '../src/domain/types.ts';
 
 /** Make a small published release from (id, body) pairs. */
-export function release(docs: { id: string; body: string; question?: string }[], vocabularies: Vocabularies = {}) {
+export function release(docs: { id: string; body: string; question?: string; room?: string }[], vocabularies: Vocabularies = {}) {
   const parsed = docs.map((d) =>
     parseDoc(
-      `---\nid: ${d.id}\ntitle: Title ${d.id}\nlang: fr\nsource: Src ${d.id}\nroom: hall\nkind: guide\n${
+      `---\nid: ${d.id}\ntitle: Title ${d.id}\nlang: fr\nsource: Src ${d.id}\nroom: ${d.room ?? 'hall'}\nkind: guide\n${
         d.question ? `question: ${d.question}\n` : ''
       }---\n${d.body}`,
       `${d.id}.md`,

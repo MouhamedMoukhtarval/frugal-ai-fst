@@ -12,9 +12,14 @@ if (!customElements.get(TAG)) customElements.define(TAG, DalilAssistant);
 const element = document.querySelector<DalilAssistant>(TAG);
 if (!element) throw new Error(`<${TAG}> not found in the page`);
 
-// Demo helper: ?sky=dawn|day|dusk|night shows one scenery (the element validates the value).
-const sky = new URLSearchParams(location.search).get('sky');
+// Demo helpers: ?sky=dawn|day|dusk|night shows one scenery (the element validates the value);
+// ?room=<id> places the visitor in a museum room; ?exhibit=<id> opens an exhibit card (QR codes).
+const params = new URLSearchParams(location.search);
+const sky = params.get('sky');
 if (sky) element.setAttribute('sky', sky);
+const room = params.get('room');
+if (room) element.setAttribute('room', room);
+const exhibit = params.get('exhibit');
 
 const store = createDalilStore({
   manifestUrl: new URL(
@@ -27,6 +32,7 @@ const store = createDalilStore({
 });
 element.store = store;
 void store.init();
+if (exhibit) void element.show(exhibit);
 
 // Offline support: the service worker precaches the app shell; documents
 // live in IndexedDB and are synced by the store.

@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <title>Démo d'intégration de Dalil</title>
+    <title>Démo d'intégration de Dalil, guide du musée</title>
     <style>
-      /* A neutral stand-in for the national challenge app (not part of Dalil). */
+      /* A neutral stand-in for the museum app of the national subject (not part of Dalil). */
       :root {
         font-family: system-ui, sans-serif;
         color: #1d2a2a;
@@ -53,6 +53,10 @@
       .host-card h2 {
         margin-top: 0;
       }
+      .host-card select {
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+      }
       .host-card button {
         margin: 0.25rem 0.25rem 0.25rem 0;
         padding: 0.5rem 0.75rem;
@@ -81,13 +85,22 @@
   </head>
   <body>
     <header class="host-header">
-      <h1>Application du défi national (démo)</h1>
+      <h1>Musée des réussites de l'Humanité (démo)</h1>
       <input id="host-search" type="search" placeholder="Recherche de l'application hôte" aria-label="Recherche de l'application hôte" />
     </header>
     <div class="layout">
       <main class="host-card">
         <h2>Contenu de l'application hôte</h2>
-        <p>Cette page simule l'application du défi national. Dalil est intégré à droite avec une seule balise.</p>
+        <p>Cette page simule l'application du musée. Dalil, le guide hors ligne, est intégré à droite avec une seule balise.</p>
+        <p>
+          <label for="room">Salle où se trouve le visiteur (attribut <code>room</code>) :</label>
+          <select id="room">
+            <option value="">Tout le musée</option>
+          </select>
+        </p>
+        <p>Ouvrir une fiche (méthode <code>show()</code>, comme un QR code) :</p>
+        <button type="button" data-show="paiement-mobile-fr">Fiche : paiement mobile</button>
+        <button type="button" data-show="fiche-inconnue">Fiche inexistante</button>
         <p>Boutons de l'hôte qui interrogent Dalil (méthode <code>ask()</code>) :</p>
         <button type="button" data-ask="Comment créer un mot de passe solide ?">Mot de passe</button>
         <button type="button" data-ask="On me demande mon code par SMS, est-ce une arnaque ?">Arnaque SMS</button>
@@ -112,6 +125,20 @@
       dalil.addEventListener('dalil:answer', (e) => log(`dalil:answer ${JSON.stringify(e.detail)}`));
       document.querySelectorAll('[data-ask]').forEach((button) =>
         button.addEventListener('click', () => dalil.ask(button.dataset.ask)),
+      );
+      document.querySelectorAll('[data-show]').forEach((button) =>
+        button.addEventListener('click', async () => log(`show("${button.dataset.show}") → ${await dalil.show(button.dataset.show)}`)),
+      );
+      // The rooms are published in Dalil's manifest; the museum app can list them from there.
+      const select = document.getElementById('room');
+      fetch('./knowledge/manifest.json')
+        .then((r) => r.json())
+        .then(({ rooms = [] }) => {
+          for (const room of rooms) select.append(new Option(room.title.fr, room.id));
+        })
+        .catch(() => log('rooms: manifest unavailable'));
+      select.addEventListener('change', () =>
+        select.value ? dalil.setAttribute('room', select.value) : dalil.removeAttribute('room'),
       );
     </script>
   </body>

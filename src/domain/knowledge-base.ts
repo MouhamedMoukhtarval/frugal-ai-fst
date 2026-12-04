@@ -10,6 +10,7 @@ export interface Topic {
 export class KnowledgeBase {
   readonly version: string;
   readonly #firstChunkByDoc = new Map<string, Chunk>();
+  readonly #chunksByDoc = new Map<string, Chunk[]>();
   readonly #examples: ExampleQuestion[];
 
   constructor(pack: KnowledgePack) {
@@ -17,6 +18,7 @@ export class KnowledgeBase {
     this.#examples = pack.examples ?? [];
     for (const chunk of pack.chunks) {
       if (!this.#firstChunkByDoc.has(chunk.docId)) this.#firstChunkByDoc.set(chunk.docId, chunk);
+      this.#chunksByDoc.set(chunk.docId, [...(this.#chunksByDoc.get(chunk.docId) ?? []), chunk]);
     }
   }
 
@@ -42,5 +44,10 @@ export class KnowledgeBase {
 
   firstChunk(docId: string): Chunk | undefined {
     return this.#firstChunkByDoc.get(docId);
+  }
+
+  /** Every passage of a document, in document order (empty if unknown). */
+  chunks(docId: string): Chunk[] {
+    return this.#chunksByDoc.get(docId) ?? [];
   }
 }

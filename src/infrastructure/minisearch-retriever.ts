@@ -20,7 +20,7 @@ export class MiniSearchRetriever implements Retriever {
   constructor(pack: KnowledgePack) {
     this.#index = new MiniSearch<Chunk>({
       fields: ['title', 'heading', 'text', 'tags'],
-      storeFields: ['lang'],
+      storeFields: ['lang', 'room'],
       tokenize,
       processTerm,
       extractField: (doc, field) =>
@@ -36,7 +36,7 @@ export class MiniSearchRetriever implements Retriever {
     for (const chunk of pack.chunks) this.#chunks.set(chunk.id, chunk);
   }
 
-  async search(query: string, { lang, limit, expansions = [] }: SearchOptions): Promise<RetrievalHit[]> {
+  async search(query: string, { lang, limit, expansions = [], room }: SearchOptions): Promise<RetrievalHit[]> {
     const terms = queryTerms(query);
     if (!terms.length) return [];
 
@@ -47,6 +47,7 @@ export class MiniSearchRetriever implements Retriever {
       boostDocument: (_id, _term, stored) => (stored?.lang === lang ? SAME_LANG_BOOST : 1),
       // An equivalent helps find a passage but weighs less than the user's own words.
       boostTerm: (term) => (own.has(term) ? 1 : EXPANSION_BOOST),
+      ...(room ? { filter: (result) => result.room === room } : {}),
     });
 
     const hits: RetrievalHit[] = [];

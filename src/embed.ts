@@ -9,8 +9,8 @@
  *   <script src="/dalil/dalil.js" defer></script>
  *   <dalil-assistant heading-level="2" style="height: 600px"></dalil-assistant>
  *
- * Attributes: lang (fr | ar | en), manifest-url, heading-level (1-5), shortcut.
- * Events: dalil:ready, dalil:answer. Method: element.ask(question).
+ * Attributes: lang (fr | ar | en), manifest-url, heading-level (1-5), shortcut, sky, room.
+ * Events: dalil:ready, dalil:answer. Methods: element.ask(question), element.show(exhibitId).
  */
 import { createDalilStore } from './composition.ts';
 import { DalilAssistant } from './ui/dalil-assistant.ts';

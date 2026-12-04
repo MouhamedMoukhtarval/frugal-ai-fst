@@ -214,12 +214,24 @@ export class DalilAssistant extends HTMLElement {
   set store(store: AssistantStore) {
     this.#unsubscribe?.();
     this.#store = store;
+    store.setRoom(this.getAttribute('room'));
     if (this.isConnected) this.#unsubscribe = store.subscribe((s) => this.#render(s));
   }
 
   /** Ask a question from the host app (e.g. a "Ask Dalil" button elsewhere on the page). */
   ask(question: string): Promise<void> {
     return this.#store?.ask(question) ?? Promise.resolve();
+  }
+
+  /**
+   * Open an exhibit card (whole document) from the host app or a QR code.
+   * Waits for the documents; resolves false if they could not load or no
+   * document has this id.
+   */
+  async show(docId: string): Promise<boolean> {
+    const store = this.#store;
+    if (!store || !(await store.ready())) return false;
+    return store.openDoc(docId);
   }
 
   /** Heading level relative to the `heading-level` attribute (default 1: Dalil is the page title). */
@@ -234,11 +246,12 @@ export class DalilAssistant extends HTMLElement {
 
   /** `sky` can change at any time (host app, or ?sky= in the standalone demo). */
   static get observedAttributes(): string[] {
-    return ['sky'];
+    return ['sky', 'room'];
   }
 
   attributeChangedCallback(name: string): void {
     if (name === 'sky' && this.isConnected) this.#updateSky();
+    if (name === 'room') this.#store?.setRoom(this.getAttribute('room'));
   }
 
   connectedCallback(): void {
@@ -468,6 +481,11 @@ export class DalilAssistant extends HTMLElement {
       title: answer.best?.title ?? null,
       source: answer.best?.source ?? null,
       confidence: answer.confidence,
+      // Museum fields of the exhibit shown, so the host can highlight it.
+      exhibit: answer.best
+        ? { id: answer.best.docId, room: answer.best.room ?? null, kind: answer.best.kind ?? 'guide', year: answer.best.year ?? null }
+        : null,
+      otherRoom: answer.otherRoom ?? null,
     });
     const message =
       answer.kind === 'answer' && answer.best
@@ -601,7 +619,7 @@ export class DalilAssistant extends HTMLElement {
         this.#replyHead(answer.kind, t),
         answer.understood?.length ? understoodNote(answer.understood, t) : null,
         answer.best
-          ? this.#renderAnswer(answer.kind, answer.best, answer.more ?? [], t, turn.id)
+          ? this.#renderAnswer(answer.kind, answer.best, answer.more ?? [], t, turn.id, !!answer.otherRoom)
           : this.#renderUnknown(answer.related, state, t),
         turn.footprint
           ? answerReceipt(turn.footprint, state.lang, t, () => void this.#openSavings())
@@ -630,7 +648,7 @@ export class DalilAssistant extends HTMLElement {
     );
   }
 
-  #renderAnswer(kind: AnswerKind, best: Chunk, more: Chunk[], t: Strings, turnId: number): HTMLElement {
+  #renderAnswer(kind: AnswerKind, best: Chunk, more: Chunk[], t: Strings, turnId: number, otherRoom: boolean): HTMLElement {
     const sourceChip = best.url
       ? h(
           'a',
@@ -650,6 +668,7 @@ export class DalilAssistant extends HTMLElement {
     return h(
       'div',
       { class: 'card' },
+      otherRoom ? h('p', { class: 'note' }, t.otherRoomNote) : null,
       kind === 'partial' ? h('p', { class: 'note' }, t.partialNote) : null,
       h(
         'div',

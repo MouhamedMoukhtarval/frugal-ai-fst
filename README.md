@@ -38,9 +38,9 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 123.8 KB (39.1 KB gzip) |
-| App shell cached by the service worker | 128 KB |
-| Embed script for the host app (`dalil.js`) | 120.3 KB (38.1 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 125.2 KB (39.6 KB gzip) |
+| App shell cached by the service worker | 129 KB |
+| Embed script for the host app (`dalil.js`) | 121.5 KB (38.6 KB gzip) |
 | Documents (59 docs) + manifest (49 synonyms, rooms) | 154.9 KB + 13.5 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
@@ -283,7 +283,7 @@ IndexedDB database `dalil` (version 1):
 
 ## Embedding in the national challenge app
 
-`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 120.3 KB / 38.1 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
+`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 121.5 KB / 38.6 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
 
 ```html
 <script src="/dalil/dalil.js" defer></script>

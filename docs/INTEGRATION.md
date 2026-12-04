@@ -14,7 +14,7 @@ npm run preview:embed    # optional: http://localhost:4174/demo.html
 
 | File | What it is |
 |---|---|
-| `dalil.js` | Classic script (IIFE, 120.3 KB, 38.1 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
+| `dalil.js` | Classic script (IIFE, 121.5 KB, 38.6 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
 | `dalil.mjs` | Same code as an ES module, for bundlers. |
 | `knowledge/` | `manifest.json` + one file per document. **Must stay next to `dalil.js`.** |
 | `demo.html` | A working host page example. |
@@ -60,6 +60,7 @@ If you `import` `dalil.mjs` through a bundler instead, the script's own URL is n
 | `heading-level` | `1` | Level of Dalil's title. Use `2` when the host page already has an `h1`. Inner headings follow (+1, +2). |
 | `shortcut` | off | When present, pressing `/` anywhere on the page focuses Dalil's question box. Leave it off if the host uses `/`. |
 | `sky` | the device's clock | `dawn`, `day`, `dusk` or `night` fixes the horizon glow of the night sky (e.g. for a demo). |
+| `room` | whole museum | The museum room the visitor is in (an id of `rooms` in `manifest.json`). Its exhibits answer first; if only another room answers, Dalil shows that answer with the note « Pas dans cette salle… » and the event gives `otherRoom`. Change it at any time as the visitor moves. |
 
 ## 4. Talking to Dalil from the host
 
@@ -69,6 +70,13 @@ const dalil = document.querySelector('dalil-assistant');
 // Ask a question programmatically (e.g. from a "Help" button on a page of the app).
 dalil.ask('Comment créer un mot de passe solide ?');
 
+// Open an exhibit card (all its sections), e.g. from an exhibit page or a QR code.
+// Waits for the documents; false if they could not load or the id does not exist.
+const opened = await dalil.show('paiement-mobile-fr');
+
+// The visitor walks into another room.
+dalil.setAttribute('room', 'telephone-afrique');
+
 // Ready: documents are loaded and searchable.
 dalil.addEventListener('dalil:ready', (e) => {
   // e.detail = { lang: 'fr', docCount: 11 }
@@ -77,9 +85,15 @@ dalil.addEventListener('dalil:ready', (e) => {
 // Every answer (including "no reliable answer").
 dalil.addEventListener('dalil:answer', (e) => {
   // e.detail = { question, kind: 'answer' | 'partial' | 'unknown',
-  //              docId, title, source, confidence }
+  //              docId, title, source, confidence,
+  //              exhibit: { id, room, kind: 'real' | 'imagined' | 'guide', year } | null,
+  //              otherRoom: room id when the answer comes from another room, else null }
 });
 ```
+
+The rooms (`id`, `title.fr/ar/en`, `order`) are in `knowledge/manifest.json`, field `rooms`.
+
+**QR codes.** In the standalone app, `?exhibit=<id>` opens a card and `?room=<id>` places the visitor in a room, e.g. `https://…/dalil/?room=telephone-afrique&exhibit=paiement-mobile-fr`. In the museum app, read your own URL and call `show()`.
 
 Both events bubble and cross the Shadow DOM boundary, so you can also listen on `document`.
 `Dalil.version` gives the bundle version.

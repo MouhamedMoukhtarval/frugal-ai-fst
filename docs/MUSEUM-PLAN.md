@@ -29,13 +29,13 @@ The existing 59 documents become the room **« Le téléphone qui a changé l'Af
 |---|---|
 | `room="sante"` attribute | Scopes questions to one room (the visitor is in that room); falls back to the whole museum if nothing matches. |
 | `dalil.show('exhibit-id')` | Opens Dalil on an exhibit card (from a museum page or a QR code). |
-| `dalil:answer` event (exists) | Now also carries `room`, `year`, `kind`, so the museum can highlight the exhibit. |
+| `dalil:answer` event (exists) | Now also carries `exhibit: { id, room, kind, year }` and `otherRoom`, so the museum can highlight the exhibit or show the way. |
 
 ## Steps
 
 1. ✅ **Content model** (done 2026-12-04): `room`, `year`, `kind` in the parser and the pack; `rooms.json`; the "imagined" label on answers; tests. The existing documents get `room: telephone-afrique`, `kind: guide`.
 2. **Exhibits:** agree on the list of rooms and exhibits with the museum team; write the real ones (2006–2026) with checked sources, and the imagined ones (2027–2046) as the team decides; eval questions first, as before.
-3. **Host API:** `room` attribute, `show()`, the richer event; update INTEGRATION.md and the demo page.
+3. ✅ **Host API** (done 2026-12-04): `room` attribute, `show()`, the richer event; update INTEGRATION.md and the demo page.
 4. **Integration with the museum app:** the snippet for their stack, offline caching on their side, a joint test on a low-end phone.
 
 ## Needed from the museum team

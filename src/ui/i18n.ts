@@ -69,6 +69,8 @@ export interface Strings {
   matchStrong: string;
   matchPartial: string;
   partialNote: string;
+  /** The visitor is in a room; the answer comes from another room of the museum. */
+  otherRoomNote: string;
   /** Before the list of dialect words recognized in the question. */
   understood: string;
   /** Before other sections of the same document shown with an answer. */
@@ -181,6 +183,7 @@ const fr: Strings = {
   matchStrong: 'Correspondance forte',
   matchPartial: 'Correspondance partielle',
   partialNote: "Réponse la plus proche trouvée. Vérifiez qu'elle correspond à votre question.",
+  otherRoomNote: "Pas dans cette salle : voici ce qu'en dit une autre salle du musée.",
   understood: 'Compris en hassaniya',
   alsoInDoc: 'Aussi dans cette fiche',
   unknownTitle: "Je n'ai pas trouvé de réponse fiable dans mes documents.",
@@ -334,6 +337,7 @@ const en: Strings = {
   matchStrong: 'Strong match',
   matchPartial: 'Partial match',
   partialNote: 'Closest answer found. Check that it matches your question.',
+  otherRoomNote: 'Not in this room: here is what another room of the museum says.',
   understood: 'Understood as Hassaniya',
   alsoInDoc: 'Also in this document',
   unknownTitle: 'I did not find a reliable answer in my documents.',
@@ -485,6 +489,7 @@ const ar: Strings = {
   matchStrong: 'تطابق قوي',
   matchPartial: 'تطابق جزئي',
   partialNote: 'هذه أقرب إجابة وجدتها. تأكد أنها تجيب عن سؤالك.',
+  otherRoomNote: 'ليست في هذه القاعة: هذا ما تقوله قاعة أخرى في المتحف.',
   understood: 'فُهم بالحسانية',
   alsoInDoc: 'أيضاً في هذه الوثيقة',
   unknownTitle: 'لم أجد إجابة موثوقة في وثائقي.',

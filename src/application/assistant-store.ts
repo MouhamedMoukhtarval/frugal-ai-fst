@@ -104,6 +104,8 @@ export class AssistantStore {
   #state: AssistantState;
   #kb: KnowledgeBase | null = null;
   #ask: AskQuestion | null = null;
+  /** The museum room the visitor is in (host `room` attribute); null = whole museum. */
+  #room: string | null = null;
   #nextTurnId = 1;
   #appCached = false;
   #syncing: Promise<void> | null = null;
@@ -205,7 +207,7 @@ export class AssistantStore {
     try {
       const metrics = this.#deps.metrics;
       const start = metrics?.now() ?? 0;
-      const answer = await this.#ask.execute(text, this.#state.lang);
+      const answer = await this.#ask.execute(text, this.#state.lang, this.#room);
       if (metrics) {
         // Proof, not a claim: count every request that started while answering.
         const requests = metrics.requestsBetween(start, metrics.now());
@@ -223,17 +225,47 @@ export class AssistantStore {
     }
   }
 
-  /** Show a document directly (topic or "see also" chip). */
-  openDoc(docId: string): void {
-    const chunk = this.#kb?.firstChunk(docId);
-    if (!chunk) return;
-    this.#addTurn(chunk.title, {
+  /**
+   * Show a whole document (topic chip, "see also" chip, or an exhibit opened
+   * by the host or a QR code). False when no document has this id.
+   */
+  openDoc(docId: string): boolean {
+    const [best, ...more] = this.#kb?.chunks(docId) ?? [];
+    if (!best) return false;
+    this.stopListening();
+    this.#addTurn(best.title, {
       kind: 'answer',
-      best: chunk,
+      best,
+      ...(more.length ? { more } : {}),
       related: [],
       confidence: 1,
       elapsedMs: 0,
     }, null);
+    return true;
+  }
+
+  /** Scope questions to a museum room (null: the whole museum). */
+  setRoom(room: string | null): void {
+    this.#room = room?.trim() || null;
+  }
+
+  /** Resolves true once documents are loaded, false if loading failed. */
+  ready(): Promise<boolean> {
+    return new Promise((resolve) => {
+      let done = false;
+      let unsubscribe: (() => void) | null = null;
+      const finish = (ok: boolean) => {
+        done = true;
+        unsubscribe?.();
+        resolve(ok);
+      };
+      unsubscribe = this.subscribe((state) => {
+        if (done) return;
+        if (this.#kb) finish(true);
+        else if (state.status === 'error') finish(false);
+      });
+      if (done) unsubscribe();
+    });
   }
 
   /**

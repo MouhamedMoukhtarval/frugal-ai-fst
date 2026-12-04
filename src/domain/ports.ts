@@ -39,6 +39,8 @@ export interface SearchOptions {
   limit: number;
   /** Vocabulary equivalents found in the query: searched too, scored as alternatives. */
   expansions?: VocabularyMatch[];
+  /** Only passages of this museum room. */
+  room?: string;
 }
 
 /**

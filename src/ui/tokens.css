@@ -46,7 +46,8 @@
 
   /* Semantic roles: surfaces */
   --dl-bg-canvas: var(--dl-p-night-950);
-  --dl-bg-float: rgb(16 22 58 / 0.94);
+  /* Opaque: with no blur, any transparency lets scrolled text ghost under the bars. */
+  --dl-bg-float: rgb(16 22 58);
   --dl-bg-surface: var(--dl-p-night-850);
   --dl-bg-input: var(--dl-p-night-900);
   --dl-bg-hover: rgb(236 232 220 / 0.08);
@@ -222,7 +223,7 @@
     --dl-horizon: rgb(241 195 91 / 0.25);
 
     --dl-bg-canvas: var(--dl-p-dawn-50);
-    --dl-bg-float: rgb(244 245 251 / 0.95);
+    --dl-bg-float: rgb(244 245 251);
     --dl-bg-surface: var(--dl-p-white);
     --dl-bg-input: var(--dl-p-white);
     --dl-bg-hover: rgb(20 26 58 / 0.06);
