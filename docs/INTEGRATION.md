@@ -14,7 +14,7 @@ npm run preview:embed    # optional: http://localhost:4174/demo.html
 
 | File | What it is |
 |---|---|
-| `dalil.js` | Classic script (IIFE, 121.5 KB, 38.6 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
+| `dalil.js` | Classic script (IIFE, 121.3 KB, 38.5 KB gzip). Defines `<dalil-assistant>` and the global `Dalil`. |
 | `dalil.mjs` | Same code as an ES module, for bundlers. |
 | `knowledge/` | `manifest.json` + one file per document. **Must stay next to `dalil.js`.** |
 | `demo.html` | A working host page example. |
@@ -75,7 +75,7 @@ dalil.ask('Comment créer un mot de passe solide ?');
 const opened = await dalil.show('paiement-mobile-fr');
 
 // The visitor walks into another room.
-dalil.setAttribute('room', 'telephone-afrique');
+dalil.setAttribute('room', 'living-planet');
 
 // Ready: documents are loaded and searchable.
 dalil.addEventListener('dalil:ready', (e) => {
@@ -93,7 +93,9 @@ dalil.addEventListener('dalil:answer', (e) => {
 
 The rooms (`id`, `title.fr/ar/en`, `order`) are in `knowledge/manifest.json`, field `rooms`.
 
-**QR codes.** In the standalone app, `?exhibit=<id>` opens a card and `?room=<id>` places the visitor in a room, e.g. `https://…/dalil/?room=telephone-afrique&exhibit=paiement-mobile-fr`. In the museum app, read your own URL and call `show()`.
+**QR codes.** In the standalone app, `?exhibit=<id>` opens a card and `?room=<id>` places the visitor in a room, e.g. `https://…/dalil/?room=living-planet&exhibit=great-green-wall-fr`. In the museum app, read your own URL and call `show()`.
+
+**Mémoire 2046** does all of this in `src/components/DalilGuide.tsx` (branch `dalil-guide`): exhibit ids are the museum's slugs plus the language (`great-green-wall-fr`), rooms are its hall slugs.
 
 Both events bubble and cross the Shadow DOM boundary, so you can also listen on `document`.
 `Dalil.version` gives the bundle version.
@@ -123,7 +125,7 @@ Dalil does **not** register a service worker, so it never conflicts with the app
 
 ## 7. Replacing the content
 
-Write Markdown files in `content/docs/` (format in the README, "Content" section: each exhibit has a `room`, a `kind` and a `year`; rooms are listed in `content/rooms.json`, and `manifest.json` publishes them for the host), then run `npm run build:embed` and copy `dist-embed/` again. Users online download only the changed documents on their next visit.
+For Mémoire 2046: `npm run import:museum -- <memoire2046>` (regenerates the exhibit cards and rooms from the museum's data), `npm run build:embed`, then `npm run export:museum -- <memoire2046>`. For other content, write Markdown files in `content/docs/` (format in the README, "Content" section: each exhibit has a `room`, a `kind` and a `year`; rooms are listed in `content/rooms.json`, and `manifest.json` publishes them for the host), then run `npm run build:embed` and copy `dist-embed/` again. Users online download only the changed documents on their next visit.
 
 ## 8. Content Security Policy
 

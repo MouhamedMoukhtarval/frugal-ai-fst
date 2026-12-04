@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total": 206,
-    "inScope": 176,
-    "outOfScope": 30,
-    "found": 176,
-    "strong": 160,
+    "total": 264,
+    "inScope": 231,
+    "outOfScope": 33,
+    "found": 231,
+    "strong": 209,
     "missed": 0,
     "wrong": 0,
-    "refused": 15,
-    "overreach": 15,
+    "refused": 16,
+    "overreach": 17,
     "pending": 0,
-    "score": 0.9271844660194175
+    "score": 0.9356060606060606
   },
   "rows": [
     {
@@ -690,17 +690,17 @@
       "outcome": "refused",
       "kind": "unknown",
       "docId": null,
-      "confidence": 0
+      "confidence": 0.25
     },
     {
       "q": "recette du thieboudienne",
       "lang": "fr",
       "style": "out of scope",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "open-translator-fr",
+      "confidence": 0.5
     },
     {
       "q": "quel temps fera-t-il demain",
@@ -719,7 +719,7 @@
       "expect": null,
       "outcome": "overreach",
       "kind": "partial",
-      "docId": "vaccins-paludisme-fr",
+      "docId": "malaria-vaccine-fr",
       "confidence": 0.5
     },
     {
@@ -727,10 +727,10 @@
       "lang": "fr",
       "style": "out of scope, shares words",
       "expect": null,
-      "outcome": "overreach",
-      "kind": "answer",
-      "docId": "grande-muraille-verte-fr",
-      "confidence": 0.6666666666666666
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
     },
     {
       "q": "comment réparer l'écran de mon téléphone",
@@ -757,10 +757,10 @@
       "lang": "ar",
       "style": "out of scope",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "plastic-eating-bacteria-ar",
+      "confidence": 0.5
     },
     {
       "q": "كم سعر الخبز",
@@ -807,10 +807,10 @@
       "lang": "fr",
       "style": "out of scope, shares words",
       "expect": null,
-      "outcome": "overreach",
-      "kind": "answer",
-      "docId": "telephone-hassaniya-2031-fr",
-      "confidence": 0.6666666666666666
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.3333333333333333
     },
     {
       "q": "how to download a movie",
@@ -1462,7 +1462,7 @@
       "outcome": "found",
       "kind": "answer",
       "docId": "faux-agents-fr",
-      "confidence": 1
+      "confidence": 0.75
     },
     {
       "q": "شخص يقول إنه وكيل ويريد أن يعيد لي المال",
@@ -1765,7 +1765,7 @@
       "expect": null,
       "outcome": "overreach",
       "kind": "answer",
-      "docId": "bankily-fr",
+      "docId": "faux-agents-fr",
       "confidence": 0.6666666666666666
     },
     {
@@ -1779,39 +1779,15 @@
       "confidence": 0.6666666666666666
     },
     {
-      "q": "le vaccin contre le cancer du col de l'utérus",
-      "lang": "fr",
-      "style": "paraphrase",
-      "expect": [
-        "ex-vaccin-hpv"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "vaccin-hpv-fr",
-      "confidence": 1
-    },
-    {
-      "q": "متى ظهر لقاح فيروس الورم الحليمي",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-vaccin-hpv"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "vaccin-hpv-ar",
-      "confidence": 0.8
-    },
-    {
       "q": "c'est quoi CRISPR",
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-crispr"
+        "ex-crispr-scissors"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "crispr-fr",
+      "docId": "crispr-scissors-fr",
       "confidence": 1
     },
     {
@@ -1819,23 +1795,23 @@
       "lang": "ar",
       "style": "paraphrase",
       "expect": [
-        "ex-crispr"
+        "ex-crispr-scissors"
       ],
       "outcome": "found",
-      "kind": "answer",
-      "docId": "crispr-ar",
-      "confidence": 1
+      "kind": "partial",
+      "docId": "crispr-scissors-ar",
+      "confidence": 0.5
     },
     {
       "q": "les drones qui transportent du sang",
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-drones-sang"
+        "ex-rwanda-blood-drones"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "drones-sang-fr",
+      "docId": "rwanda-blood-drones-fr",
       "confidence": 0.6666666666666666
     },
     {
@@ -1843,35 +1819,11 @@
       "lang": "ar",
       "style": "paraphrase",
       "expect": [
-        "ex-drones-sang"
+        "ex-rwanda-blood-drones"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "drones-sang-ar",
-      "confidence": 1
-    },
-    {
-      "q": "existe-t-il un vaccin contre Ebola",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-vaccin-ebola"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "vaccin-ebola-fr",
-      "confidence": 0.75
-    },
-    {
-      "q": "لقاح إيبولا",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-vaccin-ebola"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "vaccin-ebola-ar",
+      "docId": "rwanda-blood-drones-ar",
       "confidence": 1
     },
     {
@@ -1879,35 +1831,35 @@
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-vaccins-arn"
+        "ex-mrna-vaccines"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "vaccins-arn-fr",
-      "confidence": 1
+      "docId": "mrna-vaccines-fr",
+      "confidence": 0.75
     },
     {
       "q": "لقاحات كورونا",
       "lang": "ar",
       "style": "paraphrase",
       "expect": [
-        "ex-vaccins-arn"
+        "ex-mrna-vaccines"
       ],
       "outcome": "found",
-      "kind": "answer",
-      "docId": "vaccins-arn-ar",
-      "confidence": 1
+      "kind": "partial",
+      "docId": "mrna-vaccines-ar",
+      "confidence": 0.5
     },
     {
       "q": "vaccin contre le paludisme",
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-vaccins-paludisme"
+        "ex-malaria-vaccine"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "vaccins-paludisme-fr",
+      "docId": "malaria-vaccine-fr",
       "confidence": 1
     },
     {
@@ -1915,47 +1867,35 @@
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-vaccins-paludisme"
+        "ex-malaria-vaccine"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "vaccins-paludisme-ar",
+      "docId": "malaria-vaccine-ar",
       "confidence": 0.75
-    },
-    {
-      "q": "une piqûre deux fois par an contre le sida",
-      "lang": "fr",
-      "style": "paraphrase",
-      "expect": [
-        "ex-injection-vih"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "injection-vih-fr",
-      "confidence": 1
     },
     {
       "q": "la grande muraille verte en Mauritanie",
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-grande-muraille-verte"
+        "ex-great-green-wall"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "grande-muraille-verte-fr",
-      "confidence": 1
+      "docId": "great-green-wall-fr",
+      "confidence": 0.75
     },
     {
       "q": "السور الأخضر العظيم",
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-grande-muraille-verte"
+        "ex-great-green-wall"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "grande-muraille-verte-ar",
+      "docId": "great-green-wall-ar",
       "confidence": 1
     },
     {
@@ -1963,71 +1903,35 @@
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-accord-paris"
+        "ex-paris-agreement"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "accord-paris-fr",
-      "confidence": 1
+      "docId": "paris-agreement-fr",
+      "confidence": 0.8333333333333334
     },
     {
       "q": "اتفاق باريس للمناخ",
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-accord-paris"
+        "ex-paris-agreement"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "accord-paris-ar",
-      "confidence": 1
-    },
-    {
-      "q": "la grande centrale solaire du Maroc",
-      "lang": "fr",
-      "style": "paraphrase",
-      "expect": [
-        "ex-noor-ouarzazate"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "noor-ouarzazate-fr",
-      "confidence": 1
-    },
-    {
-      "q": "محطة نور للطاقة الشمسية",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-noor-ouarzazate"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "noor-ouarzazate-ar",
-      "confidence": 1
-    },
-    {
-      "q": "les gaz des climatiseurs et le climat",
-      "lang": "fr",
-      "style": "paraphrase",
-      "expect": [
-        "ex-amendement-kigali"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "amendement-kigali-fr",
-      "confidence": 1
+      "docId": "paris-agreement-ar",
+      "confidence": 0.8333333333333334
     },
     {
       "q": "qu'est-ce que le boson de Higgs",
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-boson-higgs"
+        "ex-higgs-boson"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "boson-higgs-fr",
+      "docId": "higgs-boson-fr",
       "confidence": 0.6666666666666666
     },
     {
@@ -2035,11 +1939,11 @@
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-boson-higgs"
+        "ex-higgs-boson"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "boson-higgs-ar",
+      "docId": "higgs-boson-ar",
       "confidence": 1
     },
     {
@@ -2047,23 +1951,23 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
-        "ex-philae-comete"
+        "ex-philae-comet"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "philae-comete-fr",
-      "confidence": 1
+      "docId": "philae-comet-fr",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "les ondes gravitationnelles d'Einstein",
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-ondes-gravitationnelles"
+        "ex-gravitational-waves"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "ondes-gravitationnelles-fr",
+      "docId": "gravitational-waves-fr",
       "confidence": 1
     },
     {
@@ -2071,71 +1975,35 @@
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-ondes-gravitationnelles"
+        "ex-gravitational-waves"
       ],
       "outcome": "found",
-      "kind": "answer",
-      "docId": "ondes-gravitationnelles-ar",
-      "confidence": 1
-    },
-    {
-      "q": "une fusée qui revient se poser",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-fusee-reutilisable"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "fusee-reutilisable-fr",
-      "confidence": 1
-    },
-    {
-      "q": "صاروخ قابل لإعادة الاستخدام",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-fusee-reutilisable"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "fusee-reutilisable-ar",
-      "confidence": 1
+      "kind": "partial",
+      "docId": "gravitational-waves-ar",
+      "confidence": 0.5
     },
     {
       "q": "la première photo d'un trou noir",
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-trou-noir-image"
+        "ex-first-black-hole-image"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "trou-noir-image-fr",
-      "confidence": 1
+      "docId": "first-black-hole-image-fr",
+      "confidence": 0.625
     },
     {
       "q": "أول صورة لثقب أسود",
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-trou-noir-image"
+        "ex-first-black-hole-image"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "trou-noir-image-ar",
-      "confidence": 1
-    },
-    {
-      "q": "un hélicoptère sur Mars",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-helicoptere-mars"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "helicoptere-mars-fr",
+      "docId": "first-black-hole-image-ar",
       "confidence": 1
     },
     {
@@ -2143,11 +2011,11 @@
       "lang": "fr",
       "style": "direct",
       "expect": [
-        "ex-telescope-webb"
+        "ex-webb-first-light"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "telescope-webb-fr",
+      "docId": "webb-first-light-fr",
       "confidence": 1
     },
     {
@@ -2155,11 +2023,11 @@
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-telescope-webb"
+        "ex-webb-first-light"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "telescope-webb-ar",
+      "docId": "webb-first-light-ar",
       "confidence": 1
     },
     {
@@ -2167,11 +2035,11 @@
       "lang": "fr",
       "style": "paraphrase",
       "expect": [
-        "ex-m-pesa"
+        "ex-mpesa-mobile-money"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "m-pesa-fr",
+      "docId": "mpesa-mobile-money-fr",
       "confidence": 1
     },
     {
@@ -2179,131 +2047,11 @@
       "lang": "ar",
       "style": "direct",
       "expect": [
-        "ex-m-pesa"
+        "ex-mpesa-mobile-money"
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "m-pesa-ar",
-      "confidence": 1
-    },
-    {
-      "q": "lire Wikipédia sans internet",
-      "lang": "fr",
-      "style": "paraphrase",
-      "expect": [
-        "ex-kiwix"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "kiwix-fr",
-      "confidence": 1
-    },
-    {
-      "q": "le premier téléphone Android",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-android"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "android-fr",
-      "confidence": 1
-    },
-    {
-      "q": "متى ظهر واتساب",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-whatsapp-histoire"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "whatsapp-histoire-ar",
-      "confidence": 1
-    },
-    {
-      "q": "l'histoire de WhatsApp",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-whatsapp-histoire"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "whatsapp-histoire-fr",
-      "confidence": 1
-    },
-    {
-      "q": "quand Bankily a été lancé",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-bankily"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "bankily-fr",
-      "confidence": 0.6666666666666666
-    },
-    {
-      "q": "تاريخ بنكيلي في موريتانيا",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-bankily"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "bankily-ar",
-      "confidence": 1
-    },
-    {
-      "q": "un petit ordinateur pas cher pour apprendre",
-      "lang": "fr",
-      "style": "paraphrase",
-      "expect": [
-        "ex-raspberry-pi"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "raspberry-pi-fr",
-      "confidence": 1
-    },
-    {
-      "q": "comment les machines ont appris à reconnaître les images",
-      "lang": "fr",
-      "style": "paraphrase",
-      "expect": [
-        "ex-alexnet"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "alexnet-fr",
-      "confidence": 1
-    },
-    {
-      "q": "l'ordinateur qui a battu le champion de go",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-alphago"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "alphago-fr",
-      "confidence": 0.75
-    },
-    {
-      "q": "الذكاء الاصطناعي للغات الأفريقية",
-      "lang": "ar",
-      "style": "paraphrase",
-      "expect": [
-        "ex-masakhane"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "masakhane-ar",
+      "docId": "mpesa-mobile-money-ar",
       "confidence": 1
     },
     {
@@ -2319,108 +2067,24 @@
       "confidence": 1
     },
     {
-      "q": "c'est quoi ChatGPT",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-chatgpt"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "chatgpt-fr",
-      "confidence": 1
-    },
-    {
-      "q": "متى ظهر شات جي بي تي",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-chatgpt"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "chatgpt-ar",
-      "confidence": 0.8
-    },
-    {
-      "q": "un téléphone qui comprend le hassaniya",
-      "lang": "fr",
-      "style": "situation",
-      "expect": [
-        "ex-telephone-hassaniya-2031"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "telephone-hassaniya-2031-fr",
-      "confidence": 1
-    },
-    {
-      "q": "le carnet de vaccination dans le téléphone en 2034",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-carnet-sante-2034"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "carnet-sante-2034-fr",
-      "confidence": 1
-    },
-    {
-      "q": "quand la muraille verte rejoindra les deux mers",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-muraille-deux-mers-2038"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "muraille-deux-mers-2038-fr",
-      "confidence": 0.8
-    },
-    {
-      "q": "قمر صناعي بناه طلاب من الساحل",
-      "lang": "ar",
-      "style": "direct",
-      "expect": [
-        "ex-satellite-sahel-2041"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "satellite-sahel-2041-ar",
-      "confidence": 1
-    },
-    {
-      "q": "une IA qui consomme moins qu'une ampoule",
-      "lang": "fr",
-      "style": "direct",
-      "expect": [
-        "ex-ia-frugale-2044"
-      ],
-      "outcome": "found",
-      "kind": "answer",
-      "docId": "ia-frugale-2044-fr",
-      "confidence": 1
-    },
-    {
       "q": "qui a inventé l'imprimerie",
       "lang": "fr",
       "style": "out of scope (before 2006)",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "sky-umbrella-fr",
+      "confidence": 0.5
     },
     {
       "q": "combien coûte un billet pour Mars",
       "lang": "fr",
       "style": "out of scope, shares words",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "ecouter-partager-fr",
+      "confidence": 0.375
     },
     {
       "q": "qui a gagné la coupe du monde 2022",
@@ -2448,9 +2112,1035 @@
       "style": "out of scope, shares words",
       "expect": null,
       "outcome": "overreach",
+      "kind": "partial",
+      "docId": "repair-commons-fr",
+      "confidence": 0.5
+    },
+    {
+      "q": "l'Afrique a-t-elle vaincu la polio",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-africa-polio-free"
+      ],
+      "outcome": "found",
       "kind": "answer",
-      "docId": "amendement-kigali-fr",
+      "docId": "africa-polio-free-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "شلل الأطفال في أفريقيا",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-africa-polio-free"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "africa-polio-free-ar",
       "confidence": 1
+    },
+    {
+      "q": "Artemis II mission around the Moon",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-artemis-ii"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "artemis-ii-en",
+      "confidence": 1
+    },
+    {
+      "q": "le retour des humains autour de la Lune",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-artemis-ii"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "artemis-ii-fr",
+      "confidence": 0.875
+    },
+    {
+      "q": "qui a inventé la LED bleue",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-blue-led"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "blue-led-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "blue LED lighting",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-blue-led"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "blue-led-en",
+      "confidence": 1
+    },
+    {
+      "q": "la ville canopée",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-canopy-grid"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "canopy-grid-fr",
+      "confidence": 1
+    },
+    {
+      "q": "a city shaded by trees to keep it cool",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-canopy-grid"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "canopy-grid-en",
+      "confidence": 0.5
+    },
+    {
+      "q": "a map of every cell in the human body",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-cell-atlas"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "cell-atlas-en",
+      "confidence": 0.8
+    },
+    {
+      "q": "أطلس الخلايا البشرية",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-cell-atlas"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "cell-atlas-ar",
+      "confidence": 1
+    },
+    {
+      "q": "les mineurs bloqués au Chili",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-chile-miners"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "chile-miners-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "عمال المناجم في تشيلي",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-chile-miners"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "chile-miners-ar",
+      "confidence": 1
+    },
+    {
+      "q": "what is Galaxy Zoo",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-citizen-science"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "citizen-science-en",
+      "confidence": 1
+    },
+    {
+      "q": "des volontaires qui classent des galaxies",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-citizen-science"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "citizen-science-fr",
+      "confidence": 1
+    },
+    {
+      "q": "replanter les coraux",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-coral-nurseries"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "coral-nurseries-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "مشاتل المرجان",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-coral-nurseries"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "coral-nurseries-ar",
+      "confidence": 1
+    },
+    {
+      "q": "CRISPR gene editing",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-crispr-scissors"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "crispr-scissors-en",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "voir la Voie lactée depuis la ville",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-dark-sky-cities"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dark-sky-cities-fr",
+      "confidence": 0.8
+    },
+    {
+      "q": "cities under the stars",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-dark-sky-cities"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dark-sky-cities-en",
+      "confidence": 1
+    },
+    {
+      "q": "la ville du quart d’heure",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-fifteen-minute-city"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fifteen-minute-city-fr",
+      "confidence": 1
+    },
+    {
+      "q": "15 minute city",
+      "lang": "en",
+      "style": "abbreviation",
+      "expect": [
+        "ex-fifteen-minute-city"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fifteen-minute-city-en",
+      "confidence": 1
+    },
+    {
+      "q": "un microscope en papier",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-foldscope"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "foldscope-fr",
+      "confidence": 1
+    },
+    {
+      "q": "مجهر من الورق",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-foldscope"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "foldscope-ar",
+      "confidence": 1
+    },
+    {
+      "q": "Great Green Wall in the Sahel",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-great-green-wall"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "great-green-wall-en",
+      "confidence": 1
+    },
+    {
+      "q": "discovery of the Higgs boson",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-higgs-boson"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "higgs-boson-en",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "conserver la glace des glaciers pour plus tard",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-ice-memory"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ice-memory-fr",
+      "confidence": 0.625
+    },
+    {
+      "q": "ice memory sanctuary",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-ice-memory"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ice-memory-en",
+      "confidence": 1
+    },
+    {
+      "q": "les cellules souches iPS",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-ips-cells"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ips-cells-fr",
+      "confidence": 1
+    },
+    {
+      "q": "turning adult cells back into stem cells",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-ips-cells"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ips-cells-en",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "batterie fer-air",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-iron-air-grid"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "iron-air-grid-fr",
+      "confidence": 1
+    },
+    {
+      "q": "بطاريات الحديد والهواء",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-iron-air-grid"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "iron-air-grid-ar",
+      "confidence": 1
+    },
+    {
+      "q": "qui a inventé la batterie lithium-ion",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-lithium-ion"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "lithium-ion-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "lithium ion battery Nobel",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-lithium-ion"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "lithium-ion-en",
+      "confidence": 1
+    },
+    {
+      "q": "a science village on the Moon",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-lunar-village"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "lunar-village-en",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "une base scientifique sur la Lune",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-lunar-village"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "lunar-village-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "first malaria vaccine",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-malaria-vaccine"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "malaria-vaccine-en",
+      "confidence": 1
+    },
+    {
+      "q": "le traité de Marrakech",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-marrakesh-treaty"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "marrakesh-treaty-fr",
+      "confidence": 1
+    },
+    {
+      "q": "books for blind people",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-marrakesh-treaty"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "marrakesh-treaty-en",
+      "confidence": 1
+    },
+    {
+      "q": "les archives des gens ordinaires",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-memory-archive"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "memory-archive-fr",
+      "confidence": 1
+    },
+    {
+      "q": "M-Pesa mobile money in Kenya",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-mpesa-mobile-money"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mpesa-mobile-money-en",
+      "confidence": 1
+    },
+    {
+      "q": "how were mRNA vaccines made so fast",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-mrna-vaccines"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "mrna-vaccines-en",
+      "confidence": 0.4
+    },
+    {
+      "q": "le musée des presque",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-museum-of-almosts"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "museum-of-almosts-fr",
+      "confidence": 1
+    },
+    {
+      "q": "inventions that almost worked",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-museum-of-almosts"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "museum-of-almosts-en",
+      "confidence": 1
+    },
+    {
+      "q": "des briques en champignon",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-mushroom-walls"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mushroom-walls-fr",
+      "confidence": 1
+    },
+    {
+      "q": "mycelium walls",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-mushroom-walls"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mushroom-walls-en",
+      "confidence": 1
+    },
+    {
+      "q": "ignition de la fusion nucléaire",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-nif-fusion-ignition"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "nif-fusion-ignition-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "الاندماج النووي",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-nif-fusion-ignition"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "nif-fusion-ignition-ar",
+      "confidence": 1
+    },
+    {
+      "q": "protéger un tiers des océans",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-ocean-sanctuary"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ocean-sanctuary-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "محمية المحيطات",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-ocean-sanctuary"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ocean-sanctuary-ar",
+      "confidence": 1
+    },
+    {
+      "q": "un tuteur pour enfants qui marche sans internet",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-offline-tutor"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "offline-tutor-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "offline tutor",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-offline-tutor"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "offline-tutor-en",
+      "confidence": 1
+    },
+    {
+      "q": "l'école ouverte",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-open-school"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "open-school-fr",
+      "confidence": 1
+    },
+    {
+      "q": "المدرسة المفتوحة",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-open-school"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "open-school-ar",
+      "confidence": 1
+    },
+    {
+      "q": "traduire les langues menacées",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-open-translator"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "open-translator-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "translator for endangered languages",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-open-translator"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "open-translator-en",
+      "confidence": 1
+    },
+    {
+      "q": "Paris climate agreement",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-paris-agreement"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "paris-agreement-en",
+      "confidence": 1
+    },
+    {
+      "q": "هبوط على مذنب",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "ex-philae-comet"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "philae-comet-ar",
+      "confidence": 1
+    },
+    {
+      "q": "une bactérie qui mange le plastique",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-plastic-eating-bacteria"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "plastic-eating-bacteria-fr",
+      "confidence": 1
+    },
+    {
+      "q": "بكتيريا تأكل البلاستيك",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "ex-plastic-eating-bacteria"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "plastic-eating-bacteria-ar",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "échographie de poche pour les sages-femmes",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-pocket-ultrasound"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "pocket-ultrasound-fr",
+      "confidence": 0.875
+    },
+    {
+      "q": "pocket ultrasound",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-pocket-ultrasound"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "pocket-ultrasound-en",
+      "confidence": 1
+    },
+    {
+      "q": "les bibliothèques de pluie",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-rain-libraries"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "rain-libraries-fr",
+      "confidence": 1
+    },
+    {
+      "q": "rain libraries",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-rain-libraries"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "rain-libraries-en",
+      "confidence": 1
+    },
+    {
+      "q": "des ateliers pour réparer ses objets",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-repair-commons"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "repair-commons-fr",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "ورش الإصلاح المشتركة",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-repair-commons"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "repair-commons-ar",
+      "confidence": 1
+    },
+    {
+      "q": "drones delivering blood in Rwanda",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-rwanda-blood-drones"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "rwanda-blood-drones-en",
+      "confidence": 0.75
+    },
+    {
+      "q": "un mini-réseau solaire dans un village",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-sahel-solar-commons"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "sahel-solar-commons-fr",
+      "confidence": 1
+    },
+    {
+      "q": "الشبكات الشمسية في القرى",
+      "lang": "ar",
+      "style": "paraphrase",
+      "expect": [
+        "ex-sahel-solar-commons"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "sahel-solar-commons-ar",
+      "confidence": 1
+    },
+    {
+      "q": "se baigner dans la Seine",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-seine-swimming"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "seine-swimming-fr",
+      "confidence": 0.75
+    },
+    {
+      "q": "swimming in the Seine",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-seine-swimming"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "seine-swimming-en",
+      "confidence": 1
+    },
+    {
+      "q": "un parapluie qui s’ouvre tout seul",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-sky-umbrella"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "sky-umbrella-fr",
+      "confidence": 1
+    },
+    {
+      "q": "umbrella that reads the sky",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-sky-umbrella"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "sky-umbrella-en",
+      "confidence": 1
+    },
+    {
+      "q": "les chaussettes orphelines",
+      "lang": "fr",
+      "style": "paraphrase",
+      "expect": [
+        "ex-sock-machine"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "sock-machine-fr",
+      "confidence": 1
+    },
+    {
+      "q": "odd sock machine",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-sock-machine"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "sock-machine-en",
+      "confidence": 1
+    },
+    {
+      "q": "l'architecture Transformer",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-transformer"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "transformer-fr",
+      "confidence": 1
+    },
+    {
+      "q": "what is the Transformer in AI",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-transformer"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "transformer-en",
+      "confidence": 1
+    },
+    {
+      "q": "first images of the James Webb telescope",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-webb-first-light"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "webb-first-light-en",
+      "confidence": 1
+    },
+    {
+      "q": "le bleu YInMn",
+      "lang": "fr",
+      "style": "direct",
+      "expect": [
+        "ex-yinmn-blue"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "yinmn-blue-fr",
+      "confidence": 1
+    },
+    {
+      "q": "a blue pigment found by accident",
+      "lang": "en",
+      "style": "paraphrase",
+      "expect": [
+        "ex-yinmn-blue"
+      ],
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "yinmn-blue-en",
+      "confidence": 0.5
+    },
+    {
+      "q": "AlphaFold protein structures",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-alphafold"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "alphafold-en",
+      "confidence": 0.6666666666666666
+    },
+    {
+      "q": "ألفافولد والبروتينات",
+      "lang": "ar",
+      "style": "direct",
+      "expect": [
+        "ex-alphafold"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "alphafold-ar",
+      "confidence": 1
+    },
+    {
+      "q": "LIGO gravitational waves",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-gravitational-waves"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "gravitational-waves-en",
+      "confidence": 1
+    },
+    {
+      "q": "first photo of a black hole",
+      "lang": "en",
+      "style": "direct",
+      "expect": [
+        "ex-first-black-hole-image"
+      ],
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "first-black-hole-image-en",
+      "confidence": 0.75
+    },
+    {
+      "q": "prix du billet d'entrée du musée",
+      "lang": "fr",
+      "style": "out of scope, museum visitor",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "who won the 2026 World Cup",
+      "lang": "en",
+      "style": "out of scope, museum visitor",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
+    },
+    {
+      "q": "كم سعر تذكرة المتحف",
+      "lang": "ar",
+      "style": "out of scope, museum visitor",
+      "expect": null,
+      "outcome": "refused",
+      "kind": "unknown",
+      "docId": null,
+      "confidence": 0.25
     }
   ]
 }

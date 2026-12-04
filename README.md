@@ -38,10 +38,10 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 125.2 KB (39.6 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 125.0 KB (40.1 KB gzip) |
 | App shell cached by the service worker | 129 KB |
-| Embed script for the host app (`dalil.js`) | 121.5 KB (38.6 KB gzip) |
-| Documents (127: 68 museum cards + 59 guides) + manifest (49 synonyms, 5 rooms) | 287.6 KB + 25.1 KB (≈ 96 KB + 7 KB compressed, downloaded once) |
+| Embed script for the host app (`dalil.js`) | 121.3 KB (38.5 KB gzip) |
+| Documents (203: 144 museum cards + 59 guides) + manifest (49 synonyms, 9 rooms) | 248.5 KB + 36.3 KB (≈ 65 KB + 10 KB compressed, downloaded once) |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
@@ -79,16 +79,16 @@ Limits: Chrome slows the CPU but not the GPU; the design uses no blur, so the GP
 
 "Copier le rapport (JSON)" puts the full measurement on the clipboard, to compare phones or attach to a report. On a laptop (Chrome, second visit): ready after ~90 ms, index built in ~13 ms, 200 searches with a 0.2 ms median, 0 network requests while answering, 0 bytes of code received.
 
-## Design: Nuit étoilée (starry night)
+## Design: the Mémoire 2046 look
 
-*Dalil* means guide, and desert travellers find their way by the stars.
+Dalil lives inside the museum, so it looks like the museum: its night palette (#07090d → #151b24), warm white text, amber for what matters (logo, send button, focus), blue for the future, pill buttons and the museum's easing.
 
-- **A constellation on the home screen**: each question asked lights the next star and draws the line to it; the last is the guide star. The count is kept between visits, so the sky fills up with use. One small inline SVG; the stars light up one after another when the page opens. Mirrored in Arabic, so the path leads the reading way.
-- **Calm and spacious**: one header row (name, language, settings); on the home screen the question box sits right under the title, then moves to the bottom bar once the conversation starts (focus follows it). Answers read like a page: serif titles, 1.7 line spacing, no shadows. Gold is kept for what matters: the stars, the logo, the send button and keyboard focus.
-- **Questions are written in the night sky**, in a large serif with a gold star, not in chat bubbles; answers sit on solid night-blue cards. When an answer arrives, its star kindles, then the card appears.
-- **Frugal by construction**: no blur and no transparency effects anywhere (nothing for a cheap phone's GPU to compute), no image (the star field is four tiled CSS gradients, faded out where text is read), no web font (the serif and the Naskh are the device's own).
-- **Dark first, "Aube" (dawn) in light mode** for reading in full sun. The horizon glow follows the device's clock (`?sky=dawn|day|dusk|night` fixes it for a demo).
-- **Readable by construction**: every text color is checked at ≥ 4.5:1 over every surface it can sit on, dark and light (lowest pair: 5.4:1). High contrast removes the sky; forced colors keep the constellation visible; reduced motion stops every animation.
+- **Fonts from the host, never downloaded by Dalil**: `--font-inter`, `--font-cairo` and `--font-jb` (set by the museum page) are used when present, else the device's own fonts. The standalone app downloads no font.
+- **A constellation on the home screen**: each question asked lights the next star and draws the line to it. One small inline SVG, mirrored in Arabic.
+- **Fiction is visible**: imagined exhibits carry a blue « Souvenir du futur, imaginé (year) » badge, also read aloud and kept in shared SMS.
+- **Frugal by construction**: no image, no blur over content, two radial glows and a gradient for the scenery.
+- **Dark first** (`theme="dark"` forces it in the museum); a light mode remains for the standalone app in full sun.
+- **Readable by construction**: every text color is checked at ≥ 4.5:1 over every surface it can sit on (lowest pair: 6.97:1). High contrast and large text follow the museum's own accessibility panel; reduced motion stops every animation.
 
 ## Eco-receipt: what each answer costs
 
@@ -177,13 +177,15 @@ To add semantic search or a local model later, write another `Retriever` and cha
 
 ## Content: museum exhibits and guides
 
-Dalil is the offline guide of the national-subject museum (*le musée des réussites de l'Humanité, 2006–2046*, see [docs/MUSEUM-PLAN.md](docs/MUSEUM-PLAN.md)). Documents live in `content/docs/*.md`; each belongs to a room of `content/rooms.json` and says what it is:
+Dalil is the offline guide of the national-subject museum, **Mémoire 2046** (*le musée des réussites de l'Humanité, 2006–2046*, see [docs/MUSEUM-PLAN.md](docs/MUSEUM-PLAN.md)). Documents live in `content/docs/` (sub-folders included); each belongs to a room of `content/rooms.json` and says what it is.
+
+**The museum's exhibits are imported, not rewritten.** `npm run import:museum -- <memoire2046 folder>` reads the museum app's own data (`src/data`) and writes one card per exhibit and language into `content/docs/museum/` (48 exhibits × FR/AR/EN, id = the museum's slug + language, e.g. `great-green-wall-fr`) and `content/rooms.json` (its 8 halls + the « Coin pratique » for the guides). Real exhibits cite the source checked for Dalil when there is one (13), otherwise the museum's exhibit page (16); `scripts/import-museum.ts` also holds a few search tags in visitors' words. Never edit the generated files: change the museum, then re-import.
 
 | `kind` | Rule (checked by `npm run knowledge`) | Shown as |
 |---|---|---|
 | `real` | `year` from 2006 to 2026 and a `url` to a verifiable source | the exhibit and its source |
 | `imagined` | `year` from 2027 to 2046 | always labelled « Souvenir du futur, imaginé (year) »: on screen, in what is read aloud, and in a shared SMS even when shortened |
-| `guide` | no year needed | practical advice (the 59 digital-life documents, room « Le téléphone qui a changé l'Afrique ») |
+| `guide` | no year needed | practical advice (the 59 digital-life documents, room `coin-pratique`) |
 
 ```markdown
 ---
@@ -194,7 +196,7 @@ source: Citation shown with every answer
 url: https://...          # optional
 tags: comma, separated    # optional, Arabic comma "،" also accepted
 question: Example question # optional, shown as a suggestion on the start screen
-room: telephone-afrique   # a room id from content/rooms.json
+room: coin-pratique       # a room id from content/rooms.json
 kind: real                # real | imagined | guide
 year: 2007                # 2006–2046; required for real and imagined
 ---
@@ -215,7 +217,7 @@ public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fi
 
 ## Answer quality: measured, not guessed
 
-`npm run eval` asks the real engine every question of [`content/eval/questions.json`](content/eval/questions.json): 206 questions in French, Arabic and English, written the way people ask (direct, paraphrase, abbreviation, loanword, typo, another language than the documents) including 30 that Dalil must **refuse** (out of scope, some sharing words with the documents). Each one ends as *found*, *missed*, *wrong* (answered from an unrelated document), *refused* or *overreach* (showed a document for an out-of-scope question). Details go to [`docs/measurements/eval.json`](docs/measurements/eval.json); a test keeps the score from getting worse.
+`npm run eval` asks the real engine every question of [`content/eval/questions.json`](content/eval/questions.json): 264 questions in French, Arabic and English, written the way people ask (direct, paraphrase, abbreviation, loanword, typo, another language than the documents) including 33 that Dalil must **refuse** (out of scope, some sharing words with the documents). Each one ends as *found*, *missed*, *wrong* (answered from an unrelated document), *refused* or *overreach* (showed a document for an out-of-scope question). Details go to [`docs/measurements/eval.json`](docs/measurements/eval.json); a test keeps the score from getting worse.
 
 | Engine | Score | Found (in scope) | Wrong | Refused (out of scope) |
 |---|---|---|---|---|
@@ -225,11 +227,12 @@ public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fi
 | Phase 1 content (41 documents), 49 new questions | 86 % (102/118) | 89/98 | 5 | 13/20 |
 | + equivalents weigh half the user's own words, tags in users' words | 94 % (111/118) | 98/98 | 0 | 13/20 |
 | Phase 2 content (59 documents), 31 new questions | 93 % (138/149) | 124/124 | 0 | 14/25 |
-| Museum: 68 exhibit cards, 57 new questions | **93 % (191/206)** | **176/176** | **0** | 15/30 |
+| Museum: 68 exhibit cards, 57 new questions | 93 % (191/206) | 176/176 | 0 | 15/30 |
+| Mémoire 2046's 48 exhibits (FR/AR/EN) replace my cards; questions for every exhibit | **94 % (247/264)** | **231/231** | **0** | 16/33 |
 
 The questions were written before tuning, and synonyms that only helped the test (associations such as "prix" → "cadeau") were removed: they would mislead on "le prix du pain". Remaining misses are listed by `npm run eval`.
 
-Honest limits: the phase 1 questions were written before the documents, but a few tags were then added in the words of questions that failed (*message suspect*, *mot de passe changé*), so 98/98 is optimistic for new questions. The 11 overreaches are real shared words: *"réparer l'écran de mon téléphone"* finds the lost-phone document, which mentions the screen lock; *"prix du pain"* finds the fake-sellers document ("prix bas"). Questions about fees and official numbers (*"combien coûte un transfert Bankily"*) get the general document, which says to ask the operator, never a number.
+Honest limits: the phase 1 questions were written before the documents, but a few tags were then added in the words of questions that failed (*message suspect*, *mot de passe changé*), so 98/98 is optimistic for new questions. The 17 overreaches are real shared words (*"capitale du Japon"* in Arabic finds the plastic-eating bacterium discovered in Japan; *"réparer un climatiseur"* finds the repair commons): *"réparer l'écran de mon téléphone"* finds the lost-phone document, which mentions the screen lock; *"prix du pain"* finds the fake-sellers document ("prix bas"). Questions about fees and official numbers (*"combien coûte un transfert Bankily"*) get the general document, which says to ask the operator, never a number.
 
 ## Answers that show the right section, and what goes with it
 
@@ -284,7 +287,7 @@ IndexedDB database `dalil` (version 1):
 
 ## Embedding in the national challenge app
 
-`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 121.5 KB / 38.6 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
+`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 121.3 KB / 38.5 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
 
 ```html
 <script src="/dalil/dalil.js" defer></script>
@@ -294,6 +297,8 @@ IndexedDB database `dalil` (version 1):
 `<dalil-assistant>` is a standard Web Component with Shadow DOM, so it works inside any framework. It follows the page's language, registers no service worker (no conflict with the host's), exposes `ask(question)` and emits `dalil:ready` / `dalil:answer` events, and can be restyled by overriding the `--dl-*` tokens. `npm run preview:embed` serves a demo host page at http://localhost:4174/demo.html.
 
 Full guide for the host app: [docs/INTEGRATION.md](docs/INTEGRATION.md).
+
+**In Mémoire 2046** (branch `dalil-guide` of the museum repo): a « Guide » button on every page opens Dalil in a side panel, and « Demander au guide » on each exhibit page opens that exhibit's card. `npm run build:embed && npm run export:museum -- <memoire2046 folder>` refreshes its copy in `public/dalil/`.
 
 ## Privacy
 
