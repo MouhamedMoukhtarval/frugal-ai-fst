@@ -20,8 +20,8 @@ export default defineConfig(({ mode }) => {
           description: 'Answers from local documents, even without internet.',
           lang: 'fr',
           // Splash screen and status bar of the installed app: sky and sand from tokens.css.
-          theme_color: '#bfddea',
-          background_color: '#fbf4e8',
+          theme_color: '#0b1026',
+          background_color: '#0b1026',
           display: 'standalone',
           start_url: '.',
           icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],

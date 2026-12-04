@@ -1,6 +1,7 @@
 import { BENCHMARK_RUNS, type AssistantState, type AssistantStore, type Turn } from '../application/assistant-store.ts';
 import { measurementReport, type RuntimeSnapshot } from '../domain/measures.ts';
 import { canSpeak } from '../domain/speech.ts';
+import { constellation, litStars, STARS } from './constellation.ts';
 import { LANGS, type AnswerKind, type Chunk, type Lang } from '../domain/types.ts';
 import styles from './assistant.css?inline';
 import { h, icon, keepTogether, logo } from './dom.ts';
@@ -496,11 +497,23 @@ export class DalilAssistant extends HTMLElement {
     }
   }
 
+  /** The constellation lit by every question asked so far (kept between visits). */
+  #sky(state: AssistantState, t: Strings): HTMLElement {
+    const questions = state.footprint.questions;
+    return h(
+      'figure',
+      { class: 'sky' },
+      constellation(questions),
+      h('figcaption', {}, t.constellation(litStars(questions), STARS.length, questions)),
+    );
+  }
+
   /** Wayfinders: example questions first, then the topic list. */
   #renderEmpty(state: AssistantState, t: Strings): HTMLElement {
     return h(
       'section',
       { class: 'empty' },
+      this.#sky(state, t),
       h('p', { class: 'empty-title', role: 'heading', 'aria-level': this.#level(1) }, t.emptyTitle),
       h('p', { class: 'empty-body' }, t.emptyBody),
       state.examples.length ? h('p', { class: 'group-label' }, t.examplesLabel) : null,

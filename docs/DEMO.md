@@ -21,11 +21,11 @@ Five minutes, one phone, airplane mode. Each step shows one judging criterion; t
 | 1:40 | Switch to **العربية**, ask *"كيف أتعرف على رسائل الاحتيال؟"* | "Arabic, right to left, same engine." | Multilingual bonus |
 | 2:00 | Tap **Écouter** on an answer | "Read aloud by the phone's own voice: nothing downloaded, works offline. For people who read with difficulty." | Voice bonus, inclusion |
 | 2:20 | Tap **Partager** | "Sharing by SMS, which works without a data plan. Dalil counts the cost: one accent can triple the number of SMS, so it simplifies them only when that saves an SMS: here 3 SMS instead of 6." | Innovation, low-end phones |
-| 3:00 | Receipt button → **Mesures** → **Lancer le test** | "Everything here is measured now, on this phone *(read the numbers out: ready after …, 200 searches, median …)*, and this line: **0 network requests while answering**, counted, not claimed. The whole app is 38 KB compressed." | Frugality 20 pts, measurements bonus |
+| 3:00 | Receipt button → **Mesures** → **Lancer le test** | "Everything here is measured now, on this phone *(read the numbers out: ready after …, 200 searches, median …)*, and this line: **0 network requests while answering**, counted, not claimed. The whole app is 39 KB compressed." | Frugality 20 pts, measurements bonus |
 | 3:40 | **Affichage** → text *Très grande*, contrast *Élevé* | "Text size and high contrast, kept between visits. Every color pair is checked at 4.5:1 or more, and the automated accessibility audit reports 0 violations." | Accessibility 15 pts |
-| 4:10 | Show the sky (or open `?sky=night`) | "The sky follows the phone's clock: dawn, day, dusk, night. Drawn in CSS: no image downloaded." | Creativity |
+| 4:10 | Go back to the home screen: the constellation | "*Dalil* means guide; desert travellers follow the stars. Every question you ask lights a star, and your sky fills up as you use it. Drawn in CSS and SVG: no image, no blur, nothing heavy for the phone." | Creativity |
 | 4:30 | Laptop: integration demo page | "For the national app: one script, one tag. The host page asks Dalil questions and receives events." | Integration 25 pts |
-| 4:50 | Close | "Offline, sourced, honest, measured, and 38 KB." | |
+| 4:50 | Close | "Offline, sourced, honest, measured, and 39 KB." | |
 
 If something fails live, go straight to **Mesures**: it works offline and shows the numbers on its own.
 
@@ -39,7 +39,7 @@ If something fails live, go straight to **Mesures**: it works offline and shows 
 
 **"Hassaniya?"** The engine reads a Hassaniya → Arabic/French vocabulary (`content/dialects/hassaniya.json`): a question asked in Hassaniya is understood, and the reply shows what was understood (*«term» ≈ «meaning»*), so nobody is misled. The word list is written by native speakers rather than invented; it reaches phones like a document update.
 
-**"Does it work on a cheap phone?"** Yes: run the test on yours (Mesures → Lancer le test). Simulated cheap phone (CPU 6× slower, slow 3G): ready in 3.4 s on the first visit, 0.3 s when reopened offline, answers in about 0.1 s, 5 MB of memory. See the low-end check below.
+**"Does it work on a cheap phone?"** Yes: run the test on yours (Mesures → Lancer le test). Simulated cheap phone (CPU 6× slower, slow 3G): ready in 3.5 s on the first visit, 0.4 s when reopened offline, answers in about 0.12 s, 4–6 MB of memory. See the low-end check below.
 
 ## Low-end phone check
 
@@ -48,13 +48,13 @@ On the slowest phone available (Android Go or 1–2 GB of RAM, Chrome):
 1. Open the URL online, wait for "Fonctionne aussi hors ligne".
 2. Airplane mode, close the tab, reopen it: the app must load and answer.
 3. **Mesures → Lancer le test**, then **Copier le rapport (JSON)**; paste the report into `docs/measurements/<phone-model>.json`.
-4. Note: time to first answer, whether scrolling stays smooth under the glass header, and whether the Listen button appears (it depends on installed voices).
+4. Note: time to first answer, whether scrolling stays smooth under the header, and whether the Listen button appears (it depends on installed voices).
 
 Record the result here:
 
 | Phone | Android / Chrome | Ready after | Test median | Test p95 | Requests while answering | Smooth? |
 |---|---|---|---|---|---|---|
-| Simulated: Chrome 157, CPU 6× slower, slow 3G, 360×640 (`scripts/measure-low-end.mjs`) | n/a | 3.4 s (first visit), 0.3 s (offline reopen) | 1 ms | 2–3.4 ms | 0 | 60 fps |
+| Simulated: Chrome 157, CPU 6× slower, slow 3G, 360×640 (`scripts/measure-low-end.mjs`) | n/a | 3.5 s (first visit), 0.4 s (offline reopen) | 1.5 ms | 2.8–3.5 ms | 0 | 60 fps |
 | *(real phone, to fill)* | | | | | 0 | |
 
 ## Deploying (GitHub Pages)

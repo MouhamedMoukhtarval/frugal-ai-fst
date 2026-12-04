@@ -1,15 +1,14 @@
 /* Component styles: semantic tokens only, logical properties for RTL. */
 :host {
-  /* Desert scenery behind the glass: sun or moon, stars at night, two dune ridges, sky. */
+  /* Night sky: four tiled star layers (hundreds of stars for four gradients), a horizon glow, the sky. */
+  --dl-starfield:
+    radial-gradient(1px 1px at 23px 31px, var(--dl-star) 50%, transparent 51%) 0 0 / 97px 83px,
+    radial-gradient(1px 1px at 47px 59px, var(--dl-star-dim) 50%, transparent 51%) 0 0 / 61px 71px,
+    radial-gradient(1px 1px at 11px 17px, var(--dl-star-dim) 50%, transparent 51%) 0 0 / 43px 53px,
+    radial-gradient(1.5px 1.5px at 41px 52px, var(--dl-star) 50%, transparent 51%) 0 0 / 149px 131px;
   --dl-scenery:
-    radial-gradient(circle at var(--dl-sun-x) var(--dl-sun-y), var(--dl-sun) 0 var(--dl-sun-disc), transparent calc(var(--dl-sun-disc) + 1px)),
-    radial-gradient(circle at var(--dl-sun-x) var(--dl-sun-y), color-mix(in srgb, var(--dl-sun) 45%, transparent) 0, transparent var(--dl-sun-size)),
-    var(--dl-stars),
-    radial-gradient(130% 42% at 18% 100%, var(--dl-dune-near) 0 50%, transparent 50.4%),
-    radial-gradient(150% 48% at 88% 100%, var(--dl-dune-far) 0 50%, transparent 50.4%),
-    linear-gradient(to bottom, var(--dl-sky-top), var(--dl-sky-mid) 55%, var(--dl-dune-far));
-  /* Frosted layer: used by the floating header, the question bar and the sheets. */
-  --dl-frost: var(--dl-glass-blur);
+    radial-gradient(120% 45% at 50% 100%, var(--dl-horizon), transparent 70%),
+    linear-gradient(to bottom, var(--dl-sky-top), var(--dl-sky-bottom));
   /* Torn-paper edges for receipts: zigzag cut with a mask. */
   --dl-tear-bottom: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dl-tear)) 100% repeat-x;
   --dl-tear-top: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dl-tear)) 100% repeat-x;
@@ -75,7 +74,22 @@ button {
   grid-area: stack;
 }
 
-/* ---------- Header: floating glass capsule ---------- */
+/* The stars: thickest at the top of the sky, fading out where text is read. */
+.shell {
+  position: relative;
+}
+
+.shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--dl-starfield);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 55%);
+  mask-image: linear-gradient(to bottom, #000, transparent 55%);
+}
+
+/* ---------- Header: a flush night bar (solid: no blur, no GPU cost) ---------- */
 .bar {
   z-index: 1;
   align-self: start;
@@ -83,14 +97,9 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--dl-space-3) var(--dl-space-4);
-  margin: var(--dl-space-3);
-  padding: var(--dl-space-2) var(--dl-space-3) var(--dl-space-2) var(--dl-space-4);
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
-  border-radius: var(--dl-radius-float);
-  background: var(--dl-bg-header);
-  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
-  -webkit-backdrop-filter: var(--dl-frost);
-  backdrop-filter: var(--dl-frost);
+  padding: var(--dl-space-3) var(--dl-space-4);
+  border-block-end: var(--dl-border-width) solid var(--dl-edge);
+  background: var(--dl-bg-float);
   color: var(--dl-text-on-header);
 }
 
@@ -127,7 +136,7 @@ button {
 }
 
 .brand-latin {
-  font-family: var(--dl-font-latin);
+  font-family: var(--dl-font-display);
 }
 
 .brand-ar {
@@ -191,7 +200,6 @@ button {
   background: var(--dl-bg-selected);
   color: var(--dl-text);
   font-weight: var(--dl-weight-medium);
-  box-shadow: var(--dl-glass-shadow);
 }
 
 /* ---------- Conversation ---------- */
@@ -202,7 +210,7 @@ button {
   z-index: 0;
   overflow-y: auto;
   /* Room for the floating bars (heights measured by the component). */
-  padding: calc(var(--dl-bar-h, 5rem) + var(--dl-space-3) + var(--dl-space-4)) var(--dl-space-4)
+  padding: calc(var(--dl-bar-h, 5rem) + var(--dl-space-5)) var(--dl-space-4)
     calc(var(--dl-composer-h, 6rem) + var(--dl-space-4));
 }
 
@@ -216,9 +224,68 @@ button {
   padding-block: var(--dl-space-5);
 }
 
+/* The constellation: each question asked lights the next star (home screen hero). */
+.sky {
+  margin: 0 0 var(--dl-space-5);
+}
+
+.constellation {
+  display: block;
+  inline-size: min(100%, var(--dl-constellation));
+  block-size: auto;
+  overflow: visible;
+}
+
+/* The path leads the reading way. */
+:host([dir='rtl']) .constellation {
+  transform: scaleX(-1);
+}
+
+.c-star {
+  fill: var(--dl-const-off);
+}
+
+.c-on {
+  fill: var(--dl-const-star);
+  filter: drop-shadow(0 0 3px var(--dl-const-glow));
+  /* Page-load moment: the lit stars appear one after another. */
+  animation: c-light 500ms var(--dl-ease-out) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+.c-guide {
+  fill: var(--dl-const-off);
+}
+
+.c-guide.c-on {
+  fill: var(--dl-const-star);
+  filter: drop-shadow(0 0 8px var(--dl-const-glow));
+}
+
+.c-line {
+  stroke: var(--dl-const-line);
+  stroke-width: 1;
+  stroke-linecap: round;
+  animation: c-light 500ms var(--dl-ease-out) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes c-light {
+  from {
+    opacity: 0;
+  }
+}
+
+.sky figcaption {
+  margin-block-start: var(--dl-space-2);
+  font-size: var(--dl-text-sm);
+  color: var(--dl-text-muted);
+}
+
 .empty-title {
   margin: 0 0 var(--dl-space-2);
-  font-weight: var(--dl-weight-light);
+  font-family: var(--dl-font-heading);
+  font-weight: var(--dl-weight-regular);
   font-size: var(--dl-text-xl);
   line-height: var(--dl-leading-tight);
   letter-spacing: var(--dl-tracking-tight);
@@ -241,10 +308,10 @@ button {
   margin: 0 0 var(--dl-space-5);
   padding: 0;
   list-style: none;
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border: var(--dl-border-width) solid var(--dl-edge);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-surface);
-  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
+  box-shadow: var(--dl-shadow);
   overflow: hidden;
 }
 
@@ -288,10 +355,9 @@ button {
 .chip {
   min-block-size: var(--dl-target);
   padding: var(--dl-space-2) var(--dl-space-4);
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border: var(--dl-border-width) solid var(--dl-edge);
   border-radius: var(--dl-radius-pill);
   background: var(--dl-bg-surface);
-  box-shadow: var(--dl-glass-shine);
   font-size: var(--dl-text-sm);
   text-align: start;
 }
@@ -308,18 +374,26 @@ button {
   margin-block-end: var(--dl-space-6);
 }
 
+/* The question, written in the night sky: large serif, no bubble, a gold star before it. */
 .question {
   align-self: flex-end;
-  font: inherit;
   max-inline-size: var(--dl-bubble-max);
   margin: 0;
-  padding: var(--dl-space-3) var(--dl-space-4);
-  border-radius: var(--dl-radius-card);
-  border-end-end-radius: var(--dl-radius-small);
-  background: var(--dl-bg-question);
+  font-family: var(--dl-font-heading);
+  font-size: var(--dl-text-question);
+  line-height: var(--dl-leading-tight);
+  text-align: end;
   color: var(--dl-question-text);
-  box-shadow: var(--dl-glass-shadow);
   overflow-wrap: anywhere;
+}
+
+.question::before {
+  content: '✦';
+  margin-inline-end: var(--dl-space-2);
+  font-family: var(--dl-font-latin);
+  font-size: 0.7em;
+  vertical-align: 0.15em;
+  color: var(--dl-gold);
 }
 
 .reply-head {
@@ -362,24 +436,40 @@ button {
   color: var(--dl-neutral-text);
 }
 
-/* Answer card: glass without blur (over a smooth gradient blur would be invisible, and it costs GPU). */
+/* Answer card: a solid night surface. */
 .card {
   padding: var(--dl-space-5);
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border: var(--dl-border-width) solid var(--dl-edge);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-surface);
-  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
+  box-shadow: var(--dl-shadow);
 }
 
+/* The one motion per answer: its star lights up, then the answer appears. */
 .turn:last-child .reply {
-  animation: reveal calc(2 * var(--dl-duration)) var(--dl-ease-spring);
+  animation: reveal calc(2 * var(--dl-duration)) var(--dl-ease-out) both;
 }
 
-/* The one motion: a new answer settles like a drop of glass. */
+.turn:last-child .avatar {
+  animation: kindle 900ms var(--dl-ease-out);
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(8px);
+  }
+}
+
+@keyframes kindle {
+  from {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(0.6);
+  }
+
+  40% {
+    filter: drop-shadow(0 0 10px var(--dl-const-glow));
+    transform: scale(1.12);
   }
 }
 
@@ -405,6 +495,7 @@ button {
 
 .reply-title {
   margin: 0;
+  font-family: var(--dl-font-heading);
   font-weight: var(--dl-weight-bold);
   font-size: var(--dl-text-lg);
   line-height: var(--dl-leading-tight);
@@ -461,7 +552,7 @@ button {
 }
 
 .passage li::marker {
-  color: var(--dl-action-bg);
+  color: var(--dl-gold);
 }
 
 /* Citation: trust indicator */
@@ -671,18 +762,17 @@ a.cite-chip:hover {
 .composer {
   z-index: 1;
   align-self: end;
-  padding: 0 var(--dl-space-3) var(--dl-space-3);
+  padding: 0 var(--dl-space-3) var(--dl-space-2);
 }
 
-/* One frosted tray holds the question box and the privacy line. */
+/* One night bar holds the question box and the privacy line. */
+.composer {
+  border-block-start: var(--dl-border-width) solid var(--dl-edge);
+  background: var(--dl-bg-float);
+}
+
 .composer > .column {
-  padding: var(--dl-space-2) var(--dl-space-2) var(--dl-space-1);
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
-  border-radius: var(--dl-radius-float);
-  background: var(--dl-glass);
-  box-shadow: var(--dl-glass-shine), var(--dl-glass-shadow);
-  -webkit-backdrop-filter: var(--dl-frost);
-  backdrop-filter: var(--dl-frost);
+  padding: var(--dl-space-3) 0 var(--dl-space-1);
 }
 
 .prompt {
@@ -692,10 +782,9 @@ a.cite-chip:hover {
   gap: var(--dl-space-2);
   padding: var(--dl-space-1);
   padding-inline-start: var(--dl-space-5);
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border: var(--dl-border-width) solid var(--dl-edge);
   border-radius: var(--dl-radius-prompt);
   background: var(--dl-bg-input);
-  box-shadow: var(--dl-glass-shine);
 }
 
 .prompt:focus-within {
@@ -859,7 +948,7 @@ a.cite-chip:hover {
   padding: 0;
   border: 1px solid var(--dl-border-on-header);
   border-radius: var(--dl-radius-pill);
-  background: var(--dl-glass);
+  background: var(--dl-bg-float);
   color: var(--dl-text-on-header);
 }
 
@@ -881,8 +970,6 @@ a.cite-chip:hover {
 
 .sheet::backdrop {
   background: var(--dl-backdrop);
-  -webkit-backdrop-filter: var(--dl-backdrop-blur);
-  backdrop-filter: var(--dl-backdrop-blur);
 }
 
 .sheet[open] {
@@ -901,8 +988,6 @@ a.cite-chip:hover {
   overflow-y: auto;
   padding: calc(var(--dl-space-5) + var(--dl-tear)) var(--dl-space-5);
   background: var(--dl-bg-ticket);
-  -webkit-backdrop-filter: var(--dl-frost);
-  backdrop-filter: var(--dl-frost);
   -webkit-mask: var(--dl-tear-top), var(--dl-tear-bottom);
   -webkit-mask-size: calc(2 * var(--dl-tear)) 51%;
   -webkit-mask-position: top, bottom;
@@ -939,14 +1024,14 @@ a.cite-chip:hover {
   text-align: center;
 }
 
-/* A dune ridge under the ticket title. */
+/* A row of small stars under the ticket title. */
 .ticket-head::after {
   content: '';
   inline-size: 100%;
-  block-size: var(--dl-space-4);
+  block-size: var(--dl-space-2);
   margin-block-start: var(--dl-space-3);
-  background: radial-gradient(60% 100% at 30% 100%, var(--dl-dune-near) 0 50%, transparent 51%),
-    radial-gradient(70% 100% at 75% 100%, var(--dl-dune-far) 0 50%, transparent 51%);
+  background: radial-gradient(circle, var(--dl-gold) 0 1.5px, transparent 2px) center / var(--dl-space-4) 100% repeat-x;
+  opacity: 0.6;
 }
 
 .ticket-logo {
@@ -956,6 +1041,7 @@ a.cite-chip:hover {
 
 .ticket-head h2 {
   margin: var(--dl-space-2) 0 0;
+  font-family: var(--dl-font-heading);
   font-size: var(--dl-text-lg);
   letter-spacing: var(--dl-tracking-tight);
 }
@@ -1094,7 +1180,7 @@ a.cite-chip:hover {
   font-size: var(--dl-text-sm);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  box-shadow: var(--dl-glass-shadow);
+  box-shadow: var(--dl-shadow);
 }
 
 .sms-cost {
@@ -1145,7 +1231,7 @@ a.cite-chip:hover {
   gap: var(--dl-space-2);
   min-block-size: var(--dl-target);
   padding: var(--dl-space-2) var(--dl-space-3);
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border: var(--dl-border-width) solid var(--dl-edge);
   border-radius: var(--dl-radius-control);
   background: var(--dl-bg-surface);
   color: var(--dl-text);
@@ -1153,7 +1239,6 @@ a.cite-chip:hover {
   font-size: var(--dl-text-sm);
   font-weight: var(--dl-weight-medium);
   text-decoration: none;
-  box-shadow: var(--dl-glass-shine);
 }
 
 .share-action:hover {
@@ -1187,11 +1272,9 @@ a.cite-chip:hover {
   display: flex;
   inline-size: fit-content;
   margin: 0 auto var(--dl-space-3);
-  border-color: var(--dl-glass-edge);
-  background: var(--dl-glass);
-  box-shadow: var(--dl-glass-shadow);
-  -webkit-backdrop-filter: var(--dl-frost);
-  backdrop-filter: var(--dl-frost);
+  border-color: var(--dl-edge);
+  background: var(--dl-bg-float);
+  box-shadow: var(--dl-shadow);
 }
 
 .sheet-tabs .lang {
@@ -1205,11 +1288,9 @@ a.cite-chip:hover {
 /* With the switch on top, the close button joins its row as a glass disc. */
 .sheet:has(.sheet-tabs) .ticket-close {
   inset-block-start: 0;
-  background: var(--dl-glass);
+  background: var(--dl-bg-float);
   color: var(--dl-text);
-  box-shadow: var(--dl-glass-shadow);
-  -webkit-backdrop-filter: var(--dl-frost);
-  backdrop-filter: var(--dl-frost);
+  box-shadow: var(--dl-shadow);
 }
 
 .measures-group + .measures-group {
@@ -1250,12 +1331,9 @@ a.cite-chip:hover {
 
 .panel {
   padding: var(--dl-space-5);
-  border: var(--dl-border-width) solid var(--dl-glass-edge);
+  border: var(--dl-border-width) solid var(--dl-edge);
   border-radius: var(--dl-radius-card);
   background: var(--dl-bg-ticket);
-  box-shadow: var(--dl-glass-shine);
-  -webkit-backdrop-filter: var(--dl-frost);
-  backdrop-filter: var(--dl-frost);
 }
 
 .panel h2 {
@@ -1397,16 +1475,22 @@ a.cite-chip:hover {
     forced-color-adjust: none;
   }
 
+  .c-star,
+  .c-guide {
+    fill: GrayText;
+    filter: none;
+  }
+
+  .c-on {
+    fill: CanvasText;
+  }
+
+  .c-line {
+    stroke: CanvasText;
+  }
+
   :focus-visible {
     outline-color: Highlight;
-  }
-}
-
-/* No blur support (old browsers): solid surfaces, so text stays readable. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :host {
-    --dl-glass: var(--dl-bg-canvas);
-    --dl-bg-ticket: var(--dl-bg-canvas);
   }
 }
 

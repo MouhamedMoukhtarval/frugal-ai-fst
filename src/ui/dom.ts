@@ -80,19 +80,18 @@ export function icon(name: IconName, extraClass = ''): SVGElement {
   return root;
 }
 
-/** The Dalil mark (same drawing as public/icon.svg), colored by tokens. */
+/** The four-point guide star: the Dalil mark (same drawing as public/icon.svg). */
+export const STAR_PATH = 'M256 92C270 206 306 242 420 256C306 270 270 306 256 420C242 306 206 270 92 256C206 242 242 206 256 92Z';
+
+/** The Dalil mark, colored by tokens. */
 export function logo(className: string): SVGElement {
   const root = svg('svg', { viewBox: '0 0 512 512', 'aria-hidden': 'true', focusable: 'false', class: className });
   root.append(
     svg('rect', { width: '512', height: '512', rx: '120', fill: 'var(--dl-avatar-bg)' }),
-    svg('path', {
-      d: 'M150 360V152h86c70 0 116 42 116 104s-46 104-116 104z',
-      fill: 'none',
-      stroke: 'var(--dl-avatar-ink)',
-      'stroke-width': '44',
-      'stroke-linejoin': 'round',
-    }),
-    svg('circle', { cx: '356', cy: '150', r: '34', fill: 'var(--dl-brand-accent)' }),
+    svg('path', { d: STAR_PATH, fill: 'var(--dl-avatar-ink)' }),
+    svg('circle', { cx: '392', cy: '128', r: '20', fill: 'var(--dl-avatar-ink)', opacity: '0.7' }),
   );
   return root;
 }
+
+export { svg };

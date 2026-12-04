@@ -38,9 +38,9 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 120.4 KB (38.4 KB gzip) |
-| App shell cached by the service worker | 123 KB |
-| Embed script for the host app (`dalil.js`) | 116.8 KB (36.9 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 121 KB (39 KB gzip) |
+| App shell cached by the service worker | 125 KB |
+| Embed script for the host app (`dalil.js`) | 117.4 KB (37.5 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest (with 46 synonyms) | 18.5 KB + 5.0 KB |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
@@ -54,16 +54,16 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Step | Result |
 |---|---|
-| First visit on slow 3G: first paint | 1.8 s |
-| First visit on slow 3G: ready to answer, and offline-ready | 3.4 s |
-| Page download on first visit | 52 KB, 16 requests (the service worker then caches the 123 KB app shell) |
-| Answer on the slow CPU, typed question to painted reply | 110–115 ms median, under 190 ms worst |
-| Built-in test, 200 searches on the slow CPU | 1 ms median, 2–3.4 ms p95 |
-| JavaScript memory after 8 answers and the test | 4.9 MB |
-| Scrolling under the glass header (3 s) | 60 fps, 0 frames over 50 ms; same as solid surfaces |
-| **Airplane mode, reopen** | ready in 0.3–0.4 s, answers in under 0.1 s |
+| First visit on slow 3G: first paint | 1.9 s |
+| First visit on slow 3G: ready to answer, and offline-ready | 3.5 s |
+| Page download on first visit | 54 KB, 16 requests (the service worker then caches the app shell) |
+| Answer on the slow CPU, typed question to painted reply | about 125 ms median, about 200 ms worst |
+| Built-in test, 200 searches on the slow CPU | 1.5 ms median, 2.8–3.5 ms p95 |
+| JavaScript memory after 8 answers and the test | 4–6 MB |
+| Scrolling under the header (3 s) | 60 fps, 0 frames over 50 ms |
+| **Airplane mode, reopen** | ready in 0.4 s, answers in about 0.12 s |
 
-Limits: Chrome slows the CPU but not the GPU, so the glass blur's cost on a real cheap GPU is not captured here; that is checked on a real phone with the [low-end checklist](docs/DEMO.md#low-end-phone-check). Phones that ask for reduced transparency get solid surfaces anyway.
+Limits: Chrome slows the CPU but not the GPU; the design uses no blur, so the GPU has little to do, but a real phone is still checked with the [low-end checklist](docs/DEMO.md#low-end-phone-check).
 
 ## Live measurements (in the app)
 
@@ -79,14 +79,15 @@ Receipt button in the header → **Mesures**. Every value is measured in the bro
 
 "Copier le rapport (JSON)" puts the full measurement on the clipboard, to compare phones or attach to a report. On a laptop (Chrome, second visit): ready after ~90 ms, index built in ~13 ms, 200 searches with a 0.2 ms median, 0 network requests while answering, 0 bytes of code received.
 
-## Design: liquid glass over the dunes
+## Design: Nuit étoilée (starry night)
 
-- Frosted glass layers (header, question tray, answer cards) float over a desert landscape drawn only with CSS gradients: sky, two dune ridges, the sun or the moon, stars at night. No image file.
-- **The sky follows the device's clock**: rose at dawn, pale blue at midday, apricot at dusk, moonlit at night (deep blue with stars in dark mode). The sun sits behind the frosted header, so the glass glows with the hour.
-- Frugal glass: real blur only on the floating header and question tray, where content scrolls underneath. Answer cards sit over a smooth gradient, so they use a translucent fill with no blur (no GPU cost).
-- Readable by construction: every text color is checked at ≥ 4.5:1 over every sky color, at every hour, in light and dark. "Reduce transparency", high contrast, forced colors and browsers without blur get solid surfaces.
-- AI interaction patterns from [The Shape of AI](https://www.shapeof.ai/) and Vercel AI Elements: example questions (wayfinders), an identified assistant with a match-strength badge, a citation chip and a "quoted, not generated" trust line on every answer.
-- Light and dark mode follow the device setting; Arabic switches the layout to right-to-left.
+*Dalil* means guide, and desert travellers find their way by the stars.
+
+- **A constellation on the home screen**: each question asked lights the next star and draws the line to it; the last is the guide star. The count is kept between visits, so the sky fills up with use. One small inline SVG; the stars light up one after another when the page opens. Mirrored in Arabic, so the path leads the reading way.
+- **Questions are written in the night sky**, in a large serif with a gold star, not in chat bubbles; answers sit on solid night-blue cards. When an answer arrives, its star kindles, then the card appears.
+- **Frugal by construction**: no blur and no transparency effects anywhere (nothing for a cheap phone's GPU to compute), no image (the star field is four tiled CSS gradients, faded out where text is read), no web font (the serif and the Naskh are the device's own).
+- **Dark first, "Aube" (dawn) in light mode** for reading in full sun. The horizon glow follows the device's clock (`?sky=dawn|day|dusk|night` fixes it for a demo).
+- **Readable by construction**: every text color is checked at ≥ 4.5:1 over every surface it can sit on, dark and light (lowest pair: 5.4:1). High contrast removes the sky; forced colors keep the constellation visible; reduced motion stops every animation.
 
 ## Eco-receipt: what each answer costs
 
@@ -267,7 +268,7 @@ IndexedDB database `dalil` (version 1):
 
 ## Embedding in the national challenge app
 
-`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 116.8 KB / 36.9 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
+`npm run build:embed` produces `dist-embed/`: one script (`dalil.js`, 117.4 KB / 37.5 KB gzip, or `dalil.mjs`) and the `knowledge/` folder. One tag is enough:
 
 ```html
 <script src="/dalil/dalil.js" defer></script>

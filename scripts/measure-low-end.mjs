@@ -1,7 +1,7 @@
 /**
  * Low-end phone simulation in Chrome: 6× slower CPU, slow 3G, 360×640 screen.
  * Measures the first visit, answers on the slow CPU, the built-in 200-search
- * test, memory, scrolling under the glass header (blur vs solid) and an
+ * test, memory, scrolling under the header and an
  * airplane-mode reopen. Not a substitute for a real phone (the GPU is not
  * slowed down), but repeatable by anyone.
  *
@@ -88,7 +88,7 @@ r.benchmark = (await state()).perf.benchmark;
 const metrics = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
 r.memory = { jsHeapUsedMB: +(metrics.JSHeapUsedSize / 1048576).toFixed(1), domNodes: metrics.Nodes };
 
-// 4. Scrolling under the glass header, with and without blur.
+// 4. Scrolling under the header.
 async function scrollFrames() {
   return page.evaluate(() => new Promise((resolve) => {
     const log = document.querySelector('dalil-assistant').shadowRoot.querySelector('.log');
@@ -114,10 +114,7 @@ async function scrollFrames() {
     requestAnimationFrame(step);
   }));
 }
-r.scroll = { glass: await scrollFrames() };
-await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
-r.scroll.solid = await scrollFrames();
-await cdp.send('Emulation.setEmulatedMedia', { features: [] });
+r.scroll = await scrollFrames();
 
 // 5. Airplane mode: close and reopen.
 await ctx.setOffline(true);

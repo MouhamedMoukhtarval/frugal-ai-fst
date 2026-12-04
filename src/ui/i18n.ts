@@ -56,6 +56,8 @@ export interface Strings {
   retry: string;
   emptyTitle: string;
   emptyBody: string;
+  /** Caption of the home-screen constellation: stars lit by questions asked, out of `total`. */
+  constellation: (lit: number, total: number, questions: number) => string;
   topicsLabel: string;
   askLabel: string;
   askPlaceholder: string;
@@ -161,6 +163,12 @@ const fr: Strings = {
   emptyTitle: 'Posez votre question',
   emptyBody:
     'Les réponses viennent de documents enregistrés sur cet appareil. Elles restent disponibles sans Internet.',
+  constellation: (lit, total, answers) =>
+    lit === 0
+      ? 'Chaque question allume une étoile de votre ciel.'
+      : lit < total
+        ? `${lit} étoile${lit > 1 ? 's' : ''} sur ${total} allumée${lit > 1 ? 's' : ''}. Chaque question en allume une.`
+        : `Votre ciel est complet : ${answers} questions posées, toutes traitées sur cet appareil.`,
   topicsLabel: 'Sujets disponibles',
   askLabel: 'Votre question',
   askPlaceholder: 'Ex. : comment créer un mot de passe solide ?',
@@ -307,6 +315,12 @@ const en: Strings = {
   emptyTitle: 'Ask your question',
   emptyBody:
     'Answers come from documents stored on this device. They stay available without internet.',
+  constellation: (lit, total, answers) =>
+    lit === 0
+      ? 'Each question lights a star in your sky.'
+      : lit < total
+        ? `${lit} of ${total} star${lit > 1 ? 's' : ''} lit. Each question lights one more.`
+        : `Your sky is complete: ${answers} questions asked, all handled on this device.`,
   topicsLabel: 'Available topics',
   askLabel: 'Your question',
   askPlaceholder: 'E.g. how do I create a strong password?',
@@ -451,6 +465,12 @@ const ar: Strings = {
   retry: 'إعادة المحاولة',
   emptyTitle: 'اطرح سؤالك',
   emptyBody: 'الإجابات مأخوذة من وثائق محفوظة على هذا الجهاز، وتبقى متاحة بدون إنترنت.',
+  constellation: (lit, total, answers) =>
+    lit === 0
+      ? 'كل سؤال يضيء نجمة في سمائك.'
+      : lit < total
+        ? `النجوم المضاءة: ${lit} من ${total}. كل سؤال يضيء نجمة جديدة.`
+        : `اكتملت سماؤك: عدد الأسئلة ${answers}، وكلها عولجت على هذا الجهاز.`,
   topicsLabel: 'المواضيع المتاحة',
   askLabel: 'سؤالك',
   askPlaceholder: 'مثال: كيف أنشئ كلمة سر قوية؟',
