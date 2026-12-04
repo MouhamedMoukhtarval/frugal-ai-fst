@@ -5,6 +5,8 @@ import { conceptCoverage } from '../domain/vocabulary.ts';
 import type { Chunk, KnowledgePack, RetrievalHit } from '../domain/types.ts';
 
 /** Prefer passages in the interface language when scores are close. */
+/** Weight of a word that only comes from a vocabulary equivalent. */
+const EXPANSION_BOOST = 0.5;
 const SAME_LANG_BOOST = 1.25;
 
 /**
@@ -40,8 +42,11 @@ export class MiniSearchRetriever implements Retriever {
 
     // Equivalents are searched as extra words; coverage still counts the user's words only.
     const text = [query, ...expansions.flatMap((e) => e.means)].join(' ');
+    const own = new Set(terms);
     const results = this.#index.search(text, {
       boostDocument: (_id, _term, stored) => (stored?.lang === lang ? SAME_LANG_BOOST : 1),
+      // An equivalent helps find a passage but weighs less than the user's own words.
+      boostTerm: (term) => (own.has(term) ? 1 : EXPANSION_BOOST),
     });
 
     const hits: RetrievalHit[] = [];

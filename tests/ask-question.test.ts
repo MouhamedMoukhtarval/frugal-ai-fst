@@ -78,3 +78,20 @@ describe('AskQuestion (feature 3: honest "I don\'t know")', () => {
     expect(answer.best?.docId).toBe('mot-de-passe-fr');
   });
 });
+
+describe('MiniSearchRetriever (vocabulary equivalents)', () => {
+  const doc = (id: string, title: string, text: string) =>
+    parseDoc(`---\nid: ${id}\ntitle: ${title}\nlang: fr\nsource: test\n---\n\n## ${title}\n\n${text}\n`, `${id}.md`);
+  const pack = buildPack([
+    doc('scam', 'Un SMS suspect', 'Un message de Bankily demande votre code.'),
+    doc('pay', 'Paiement mobile', 'Le paiement mobile sert à payer.'),
+  ]);
+  const synonyms = [{ term: 'bankily', means: ['paiement mobile'] }];
+
+  // Without the lower weight of equivalents, "pay" (matched only through
+  // "bankily" → "paiement mobile") outranks "scam" (all the user's words).
+  it("ranks the user's own words above an equivalent", async () => {
+    const answer = await new AskQuestion(new MiniSearchRetriever(pack), { synonyms }).execute('message suspect bankily', 'fr');
+    expect(answer.best?.docId).toBe('scam');
+  });
+});

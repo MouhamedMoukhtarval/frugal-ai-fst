@@ -19,44 +19,44 @@
 |---|---|---|---|
 | **Accounts and passwords** ||||
 | 1 | Créer un mot de passe solide | exists | |
-| 2 | ★ Activer la validation en deux étapes | new | |
-| 3 | ★ Compte piraté : récupérer son compte (Facebook, e-mail) | new | |
+| 2 | ★ Activer la validation en deux étapes | written, to review | |
+| 3 | ★ Compte piraté : récupérer son compte (Facebook, e-mail) | written, to review | |
 | **Scams** ||||
 | 4 | Arnaques par SMS ou appel | exists | |
-| 5 | ★ Faux liens et faux sites (hameçonnage) | new | |
-| 6 | ★ Fausses offres d'emploi | new | |
-| 7 | ★ Faux vendeurs sur Facebook et WhatsApp | new | |
-| 8 | ★ « Un proche en difficulté » qui demande de l'argent | new | |
+| 5 | ★ Faux liens et faux sites (hameçonnage) | written, to review | |
+| 6 | ★ Fausses offres d'emploi | written, to review | |
+| 7 | ★ Faux vendeurs sur Facebook et WhatsApp | written, to review | |
+| 8 | ★ « Un proche en difficulté » qui demande de l'argent | written, to review | |
 | 9 | Faux gains, loteries et cadeaux | new | |
 | **Mobile money (Bankily, Masrvi, Sedad…)** ||||
-| 10 | ★ Utiliser le paiement mobile sans risque | new | |
-| 11 | ★ Argent envoyé au mauvais numéro | new | Official procedure, if any (otherwise: "contact your service") |
+| 10 | ★ Utiliser le paiement mobile sans risque | written, to review | |
+| 11 | ★ Argent envoyé au mauvais numéro | written, to review | Official procedure, if any (otherwise: "contact your service") |
 | 12 | Faux agents et faux remboursements | new | |
 | **WhatsApp** ||||
-| 13 | ★ Compte WhatsApp volé (le code à 6 chiffres) | new | |
-| 14 | ★ Fausses informations : vérifier avant de transférer | new | |
+| 13 | ★ Compte WhatsApp volé (le code à 6 chiffres) | written, to review | |
+| 14 | ★ Fausses informations : vérifier avant de transférer | written, to review | |
 | 15 | Confidentialité WhatsApp : photo, statut, groupes | new | |
 | **Phone basics** ||||
-| 16 | ★ Téléphone perdu ou volé | new | Operator SIM-blocking procedure (or generic) |
-| 17 | ★ Mémoire pleine : libérer de l'espace | new | |
+| 16 | ★ Téléphone perdu ou volé | written, to review | Operator SIM-blocking procedure (or generic) |
+| 17 | ★ Mémoire pleine : libérer de l'espace | written, to review | |
 | 18 | Mises à jour : pourquoi et comment | new | |
 | 19 | Installer une application sans risque | new | |
 | 20 | Économiser la batterie | new | |
 | **Internet and data** ||||
 | 21 | Économiser ses données mobiles | exists | |
-| 22 | ★ Wi-Fi public : les précautions | new | |
+| 22 | ★ Wi-Fi public : les précautions | written, to review | |
 | **Privacy** ||||
 | 23 | Protéger ses données personnelles | exists | |
 | 24 | Photos et localisation : ce qu'on partage sans le savoir | new | |
 | **Family** ||||
-| 25 | ★ Protéger un parent âgé des arnaques | new | |
-| 26 | ★ Enfants et téléphone : règles simples | new | |
+| 25 | ★ Protéger un parent âgé des arnaques | written, to review | |
+| 26 | ★ Enfants et téléphone : règles simples | written, to review | |
 | 27 | Harcèlement en ligne : que faire | new | Real support contacts, if any |
 | **Using Dalil** ||||
 | 28 | Utiliser Dalil sans Internet | exists | |
 | 29 | Écouter et partager une réponse | new | |
 
-**Phase 1:** the 17 ★ topics plus the 5 existing ones = 22 topics, about 40 documents in French and Arabic.
+**Phase 1 (written 2026-12-04, 30 documents, awaiting team review):** the 15 ★ topics plus the 5 existing ones = 20 topics, 41 documents in French and Arabic (English kept for the first three).
 **Phase 2:** the other 7 topics, once phase 1 is reviewed.
 
 ## With each phase

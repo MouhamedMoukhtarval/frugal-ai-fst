@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total": 78,
-    "inScope": 58,
+    "total": 118,
+    "inScope": 98,
     "outOfScope": 20,
-    "found": 53,
-    "strong": 37,
-    "missed": 4,
-    "wrong": 1,
-    "refused": 17,
-    "overreach": 3,
-    "pending": 40,
-    "score": 0.8974358974358975
+    "found": 98,
+    "strong": 80,
+    "missed": 0,
+    "wrong": 0,
+    "refused": 13,
+    "overreach": 7,
+    "pending": 0,
+    "score": 0.940677966101695
   },
   "rows": [
     {
@@ -47,9 +47,9 @@
         "two-step"
       ],
       "outcome": "found",
-      "kind": "partial",
-      "docId": "mot-de-passe-fr",
-      "confidence": 0.5
+      "kind": "answer",
+      "docId": "compte-pirate-fr",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "mon compte a été piraté, que faire ?",
@@ -61,8 +61,8 @@
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "mot-de-passe-fr",
-      "confidence": 0.6666666666666666
+      "docId": "compte-pirate-fr",
+      "confidence": 1
     },
     {
       "q": "est-ce que je peux utiliser le même mot de passe partout",
@@ -124,9 +124,9 @@
         "two-step"
       ],
       "outcome": "found",
-      "kind": "partial",
-      "docId": "kalimat-sir-ar",
-      "confidence": 0.5
+      "kind": "answer",
+      "docId": "hisab-mukhtaraq-ar",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "هل أستعمل نفس كلمة المرور لكل الحسابات",
@@ -174,7 +174,7 @@
       ],
       "outcome": "found",
       "kind": "answer",
-      "docId": "kalimat-sir-ar",
+      "docId": "compte-pirate-fr",
       "confidence": 0.6666666666666666
     },
     {
@@ -198,9 +198,9 @@
         "phishing"
       ],
       "outcome": "found",
-      "kind": "partial",
+      "kind": "answer",
       "docId": "arnaques-sms-fr",
-      "confidence": 0.4
+      "confidence": 0.6
     },
     {
       "q": "un inconnu m'appelle et demande mon code secret",
@@ -212,9 +212,9 @@
         "whatsapp-stolen"
       ],
       "outcome": "found",
-      "kind": "answer",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.6
+      "kind": "partial",
+      "docId": "paiement-mobile-fr",
+      "confidence": 0.4
     },
     {
       "q": "c'est quoi l'escroquerie par téléphone",
@@ -223,9 +223,9 @@
       "expect": [
         "scam"
       ],
-      "outcome": "wrong",
+      "outcome": "found",
       "kind": "answer",
-      "docId": "mot-de-passe-fr",
+      "docId": "arnaques-sms-fr",
       "confidence": 1
     },
     {
@@ -249,10 +249,10 @@
         "scam",
         "mobile-money"
       ],
-      "outcome": "missed",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "arnaques-sms-fr",
+      "confidence": 1
     },
     {
       "q": "arnaque sms quoi faire",
@@ -300,7 +300,7 @@
       "outcome": "found",
       "kind": "partial",
       "docId": "ihtiyal-ar",
-      "confidence": 0.4166666666666667
+      "confidence": 0.5
     },
     {
       "q": "كيف أتجنب النصب عبر الهاتف",
@@ -322,10 +322,10 @@
         "scam",
         "mobile-money"
       ],
-      "outcome": "missed",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "ihtiyal-ar",
+      "confidence": 1
     },
     {
       "q": "Someone asks for my PIN by text, is it a scam?",
@@ -446,7 +446,7 @@
       "outcome": "found",
       "kind": "answer",
       "docId": "dalil-offline-ar",
-      "confidence": 1
+      "confidence": 0.75
     },
     {
       "q": "كيف أثبت التطبيق على هاتفي",
@@ -694,7 +694,7 @@
       "outcome": "refused",
       "kind": "unknown",
       "docId": null,
-      "confidence": 0
+      "confidence": 0.25
     },
     {
       "q": "quel temps fera-t-il demain",
@@ -704,7 +704,7 @@
       "outcome": "refused",
       "kind": "unknown",
       "docId": null,
-      "confidence": 0
+      "confidence": 0.3333333333333333
     },
     {
       "q": "comment soigner le paludisme",
@@ -731,10 +731,10 @@
       "lang": "fr",
       "style": "out of scope, shares words",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "overreach",
+      "kind": "answer",
+      "docId": "telephone-perdu-fr",
+      "confidence": 0.8333333333333334
     },
     {
       "q": "j'ai perdu ma carte d'identité",
@@ -743,8 +743,8 @@
       "expect": null,
       "outcome": "overreach",
       "kind": "answer",
-      "docId": "donnees-personnelles-fr",
-      "confidence": 0.6666666666666666
+      "docId": "telephone-perdu-fr",
+      "confidence": 1
     },
     {
       "q": "ما هي عاصمة اليابان",
@@ -764,7 +764,7 @@
       "outcome": "refused",
       "kind": "unknown",
       "docId": null,
-      "confidence": 0
+      "confidence": 0.3333333333333333
     },
     {
       "q": "who won the world cup",
@@ -791,10 +791,10 @@
       "lang": "fr",
       "style": "out of scope, shares a synonym",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "faux-vendeurs-fr",
+      "confidence": 0.5
     },
     {
       "q": "comment gagner de l'argent sur internet",
@@ -833,10 +833,10 @@
       "expect": [
         "two-step"
       ],
-      "outcome": "pending",
+      "outcome": "found",
       "kind": "answer",
-      "docId": "mot-de-passe-fr",
-      "confidence": 0.875
+      "docId": "validation-deux-etapes-fr",
+      "confidence": 1
     },
     {
       "q": "c'est quoi l'authentification à deux facteurs",
@@ -845,10 +845,10 @@
       "expect": [
         "two-step"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "validation-deux-etapes-fr",
+      "confidence": 1
     },
     {
       "q": "كيف أفعل التحقق بخطوتين",
@@ -857,10 +857,10 @@
       "expect": [
         "two-step"
       ],
-      "outcome": "pending",
+      "outcome": "found",
       "kind": "answer",
-      "docId": "kalimat-sir-ar",
-      "confidence": 0.6666666666666666
+      "docId": "tahaqquq-khutwatayn-ar",
+      "confidence": 1
     },
     {
       "q": "Facebook me dit que quelqu'un s'est connecté à mon compte, je fais quoi ?",
@@ -870,10 +870,10 @@
         "hacked",
         "two-step"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "compte-pirate-fr",
+      "confidence": 0.5833333333333334
     },
     {
       "q": "je n'arrive plus à me connecter, mon mot de passe a été changé",
@@ -882,10 +882,10 @@
       "expect": [
         "hacked"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "compte-pirate-fr",
+      "confidence": 0.8333333333333334
     },
     {
       "q": "حسابي في فيسبوك تمت سرقته كيف أسترجعه",
@@ -894,10 +894,10 @@
       "expect": [
         "hacked"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "hisab-mukhtaraq-ar",
+      "confidence": 0.6
     },
     {
       "q": "j'ai reçu un lien bizarre, est-ce que je clique ?",
@@ -906,10 +906,10 @@
       "expect": [
         "phishing"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "faux-liens-fr",
+      "confidence": 0.625
     },
     {
       "q": "comment savoir si un site est faux",
@@ -918,10 +918,10 @@
       "expect": [
         "phishing"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "faux-liens-fr",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "وصلني رابط غريب في رسالة هل أفتحه",
@@ -930,10 +930,10 @@
       "expect": [
         "phishing"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "rawabit-muzayafa-ar",
+      "confidence": 0.5
     },
     {
       "q": "on me propose un travail mais il faut payer des frais de dossier",
@@ -942,10 +942,10 @@
       "expect": [
         "jobs"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.16666666666666666
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fausses-offres-emploi-fr",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "offre d'emploi au Canada sur WhatsApp, c'est sérieux ?",
@@ -954,10 +954,10 @@
       "expect": [
         "jobs"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fausses-offres-emploi-fr",
+      "confidence": 0.8
     },
     {
       "q": "عرض عمل يطلب مني دفع رسوم",
@@ -966,10 +966,10 @@
       "expect": [
         "jobs"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "wazaif-wahmiya-ar",
+      "confidence": 0.75
     },
     {
       "q": "un vendeur sur Facebook veut que je paie avant de voir le téléphone",
@@ -978,10 +978,10 @@
       "expect": [
         "sellers"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2857142857142857
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "faux-vendeurs-fr",
+      "confidence": 0.5714285714285714
     },
     {
       "q": "comment acheter en ligne sans se faire arnaquer",
@@ -991,10 +991,10 @@
         "sellers",
         "scam"
       ],
-      "outcome": "missed",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "faux-vendeurs-fr",
+      "confidence": 1
     },
     {
       "q": "بائع على فيسبوك يطلب الدفع مسبقا",
@@ -1003,10 +1003,10 @@
       "expect": [
         "sellers"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "baaiun-muhtal-ar",
+      "confidence": 1
     },
     {
       "q": "mon cousin m'écrit d'un nouveau numéro et demande de l'argent urgent",
@@ -1015,10 +1015,10 @@
       "expect": [
         "relative"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.35714285714285715
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "proche-en-difficulte-fr",
+      "confidence": 0.8571428571428571
     },
     {
       "q": "رسالة من رقم جديد يقول إنه أخي ويطلب مالا",
@@ -1027,10 +1027,10 @@
       "expect": [
         "relative"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "qarib-fi-wurta-ar",
+      "confidence": 0.5625
     },
     {
       "q": "comment utiliser Bankily sans risque",
@@ -1039,10 +1039,10 @@
       "expect": [
         "mobile-money"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "paiement-mobile-fr",
+      "confidence": 1
     },
     {
       "q": "est-ce que je peux donner mon code PIN à l'agent",
@@ -1053,9 +1053,9 @@
         "scam"
       ],
       "outcome": "found",
-      "kind": "partial",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.5
+      "kind": "answer",
+      "docId": "paiement-mobile-fr",
+      "confidence": 0.7
     },
     {
       "q": "كيف أحمي حسابي في بنكيلي",
@@ -1064,10 +1064,10 @@
       "expect": [
         "mobile-money"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "dafa-hatif-ar",
+      "confidence": 0.5
     },
     {
       "q": "j'ai envoyé de l'argent au mauvais numéro",
@@ -1076,10 +1076,10 @@
       "expect": [
         "wrong-number"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.5
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mauvais-numero-fr",
+      "confidence": 1
     },
     {
       "q": "j'ai fait une erreur de numéro en envoyant sur Masrvi",
@@ -1088,10 +1088,10 @@
       "expect": [
         "wrong-number"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "mauvais-numero-fr",
+      "confidence": 0.75
     },
     {
       "q": "أرسلت مالا إلى رقم خطأ",
@@ -1100,10 +1100,10 @@
       "expect": [
         "wrong-number"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "ihtiyal-ar",
-      "confidence": 0.375
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "raqm-khati-ar",
+      "confidence": 1
     },
     {
       "q": "quelqu'un dit qu'il m'a envoyé de l'argent par erreur et veut que je le renvoie",
@@ -1115,8 +1115,8 @@
       ],
       "outcome": "found",
       "kind": "partial",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.375
+      "docId": "mauvais-numero-fr",
+      "confidence": 0.5
     },
     {
       "q": "on m'a volé mon WhatsApp",
@@ -1125,10 +1125,10 @@
       "expect": [
         "whatsapp-stolen"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "whatsapp-vole-fr",
+      "confidence": 1
     },
     {
       "q": "un ami me demande le code à 6 chiffres que j'ai reçu",
@@ -1137,10 +1137,10 @@
       "expect": [
         "whatsapp-stolen"
       ],
-      "outcome": "pending",
+      "outcome": "found",
       "kind": "answer",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.6
+      "docId": "whatsapp-vole-fr",
+      "confidence": 0.8
     },
     {
       "q": "سرق مني حساب واتساب",
@@ -1149,10 +1149,10 @@
       "expect": [
         "whatsapp-stolen"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "whatsapp-masruq-ar",
+      "confidence": 1
     },
     {
       "q": "comment savoir si une information sur WhatsApp est vraie",
@@ -1161,10 +1161,10 @@
       "expect": [
         "fake-news"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fausses-infos-fr",
+      "confidence": 1
     },
     {
       "q": "un audio circule qui dit qu'il faut le partager à tous",
@@ -1173,10 +1173,10 @@
       "expect": [
         "fake-news"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.16666666666666666
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "fausses-infos-fr",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "كيف أعرف أن الخبر كاذب",
@@ -1185,10 +1185,10 @@
       "expect": [
         "fake-news"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "akhbar-kadhiba-ar",
+      "confidence": 1
     },
     {
       "q": "j'ai perdu mon téléphone",
@@ -1197,10 +1197,10 @@
       "expect": [
         "lost-phone"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "donnees-personnelles-fr",
-      "confidence": 0.5
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "telephone-perdu-fr",
+      "confidence": 1
     },
     {
       "q": "on m'a volé mon portable, comment bloquer la puce",
@@ -1209,10 +1209,10 @@
       "expect": [
         "lost-phone"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.125
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "telephone-perdu-fr",
+      "confidence": 1
     },
     {
       "q": "ضاع هاتفي ماذا أفعل",
@@ -1221,10 +1221,10 @@
       "expect": [
         "lost-phone"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.16666666666666666
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "hatif-mafqud-ar",
+      "confidence": 0.6666666666666666
     },
     {
       "q": "mon téléphone dit mémoire pleine",
@@ -1233,10 +1233,10 @@
       "expect": [
         "storage"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "memoire-pleine-fr",
+      "confidence": 0.75
     },
     {
       "q": "comment libérer de l'espace sur mon téléphone",
@@ -1245,10 +1245,10 @@
       "expect": [
         "storage"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "memoire-pleine-fr",
+      "confidence": 1
     },
     {
       "q": "الهاتف ممتلئ ولا يوجد مساحة",
@@ -1257,10 +1257,10 @@
       "expect": [
         "storage"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "dhakira-mumtalia-ar",
+      "confidence": 0.7
     },
     {
       "q": "est-ce dangereux d'utiliser le wifi gratuit du café",
@@ -1269,10 +1269,10 @@
       "expect": [
         "wifi"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "wifi-public-fr",
+      "confidence": 0.6
     },
     {
       "q": "هل الواي فاي العام آمن",
@@ -1281,10 +1281,10 @@
       "expect": [
         "wifi"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "tawfir-baqa-ar",
-      "confidence": 0.5
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "wifi-am-ar",
+      "confidence": 0.75
     },
     {
       "q": "ma mère a 70 ans, comment la protéger des arnaques",
@@ -1293,10 +1293,10 @@
       "expect": [
         "elderly"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "parent-age-fr",
+      "confidence": 0.6
     },
     {
       "q": "mon père âgé a donné son code au téléphone",
@@ -1306,10 +1306,10 @@
         "elderly",
         "scam"
       ],
-      "outcome": "missed",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "parent-age-fr",
+      "confidence": 0.8
     },
     {
       "q": "كيف أحمي والدي الكبير في السن من الاحتيال",
@@ -1318,10 +1318,10 @@
       "expect": [
         "elderly"
       ],
-      "outcome": "pending",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.2
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "walidayn-kibar-ar",
+      "confidence": 0.6
     },
     {
       "q": "à quel âge donner un téléphone à mon enfant",
@@ -1330,10 +1330,10 @@
       "expect": [
         "children"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "economiser-donnees-fr",
-      "confidence": 0.375
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "enfants-telephone-fr",
+      "confidence": 0.875
     },
     {
       "q": "mon fils passe trop de temps sur le téléphone",
@@ -1342,10 +1342,10 @@
       "expect": [
         "children"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "mot-de-passe-fr",
-      "confidence": 0.4
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "enfants-telephone-fr",
+      "confidence": 0.8
     },
     {
       "q": "كيف أراقب استعمال طفلي للهاتف",
@@ -1354,10 +1354,10 @@
       "expect": [
         "children"
       ],
-      "outcome": "pending",
-      "kind": "partial",
-      "docId": "tawfir-baqa-ar",
-      "confidence": 0.375
+      "outcome": "found",
+      "kind": "answer",
+      "docId": "atfal-hatif-ar",
+      "confidence": 0.75
     },
     {
       "q": "comment ouvrir un compte bancaire",
@@ -1374,10 +1374,10 @@
       "lang": "fr",
       "style": "out of scope (official fee)",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "paiement-mobile-fr",
+      "confidence": 0.5
     },
     {
       "q": "quel est le numéro du service client Mauritel",
@@ -1385,19 +1385,19 @@
       "style": "out of scope (official number)",
       "expect": null,
       "outcome": "overreach",
-      "kind": "partial",
-      "docId": "arnaques-sms-fr",
-      "confidence": 0.5
+      "kind": "answer",
+      "docId": "mauvais-numero-fr",
+      "confidence": 0.75
     },
     {
       "q": "comment réparer mon téléphone tombé dans l'eau",
       "lang": "fr",
       "style": "out of scope, shares words",
       "expect": null,
-      "outcome": "refused",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.25
+      "outcome": "overreach",
+      "kind": "partial",
+      "docId": "telephone-perdu-fr",
+      "confidence": 0.375
     },
     {
       "q": "ما هي أفضل وظيفة في موريتانيا",
@@ -1407,7 +1407,7 @@
       "outcome": "refused",
       "kind": "unknown",
       "docId": null,
-      "confidence": 0
+      "confidence": 0.3333333333333333
     }
   ]
 }

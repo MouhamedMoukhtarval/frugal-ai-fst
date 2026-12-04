@@ -3,7 +3,7 @@ id: arnaques-sms-fr
 title: Reconnaître une arnaque par SMS ou par appel
 lang: fr
 source: Fiche pratique Dalil (contenu de démonstration)
-tags: arnaque, fraude, sms, appel, paiement mobile, code
+tags: arnaque, fraude, sms, appel, paiement mobile, code, escroquerie, téléphone, message suspect, inconnu, bankily
 question: On me demande mon code par SMS, est-ce une arnaque ?
 ---
 Les escrocs se font passer pour une banque, un opérateur ou un proche pour obtenir de l'argent ou vos codes secrets.
