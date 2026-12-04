@@ -4,7 +4,7 @@ id: ips-cells-ar
 title: الخلايا الجذعية المحفَّزة
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/ips-cells/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: human-frontier
 kind: real
 year: 2006

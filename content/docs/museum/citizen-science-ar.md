@@ -4,7 +4,7 @@ id: citizen-science-ar
 title: غالاكسي زو والعلم المواطِن
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/citizen-science/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: humanity
 kind: real
 year: 2007

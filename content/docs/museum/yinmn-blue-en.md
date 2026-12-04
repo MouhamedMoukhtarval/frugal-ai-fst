@@ -4,7 +4,7 @@ id: yinmn-blue-en
 title: YInMn Blue, Born of an Accident
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/yinmn-blue/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: curiosities
 kind: real
 year: 2009

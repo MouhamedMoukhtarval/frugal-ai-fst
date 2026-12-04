@@ -4,7 +4,7 @@ id: artemis-ii-ar
 title: أرتميس 2 حول القمر
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/artemis-ii/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: cosmos
 kind: real
 year: 2026

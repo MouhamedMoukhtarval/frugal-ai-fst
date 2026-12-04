@@ -4,7 +4,7 @@ id: sahel-solar-commons-fr
 title: Les mini-réseaux solaires villageois
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/sahel-solar-commons/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: matter-energy
 kind: real
 year: 2024

@@ -1,7 +1,7 @@
 # Dalil in the national subject: the museum's offline guide
 
 **National subject 2026:** *le musée des réussites de l'Humanité, 2006–2046*, open to everyone and accessible to as many people as possible.
-**Split:** another team builds the museum app; Dalil is embedded in it as the guide that visitors ask questions to (`<dalil-assistant>`, see [INTEGRATION.md](INTEGRATION.md)). "Dalil" (دليل) means *guide*.
+**Split:** another team builds the museum app, **Mémoire 2046**. Dalil is its **standalone** offline guide: a separate app that answers visitors' questions about the museum's exhibits, without a connection once loaded. The museum links to it; it is not embedded (decided 2026-12-04). The `<dalil-assistant>` embed ([INTEGRATION.md](INTEGRATION.md)) stays available. "Dalil" (دليل) means *guide*.
 
 ## What Dalil brings to the museum
 
@@ -36,15 +36,15 @@ The 59 practical documents form Dalil's own room **« Coin pratique : la vie num
 1. ✅ **Content model** (done 2026-12-04): `room`, `year`, `kind` in the parser and the pack; `rooms.json`; the "imagined" label on answers; tests. The existing documents get `room: telephone-afrique`, `kind: guide`.
 2. ✅ **Exhibits** (cards written 2026-12-04 for the proposed list, [EXHIBITS-PROPOSAL.md](EXHIBITS-PROPOSAL.md); the museum team can still cut or add): agree on the list of rooms and exhibits with the museum team; write the real ones (2006–2026) with checked sources, and the imagined ones (2027–2046) as the team decides; eval questions first, as before.
 3. ✅ **Host API** (done 2026-12-04): `room` attribute, `show()`, the richer event; update INTEGRATION.md and the demo page.
-4. ✅ **Integration with Mémoire 2046** (done 2026-12-04, branch `dalil-guide` of the museum repo, not pushed):
-   - Dalil answers from **the museum's own 48 exhibits** (`npm run import:museum`, FR/AR/EN); my 68 proposal cards are retired (still in git history).
-   - `src/components/DalilGuide.tsx`: a « Guide » button on every page (not the 3D tour) opens a side panel (full screen on phones); the script loads on first open; the room follows the page; « Demander au guide » on each exhibit page opens its card; language, high contrast and large text are passed on; loading and error states.
-   - Dalil's look matches the museum (night palette, amber, Inter / Cairo / JetBrains Mono taken from the page).
-   - `npm run export:museum` copies the build into the museum's `public/dalil/`.
-   - Still to do: the museum has **no service worker**, so its pages are not offline (Dalil's answers are, once loaded); a joint test on a low-end phone.
+4. ✅ **Mémoire 2046's content, standalone app** (done 2026-12-04):
+   - Dalil answers from **the museum's own 48 exhibits** (`npm run import:museum -- <memoire2046>`, FR/AR/EN); my 68 proposal cards are retired (still in git history).
+   - Dalil's look matches the museum (night palette, amber, blue for the future).
+   - Links from the museum: `?room=<hall>` puts the visitor in a hall, `?exhibit=<slug>-<lang>` opens a card (also for QR codes next to the exhibits).
+   - An embedded version (a « Guide » panel inside the museum) was built and tested, then removed from the museum at its team's request; it can be restored from the museum repo's commit `ce491e5`.
+   - Still to do: deploy, and test on a low-end phone.
 
 ## Needed from the museum team
 
-- Review and merge the `dalil-guide` branch.
+- A link to Dalil from the museum (menu, exhibit pages or QR codes), once Dalil is deployed.
 - Sources for the 16 real exhibits that cite only the museum page (add a `credit`/source field in their data, or tell us the link).
-- Whether to add a service worker to the museum (precache `/dalil/dalil.js`, not `/dalil/knowledge/`).
+- Re-run `npm run import:museum` whenever they change their exhibits.

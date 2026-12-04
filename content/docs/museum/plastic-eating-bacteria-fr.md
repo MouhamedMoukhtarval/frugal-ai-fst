@@ -4,7 +4,7 @@ id: plastic-eating-bacteria-fr
 title: La bactérie qui mange le plastique
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/plastic-eating-bacteria/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: curiosities
 kind: real
 year: 2016

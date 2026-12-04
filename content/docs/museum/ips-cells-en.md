@@ -4,7 +4,7 @@ id: ips-cells-en
 title: Induced Pluripotent Stem Cells
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/ips-cells/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: human-frontier
 kind: real
 year: 2006

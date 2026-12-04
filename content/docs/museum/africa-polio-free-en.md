@@ -4,7 +4,7 @@ id: africa-polio-free-en
 title: Africa Free of Wild Polio
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/africa-polio-free/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: humanity
 kind: real
 year: 2020

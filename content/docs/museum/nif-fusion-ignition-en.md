@@ -4,7 +4,7 @@ id: nif-fusion-ignition-en
 title: Fusion Ignition
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/nif-fusion-ignition/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: matter-energy
 kind: real
 year: 2022

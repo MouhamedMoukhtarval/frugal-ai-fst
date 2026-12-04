@@ -4,7 +4,7 @@ id: seine-swimming-ar
 title: السباحة في نهر السين من جديد
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/seine-swimming/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: civilization
 kind: real
 year: 2025

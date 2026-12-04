@@ -4,7 +4,7 @@ id: nif-fusion-ignition-fr
 title: L’ignition par fusion
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/nif-fusion-ignition/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: matter-energy
 kind: real
 year: 2022

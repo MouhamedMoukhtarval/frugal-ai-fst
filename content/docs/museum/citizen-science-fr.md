@@ -4,7 +4,7 @@ id: citizen-science-fr
 title: Galaxy Zoo et la science citoyenne
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/citizen-science/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: humanity
 kind: real
 year: 2007

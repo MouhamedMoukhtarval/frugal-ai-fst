@@ -4,7 +4,7 @@ id: fifteen-minute-city-fr
 title: La ville du quart d’heure
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/fifteen-minute-city/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: civilization
 kind: real
 year: 2020

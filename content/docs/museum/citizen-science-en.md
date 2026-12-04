@@ -4,7 +4,7 @@ id: citizen-science-en
 title: Galaxy Zoo and Citizen Science
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/citizen-science/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: humanity
 kind: real
 year: 2007

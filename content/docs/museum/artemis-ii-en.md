@@ -4,7 +4,7 @@ id: artemis-ii-en
 title: Artemis II Around the Moon
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/artemis-ii/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: cosmos
 kind: real
 year: 2026

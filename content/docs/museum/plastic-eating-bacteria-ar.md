@@ -4,7 +4,7 @@ id: plastic-eating-bacteria-ar
 title: البكتيريا آكلة البلاستيك
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/plastic-eating-bacteria/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: curiosities
 kind: real
 year: 2016

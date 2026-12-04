@@ -4,7 +4,7 @@ id: foldscope-en
 title: The Foldscope, a Paper Microscope
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/foldscope/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: curiosities
 kind: real
 year: 2014

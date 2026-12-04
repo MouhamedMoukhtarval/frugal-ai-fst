@@ -4,7 +4,7 @@ id: foldscope-ar
 title: فولدسكوب، مجهر من الورق
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/foldscope/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: curiosities
 kind: real
 year: 2014

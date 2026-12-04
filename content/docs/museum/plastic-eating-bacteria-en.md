@@ -4,7 +4,7 @@ id: plastic-eating-bacteria-en
 title: The Plastic-Eating Bacterium
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/plastic-eating-bacteria/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: curiosities
 kind: real
 year: 2016

@@ -2,6 +2,8 @@
 
 A frugal, offline-first assistant for the **Frugal AI Challenge 2026** (Nuit de l'Info, FST — Université de Nouakchott).
 
+**National subject:** Dalil is the standalone offline guide of **Mémoire 2046**, *le musée des réussites de l'Humanité, 2006–2046* (another team's app). It answers visitors' questions about the museum's 48 exhibits in French, Arabic and English, even where there is no connection.
+
 Dalil answers questions from documents stored on the device, **always cites its source**, works **without internet** after the first visit, and **says when it does not know** instead of inventing an answer. No server, no model download, no tracking.
 
 ## Run it
@@ -30,9 +32,10 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 3. Ask *"Comment créer un mot de passe solide ?"* → answer with source and time.
 4. Turn the network off (DevTools → Network → Offline, or airplane mode) and reload.
 5. Indicator shows **"Hors ligne. Les réponses viennent de cet appareil."** Ask again: same answers.
-6. Ask *"Quelle est la capitale du Japon ?"* → honest "no reliable answer" plus topic suggestions.
-7. Switch to **العربية**: right-to-left layout; ask *"كيف أتعرف على رسائل الاحتيال؟"*.
-8. Content update: edit one file in `content/docs/`, run `npm run build`, reload online. The line under the question box shows *"1 document mis à jour : 1,9 ko téléchargés sur 19 ko."*
+6. Museum: ask *"la Grande Muraille verte"* → the exhibit card with its source (UNCCD); ask *"le sanctuaire des océans"* → shown with « Souvenir du futur, imaginé (2036) ». `?exhibit=great-green-wall-fr` opens a card directly (for a QR code next to the exhibit).
+7. Ask *"Quelle est la capitale du Japon ?"* → honest "no reliable answer" plus topic suggestions.
+8. Switch to **العربية**: right-to-left layout; ask *"كيف أتعرف على رسائل الاحتيال؟"*.
+9. Content update: edit one file in `content/docs/`, run `npm run build`, reload online. The line under the question box shows *"1 document mis à jour : 1,9 ko téléchargés sur 19 ko."*
 
 ## Measured footprint (current build)
 
@@ -41,7 +44,7 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 | App JavaScript (incl. CSS, 3 languages) | 125.0 KB (40.1 KB gzip) |
 | App shell cached by the service worker | 129 KB |
 | Embed script for the host app (`dalil.js`) | 121.3 KB (38.5 KB gzip) |
-| Documents (203: 144 museum cards + 59 guides) + manifest (49 synonyms, 9 rooms) | 248.5 KB + 36.3 KB (≈ 65 KB + 10 KB compressed, downloaded once) |
+| Documents (203: 144 museum cards + 59 guides) + manifest (49 synonyms, 9 rooms) | 250.3 KB + 36.3 KB (≈ 65 KB + 10 KB compressed, downloaded once) |
 | Content check when nothing changed | manifest only (304 revalidation), 0 document files |
 | Update after editing one document | 1 file, 1.9 KB of 19 KB |
 | Icons and images | inline SVG + CSS motif, no image files |
@@ -179,7 +182,7 @@ To add semantic search or a local model later, write another `Retriever` and cha
 
 Dalil is the offline guide of the national-subject museum, **Mémoire 2046** (*le musée des réussites de l'Humanité, 2006–2046*, see [docs/MUSEUM-PLAN.md](docs/MUSEUM-PLAN.md)). Documents live in `content/docs/` (sub-folders included); each belongs to a room of `content/rooms.json` and says what it is.
 
-**The museum's exhibits are imported, not rewritten.** `npm run import:museum -- <memoire2046 folder>` reads the museum app's own data (`src/data`) and writes one card per exhibit and language into `content/docs/museum/` (48 exhibits × FR/AR/EN, id = the museum's slug + language, e.g. `great-green-wall-fr`) and `content/rooms.json` (its 8 halls + the « Coin pratique » for the guides). Real exhibits cite the source checked for Dalil when there is one (13), otherwise the museum's exhibit page (16); `scripts/import-museum.ts` also holds a few search tags in visitors' words. Never edit the generated files: change the museum, then re-import.
+**The museum's exhibits are imported, not rewritten.** `npm run import:museum -- <memoire2046 folder>` reads the museum app's own data (`src/data`) and writes one card per exhibit and language into `content/docs/museum/` (48 exhibits × FR/AR/EN, id = the museum's slug + language, e.g. `great-green-wall-fr`) and `content/rooms.json` (its 8 halls + the « Coin pratique » for the guides). Real exhibits cite the source checked for Dalil when there is one (13), otherwise the museum's exhibit page (16; until the museum is deployed, its exhibit data on GitHub: set `MUSEUM_URL=https://…` when re-importing to link the pages); `scripts/import-museum.ts` also holds a few search tags in visitors' words. Never edit the generated files: change the museum, then re-import.
 
 | `kind` | Rule (checked by `npm run knowledge`) | Shown as |
 |---|---|---|
@@ -298,7 +301,7 @@ IndexedDB database `dalil` (version 1):
 
 Full guide for the host app: [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
-**In Mémoire 2046** (branch `dalil-guide` of the museum repo): a « Guide » button on every page opens Dalil in a side panel, and « Demander au guide » on each exhibit page opens that exhibit's card. `npm run build:embed && npm run export:museum -- <memoire2046 folder>` refreshes its copy in `public/dalil/`.
+Dalil ships standalone: Mémoire 2046 does not embed it. The museum can link to it (for example `https://…/?room=cosmos` from a hall, `?exhibit=<slug>-<lang>` from an exhibit page or a QR code). The embed stays available for any host app that wants it later.
 
 ## Privacy
 

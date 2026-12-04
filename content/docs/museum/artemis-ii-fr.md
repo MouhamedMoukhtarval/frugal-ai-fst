@@ -4,7 +4,7 @@ id: artemis-ii-fr
 title: Artemis II autour de la Lune
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/artemis-ii/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: cosmos
 kind: real
 year: 2026

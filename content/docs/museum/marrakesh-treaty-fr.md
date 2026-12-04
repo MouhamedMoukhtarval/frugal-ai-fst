@@ -4,7 +4,7 @@ id: marrakesh-treaty-fr
 title: Le Traité de Marrakech
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/marrakesh-treaty/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: humanity
 kind: real
 year: 2013

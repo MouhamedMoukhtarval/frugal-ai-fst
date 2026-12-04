@@ -4,7 +4,7 @@ id: sahel-solar-commons-ar
 title: الشبكات الشمسية الصغيرة في القرى
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/sahel-solar-commons/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: matter-energy
 kind: real
 year: 2024

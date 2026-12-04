@@ -4,7 +4,7 @@ id: seine-swimming-fr
 title: La Seine redevient baignable
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/seine-swimming/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: civilization
 kind: real
 year: 2025

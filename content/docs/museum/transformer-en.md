@@ -4,7 +4,7 @@ id: transformer-en
 title: The Transformer Architecture
 lang: en
 source: Mémoire 2046, exhibit card
-url: /exhibits/transformer/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: intelligence
 kind: real
 year: 2017

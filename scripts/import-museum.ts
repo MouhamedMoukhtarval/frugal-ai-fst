@@ -12,7 +12,8 @@
  *                                          practical corner (the guides)
  * Exhibits dated after the museum's NOW are "imagined" (labelled as such by
  * Dalil). Real ones cite the external source checked for Dalil when there is
- * one (SOURCES below), otherwise the museum's exhibit page.
+ * one (SOURCES below), otherwise the museum's exhibit page (MUSEUM_URL) or,
+ * until the museum is deployed, its exhibit data on GitHub.
  *
  * Re-run it whenever the museum changes; never edit the generated files.
  */
@@ -63,6 +64,9 @@ const SEARCH_TAGS: Record<string, Partial<Tri>> = {
 };
 
 const MUSEUM_CARD: Tri = { fr: "Mémoire 2046, fiche de l'œuvre", en: 'Mémoire 2046, exhibit card', ar: 'ذاكرة 2046، بطاقة العمل' };
+
+/** Where the museum's exhibit texts are published until its site URL is known (MUSEUM_URL). */
+const MUSEUM_DATA_URL = 'https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data';
 const IMAGINED: Tri = { fr: 'Mémoire 2046, souvenir du futur', en: 'Mémoire 2046, memory from the future', ar: 'ذاكرة 2046، ذكرى من المستقبل' };
 
 /** One line of front matter: no line breaks, Arabic comma kept. */
@@ -89,7 +93,7 @@ function card(e: Exhibit, hall: Hall, lang: Locale, now: number, siteUrl: string
   const imagined = e.year > now;
   const known = SOURCES[e.slug];
   const source = imagined ? IMAGINED[lang] : known ? known.label[lang] : MUSEUM_CARD[lang];
-  const url = imagined ? null : (known?.url ?? `${siteUrl}/exhibits/${e.slug}/`);
+  const url = imagined ? null : (known?.url ?? (siteUrl ? `${siteUrl}/exhibits/${e.slug}/` : MUSEUM_DATA_URL));
   const sep = lang === 'ar' ? '، ' : ', ';
   const head = [
     '# Generated from Mémoire 2046 (src/data) by `npm run import:museum`: edit the museum, not this file.',
@@ -110,7 +114,8 @@ async function main(): Promise<void> {
   const arg = process.argv[2] ?? process.env.MUSEUM_DIR;
   if (!arg) throw new Error('give the memoire2046 folder: npm run import:museum -- <path> (or MUSEUM_DIR=<path>)');
   const dir = resolve(arg);
-  // Links to exhibit pages: relative (same site) unless the museum's public URL is given.
+  // Dalil is a separate site: link to the museum's exhibit pages when its public URL is given
+  // (MUSEUM_URL=https://…), otherwise to the museum's published exhibit data.
   const siteUrl = (process.env.MUSEUM_URL ?? '').replace(/\/$/, '');
   const { halls, exhibits, now } = await loadMuseum(dir);
   const hallOf = new Map(halls.map((h) => [h.slug, h]));

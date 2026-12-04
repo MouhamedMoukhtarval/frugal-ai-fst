@@ -4,7 +4,7 @@ id: chile-miners-fr
 title: Les 33 mineurs du Chili
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/chile-miners/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: humanity
 kind: real
 year: 2010

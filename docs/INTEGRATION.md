@@ -95,7 +95,7 @@ The rooms (`id`, `title.fr/ar/en`, `order`) are in `knowledge/manifest.json`, fi
 
 **QR codes.** In the standalone app, `?exhibit=<id>` opens a card and `?room=<id>` places the visitor in a room, e.g. `https://…/dalil/?room=living-planet&exhibit=great-green-wall-fr`. In the museum app, read your own URL and call `show()`.
 
-**Mémoire 2046** does all of this in `src/components/DalilGuide.tsx` (branch `dalil-guide`): exhibit ids are the museum's slugs plus the language (`great-green-wall-fr`), rooms are its hall slugs.
+With the Mémoire 2046 content, exhibit ids are the museum's slugs plus the language (`great-green-wall-fr`) and rooms are its hall slugs (`living-planet`, `cosmos`…).
 
 Both events bubble and cross the Shadow DOM boundary, so you can also listen on `document`.
 `Dalil.version` gives the bundle version.
@@ -125,7 +125,7 @@ Dalil does **not** register a service worker, so it never conflicts with the app
 
 ## 7. Replacing the content
 
-For Mémoire 2046: `npm run import:museum -- <memoire2046>` (regenerates the exhibit cards and rooms from the museum's data), `npm run build:embed`, then `npm run export:museum -- <memoire2046>`. For other content, write Markdown files in `content/docs/` (format in the README, "Content" section: each exhibit has a `room`, a `kind` and a `year`; rooms are listed in `content/rooms.json`, and `manifest.json` publishes them for the host), then run `npm run build:embed` and copy `dist-embed/` again. Users online download only the changed documents on their next visit.
+For Mémoire 2046's exhibits: `npm run import:museum -- <memoire2046>` regenerates the cards and rooms from the museum's data, then `npm run build:embed`. For other content, write Markdown files in `content/docs/` (format in the README, "Content" section: each exhibit has a `room`, a `kind` and a `year`; rooms are listed in `content/rooms.json`, and `manifest.json` publishes them for the host), then run `npm run build:embed` and copy `dist-embed/` again. Users online download only the changed documents on their next visit.
 
 ## 8. Content Security Policy
 

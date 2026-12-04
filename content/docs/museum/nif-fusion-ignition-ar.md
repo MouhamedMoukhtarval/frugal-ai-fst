@@ -4,7 +4,7 @@ id: nif-fusion-ignition-ar
 title: الإشعال بالاندماج النووي
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/nif-fusion-ignition/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: matter-energy
 kind: real
 year: 2022

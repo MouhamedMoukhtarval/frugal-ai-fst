@@ -4,7 +4,7 @@ id: lithium-ion-ar
 title: بطارية الليثيوم أيون
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/lithium-ion/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: matter-energy
 kind: real
 year: 2019

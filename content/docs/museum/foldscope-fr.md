@@ -4,7 +4,7 @@ id: foldscope-fr
 title: Le Foldscope, un microscope en papier
 lang: fr
 source: Mémoire 2046, fiche de l'œuvre
-url: /exhibits/foldscope/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: curiosities
 kind: real
 year: 2014

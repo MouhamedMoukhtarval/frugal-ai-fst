@@ -4,7 +4,7 @@ id: fifteen-minute-city-ar
 title: مدينة الربع ساعة
 lang: ar
 source: ذاكرة 2046، بطاقة العمل
-url: /exhibits/fifteen-minute-city/
+url: https://github.com/Abderahman-MZ/memoire2046/tree/main/src/data
 room: civilization
 kind: real
 year: 2020
