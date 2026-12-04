@@ -116,6 +116,12 @@ export interface RetrievalHit {
   chunk: Chunk;
   score: number;
   confidence: number;
+  /**
+   * Like confidence, counting only words found in the section's own heading
+   * and text (not the document title and tags every section shares). Picks
+   * the right section inside a document. Defaults to confidence.
+   */
+  sectionConfidence?: number;
 }
 
 export type AnswerKind = 'answer' | 'partial' | 'unknown';
@@ -128,6 +134,8 @@ export interface Answer {
   related: Chunk[];
   confidence: number;
   elapsedMs: number;
+  /** Other strong sections of the same document, shown after `best` (document order). */
+  more?: Chunk[];
   /** Dialect words recognized in the question, shown with the answer. */
   understood?: { term: string; means: string[] }[];
 }

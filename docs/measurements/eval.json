@@ -3,13 +3,13 @@
     "total": 69,
     "inScope": 54,
     "outOfScope": 15,
-    "found": 50,
+    "found": 51,
     "strong": 37,
-    "missed": 3,
+    "missed": 2,
     "wrong": 1,
     "refused": 13,
     "overreach": 2,
-    "score": 0.9130434782608695
+    "score": 0.927536231884058
   },
   "rows": [
     {
@@ -140,10 +140,10 @@
       "expect": [
         "password"
       ],
-      "outcome": "missed",
-      "kind": "unknown",
-      "docId": null,
-      "confidence": 0.3333333333333333
+      "outcome": "found",
+      "kind": "partial",
+      "docId": "kalimat-sir-ar",
+      "confidence": 0.5
     },
     {
       "q": "how to make a strong password",
@@ -455,7 +455,7 @@
       "outcome": "found",
       "kind": "answer",
       "docId": "dalil-offline-en",
-      "confidence": 0.6666666666666666
+      "confidence": 1
     },
     {
       "q": "does it work with no connection",

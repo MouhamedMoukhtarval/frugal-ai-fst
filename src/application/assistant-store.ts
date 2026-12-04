@@ -214,7 +214,8 @@ export class AssistantStore {
           requestsDuringAnswers: this.#state.perf.requestsDuringAnswers + requests,
         });
       }
-      const footprint = answerFootprint(text, answer.best?.text ?? '', answer.elapsedMs);
+      const shown = [answer.best, ...(answer.more ?? [])].map((c) => c?.text ?? '').join('\n\n');
+      const footprint = answerFootprint(text, shown, answer.elapsedMs);
       this.#addTurn(text, answer, footprint);
       this.#record(addAnswer(this.#state.footprint, footprint));
     } finally {
@@ -271,10 +272,15 @@ export class AssistantStore {
   /** Read a turn's answer aloud with a device voice. */
   listen(turnId: number): void {
     const speech = this.#deps.speech;
-    const best = this.#state.turns.find((turn) => turn.id === turnId)?.answer.best;
+    const answer = this.#state.turns.find((turn) => turn.id === turnId)?.answer;
+    const best = answer?.best;
     if (!speech || !best || !canSpeak(this.#state.speech.voices, best.lang, this.#state.online)) return;
     this.#setSpeech({ speakingTurn: turnId });
-    speech.speak(splitForSpeech(speechText(best)), best.lang, () => {
+    // Everything shown is read: the passage, then the other sections (title said once).
+    const parts = [best, ...(answer.more ?? []).map((c) => ({ ...c, title: '' }))].flatMap((c) =>
+      splitForSpeech(speechText(c)),
+    );
+    speech.speak(parts, best.lang, () => {
       if (this.#state.speech.speakingTurn === turnId) this.#setSpeech({ speakingTurn: null });
     });
   }

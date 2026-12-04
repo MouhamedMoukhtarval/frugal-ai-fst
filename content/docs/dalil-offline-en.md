@@ -8,7 +8,7 @@ question: How do I use Dalil without internet?
 ---
 Dalil answers from documents stored on your device. It does not send your questions over the internet.
 
-## Turn on offline mode
+## Use Dalil without internet: offline mode
 
 Open Dalil once while connected. When the indicator says "Also works offline", everything is stored on the device.
 

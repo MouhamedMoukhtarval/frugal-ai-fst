@@ -10,6 +10,39 @@ export const THRESHOLDS = { answer: 0.6, partial: 0.34 } as const;
 /** How many other documents to show under an answer or as suggestions. */
 export const RELATED_LIMIT = 3;
 
+/**
+ * Inside the answering document, sections are ranked by their own words
+ * (sectionConfidence), so the passage shown is the one that answers, not the
+ * one the shared title favoured. Other sections join it when they match the
+ * question on their own nearly as well: at most MORE_LIMIT, each with at least
+ * MORE_MIN of the question's words and MORE_RATIO of the best section's.
+ * An introduction alone gives context, not the steps: when it leads, the best
+ * real section always follows it.
+ */
+export const MORE_LIMIT = 2;
+export const MORE_MIN = 0.5;
+export const MORE_RATIO = 0.75;
+
+const own = (hit: RetrievalHit): number => hit.sectionConfidence ?? hit.confidence;
+const sectionIndex = (chunk: Chunk): number => Number(chunk.id.slice(chunk.id.lastIndexOf('#') + 1)) || 0;
+
+/** The section that answers, and its strong companions in document order. */
+function sections(hits: RetrievalHit[], top: RetrievalHit): { best: Chunk; more: Chunk[] } {
+  const sameDoc = hits
+    .filter((h) => h.chunk.docId === top.chunk.docId)
+    // Stable: equal section matches keep the retriever's order.
+    .sort((a, b) => own(b) - own(a));
+  const [lead, ...rest] = sameDoc;
+  const floor = Math.max(MORE_MIN, MORE_RATIO * own(lead));
+  const isIntro = (h: RetrievalHit) => h.chunk.heading === '';
+  const more = rest
+    .filter((h, i) => own(h) >= floor || (isIntro(lead) && i === rest.findIndex((r) => !isIntro(r))))
+    .slice(0, MORE_LIMIT)
+    .map((h) => h.chunk)
+    .sort((a, b) => sectionIndex(a) - sectionIndex(b));
+  return { best: lead.chunk, more };
+}
+
 export function classify(confidence: number): AnswerKind {
   if (confidence >= THRESHOLDS.answer) return 'answer';
   if (confidence >= THRESHOLDS.partial) return 'partial';
@@ -50,9 +83,11 @@ export function composeAnswer(hits: RetrievalHit[], elapsedMs: number): Answer {
       elapsedMs,
     };
   }
+  const { best, more } = sections(hits, top);
   return {
     kind,
-    best: top.chunk,
+    best,
+    ...(more.length ? { more } : {}),
     related: toChunks(perDoc.slice(1, 1 + RELATED_LIMIT)),
     confidence: top.confidence,
     elapsedMs,

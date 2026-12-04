@@ -38,7 +38,7 @@ Copy `.env.example` to `.env` and set `BASE_PATH` only if the app is served unde
 
 | Item | Size / time |
 |---|---|
-| App JavaScript (incl. CSS, 3 languages) | 119 KB (37.9 KB gzip) |
+| App JavaScript (incl. CSS, 3 languages) | 120.4 KB (38.4 KB gzip) |
 | App shell cached by the service worker | 123 KB |
 | Embed script for the host app (`dalil.js`) | 115 KB (36.4 KB gzip) |
 | Documents (11 docs, 38 passages) + manifest (with 46 synonyms) | 18.5 KB + 5.0 KB |
@@ -191,6 +191,8 @@ Intro paragraph.
 
 ## Section heading
 Each `##` section becomes a searchable passage (long sections are split).
+Write headings with the words people ask with ("Les règles d'un mot de passe solide",
+not "Les bonnes règles"): sections are ranked on their own heading and text.
 ```
 
 `npm run knowledge` validates every file and writes the release (also run by `dev` and `build`):
@@ -207,9 +209,21 @@ public/knowledge/docs/<id>.<hash>.json    one file per document, named by its fi
 | Engine | Score | Found (in scope) | Wrong | Refused (out of scope) |
 |---|---|---|---|---|
 | Keywords only | 77 % (50/65) | 40/54 | 1 | 10/11 |
-| + synonyms (`content/synonyms.json`) | **91 % (63/69)** | **50/54** | 1 | 13/15 |
+| + synonyms (`content/synonyms.json`) | 91 % (63/69) | 50/54 | 1 | 13/15 |
+| + section ranking, headings in users' words | **93 % (64/69)** | **51/54** | 1 | 13/15 |
 
 The questions were written before tuning, and synonyms that only helped the test (associations such as "prix" → "cadeau") were removed: they would mislead on "le prix du pain". Remaining misses are listed by `npm run eval`.
+
+## Answers that show the right section, and what goes with it
+
+The document is chosen on everything (title, tags, headings, text). **Inside it, sections are ranked on their own words only**: the title is shared by every section, so it used to decide which section was shown, and the flagship question *"Comment créer un mot de passe solide ?"* got "Un mot de passe par compte" instead of the rules. Then:
+
+- other sections of the same document that match the question nearly as well are shown with it, under *"Aussi dans cette fiche"* (at most 2, in document order);
+- an introduction gives context, not the steps: when it is the best match, the best real section follows it;
+- sections that only share the title are left out, so a precise question gets a short answer (5 of 69 test questions get companions plus the intro rule; not the whole document);
+- *Écouter* reads everything shown; *Partager* sends the main passage only, to keep the SMS count low.
+
+Still quoted text with its source: nothing is generated.
 
 ## Synonyms
 

@@ -8,7 +8,7 @@ question: Comment créer un mot de passe solide ?
 ---
 Un mot de passe solide protège vos comptes (messagerie, réseaux sociaux, paiement mobile) contre le vol.
 
-## Les bonnes règles
+## Les règles d'un mot de passe solide
 
 - Utilisez au moins 12 caractères.
 - Préférez une phrase facile à retenir : trois ou quatre mots sans lien entre eux.

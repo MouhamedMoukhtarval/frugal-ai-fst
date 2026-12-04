@@ -8,7 +8,7 @@ describe('answer quality (content/eval)', () => {
   it('finds, refuses and never gets worse than the recorded floor', async () => {
     const engine = await loadEngine();
     const { summary } = await evaluate(await loadEvalSet(), (q, lang) => engine.execute(q, lang));
-    expect(summary.found).toBeGreaterThanOrEqual(50);
+    expect(summary.found).toBeGreaterThanOrEqual(51);
     expect(summary.refused).toBeGreaterThanOrEqual(13);
     expect(summary.wrong).toBeLessThanOrEqual(1);
     expect(summary.overreach).toBeLessThanOrEqual(2);

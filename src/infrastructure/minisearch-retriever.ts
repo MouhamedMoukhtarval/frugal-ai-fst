@@ -51,7 +51,18 @@ export class MiniSearchRetriever implements Retriever {
       const exact = new Set(result.terms);
       const matched = new Set(result.queryTerms);
       const score = (term: string) => (exact.has(term) ? 1 : matched.has(term) ? 0.5 : 0);
-      hits.push({ chunk, score: result.score, confidence: conceptCoverage(terms, score, expansions) });
+      // Words found in this section's own heading or text (exact, or as a prefix of one).
+      const inSection = Object.entries(result.match as Record<string, string[]>)
+        .filter(([, fields]) => fields.includes('text') || fields.includes('heading'))
+        .map(([docTerm]) => docTerm);
+      const sectionScore = (term: string) =>
+        inSection.includes(term) ? 1 : inSection.some((d) => d.startsWith(term)) ? 0.5 : 0;
+      hits.push({
+        chunk,
+        score: result.score,
+        confidence: conceptCoverage(terms, score, expansions),
+        sectionConfidence: conceptCoverage(terms, sectionScore, expansions),
+      });
     }
     return hits;
   }

@@ -55,10 +55,10 @@ describe('splitForSpeech', () => {
 });
 
 describe('AssistantStore read-aloud', () => {
-  const makeStore = async (voices: VoiceMap, online = true) => {
+  const makeStore = async (voices: VoiceMap, online = true, body = 'Mot de passe solide et long.') => {
     const speech = new FakeSpeech(voices);
     const connectivity = new FakeConnectivity(online);
-    const remote = new FakeRemote(release([{ id: 'a', body: 'Mot de passe solide et long.' }]));
+    const remote = new FakeRemote(release([{ id: 'a', body }]));
     const cache = new MemoryCache();
     if (!online) await new SyncKnowledge(remote, cache).update();
     remote.online = online;
@@ -86,6 +86,15 @@ describe('AssistantStore read-aloud', () => {
     expect(speech.spoken[0]).toEqual({ lang: 'fr', parts: ['Title a. Mot de passe solide et long.'] });
     speech.finish();
     expect(store.state.speech.speakingTurn).toBeNull();
+  });
+
+  it('reads every section shown, saying the title once', async () => {
+    const body = '## Règles\nUn mot de passe long.\n\n## Partage\nNe donnez jamais votre mot de passe.';
+    const { store, speech, turnId } = await makeStore({ fr: 'device' }, true, body);
+    expect(store.state.turns[0].answer.more).toHaveLength(1);
+    store.listen(turnId);
+    const text = speech.spoken[0].parts.join(' ');
+    expect(text).toBe('Title a. Règles. Un mot de passe long. Partage. Ne donnez jamais votre mot de passe.');
   });
 
   it('stops on request and when a new question is asked', async () => {

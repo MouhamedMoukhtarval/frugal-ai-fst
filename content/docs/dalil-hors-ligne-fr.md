@@ -7,7 +7,7 @@ tags: hors ligne, installer, application, connexion, aide
 ---
 Dalil répond à partir de documents enregistrés sur votre appareil. Il n'envoie pas vos questions sur Internet.
 
-## Activer le mode hors ligne
+## Utiliser Dalil sans Internet : le mode hors ligne
 
 Ouvrez Dalil une première fois avec une connexion. Quand l'indicateur affiche « Fonctionne aussi hors ligne », tout est enregistré sur l'appareil.
 

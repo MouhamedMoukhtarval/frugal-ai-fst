@@ -423,6 +423,21 @@ button {
   font-size: var(--dl-text-read);
 }
 
+/* Other strong sections of the same document: one card, a quiet divider, headings first. */
+.more {
+  margin-block-start: var(--dl-space-4);
+  padding-block-start: var(--dl-space-4);
+  border-block-start: var(--dl-border-width) solid var(--dl-border);
+}
+
+.more-section + .more-section {
+  margin-block-start: var(--dl-space-4);
+}
+
+.more-section .passage {
+  margin-block-start: var(--dl-space-2);
+}
+
 .passage[dir='rtl'] {
   font-family: var(--dl-font-arabic);
   line-height: var(--dl-leading-arabic);

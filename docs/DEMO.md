@@ -31,7 +31,7 @@ If something fails live, go straight to **Mesures**: it works offline and shows 
 
 ## Likely questions
 
-**"Where is the AI?"** Dalil is a retrieval system: multilingual normalization (French, Arabic, English), stemming, fuzzy matching and BM25-style ranking, plus a confidence threshold that decides between *answer*, *partial* and *I don't know*. No generative model, by design: no hallucination, no gigabyte download, answers in under a millisecond on any phone. A small semantic model (multilingual-e5-small) can be added later as an opt-in if the content needs it.
+**"Where is the AI?"** Dalil is a retrieval system: multilingual normalization (French, Arabic, English), stemming, fuzzy matching and BM25-style ranking, plus a confidence threshold that decides between *answer*, *partial* and *I don't know*. No generative model, by design: no hallucination, no gigabyte download, answers in under a millisecond on any phone. A small semantic model (multilingual-e5-small) can be added later as an opt-in if the content needs it. Its quality is measured, not claimed: `npm run eval` asks 69 realistic questions (paraphrases, abbreviations, loanwords, other languages, out-of-scope traps) and scores **93 %**, with 1 wrong answer.
 
 **"How is the content updated?"** Markdown files in `content/docs/`. On the next visit online, Dalil downloads only the documents that changed (a fingerprinted manifest), and keeps answering from the old ones if the update fails.
 

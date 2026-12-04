@@ -67,6 +67,8 @@ export interface Strings {
   partialNote: string;
   /** Before the list of dialect words recognized in the question. */
   understood: string;
+  /** Before other sections of the same document shown with an answer. */
+  alsoInDoc: string;
   unknownTitle: string;
   unknownBody: string;
   unknownNoTopics: string;
@@ -169,6 +171,7 @@ const fr: Strings = {
   matchPartial: 'Correspondance partielle',
   partialNote: "Réponse la plus proche trouvée. Vérifiez qu'elle correspond à votre question.",
   understood: 'Compris en hassaniya',
+  alsoInDoc: 'Aussi dans cette fiche',
   unknownTitle: "Je n'ai pas trouvé de réponse fiable dans mes documents.",
   unknownBody: "Essayez avec d'autres mots, ou choisissez un sujet proche :",
   unknownNoTopics: "Essayez avec d'autres mots.",
@@ -314,6 +317,7 @@ const en: Strings = {
   matchPartial: 'Partial match',
   partialNote: 'Closest answer found. Check that it matches your question.',
   understood: 'Understood as Hassaniya',
+  alsoInDoc: 'Also in this document',
   unknownTitle: 'I did not find a reliable answer in my documents.',
   unknownBody: 'Try other words, or pick a related topic:',
   unknownNoTopics: 'Try other words.',
@@ -457,6 +461,7 @@ const ar: Strings = {
   matchPartial: 'تطابق جزئي',
   partialNote: 'هذه أقرب إجابة وجدتها. تأكد أنها تجيب عن سؤالك.',
   understood: 'فُهم بالحسانية',
+  alsoInDoc: 'أيضاً في هذه الوثيقة',
   unknownTitle: 'لم أجد إجابة موثوقة في وثائقي.',
   unknownBody: 'جرّب كلمات أخرى، أو اختر موضوعاً قريباً:',
   unknownNoTopics: 'جرّب كلمات أخرى.',

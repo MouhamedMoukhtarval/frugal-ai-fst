@@ -580,7 +580,7 @@ export class DalilAssistant extends HTMLElement {
         this.#replyHead(answer.kind, t),
         answer.understood?.length ? understoodNote(answer.understood, t) : null,
         answer.best
-          ? this.#renderAnswer(answer.kind, answer.best, t, turn.id)
+          ? this.#renderAnswer(answer.kind, answer.best, answer.more ?? [], t, turn.id)
           : this.#renderUnknown(answer.related, state, t),
         turn.footprint
           ? answerReceipt(turn.footprint, state.lang, t, () => void this.#openSavings())
@@ -609,7 +609,7 @@ export class DalilAssistant extends HTMLElement {
     );
   }
 
-  #renderAnswer(kind: AnswerKind, best: Chunk, t: Strings, turnId: number): HTMLElement {
+  #renderAnswer(kind: AnswerKind, best: Chunk, more: Chunk[], t: Strings, turnId: number): HTMLElement {
     const sourceChip = best.url
       ? h(
           'a',
@@ -637,6 +637,21 @@ export class DalilAssistant extends HTMLElement {
         best.heading ? h('p', { class: 'reply-heading' }, best.heading) : null,
       ),
       this.#renderPassage(best),
+      more.length
+        ? h(
+            'div',
+            { class: 'more' },
+            h('p', { class: 'group-label' }, t.alsoInDoc),
+            ...more.map((chunk) =>
+              h(
+                'section',
+                { class: 'more-section', lang: chunk.lang, dir: dirOf(chunk.lang) },
+                chunk.heading ? h('p', { class: 'reply-heading' }, chunk.heading) : null,
+                this.#renderPassage(chunk),
+              ),
+            ),
+          )
+        : null,
       h(
         'div',
         { class: 'answer-actions' },
